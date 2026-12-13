@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Magadh Vatika — Site Visit & 10 AM Alert Portal</title>
+  <title>Magadh Vatika Site Visits — Helping Human Infratech Pvt. Ltd.</title>
 
   <!-- iOS Safari & Android Chrome PWA / Add-to-Home-Screen Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -15,13 +15,9 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23064e3b'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='112' font-family='sans-serif' font-size='72' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EMV%3C/text%3E%3C/svg%3E" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23065f46'/%3E%3Ctext x='32' y='41' font-family='sans-serif' font-size='26' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EMV%3C/text%3E%3C/svg%3E" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
   <style>
     :root {
-      --bg: #f3f6f8;
+      --bg: #f1f5f9;
       --surface: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
@@ -39,9 +35,12 @@
       --danger: #be123c;
       --danger-soft: #fff1f2;
       --danger-border: #fecdd3;
-      --radius: 18px;
-      --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 1px 3px -1px rgba(15, 23, 42, 0.03);
-      --shadow-md: 0 10px 26px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
+      --purple: #6b21a8;
+      --purple-soft: #f3e8ff;
+      --purple-border: #e9d5ff;
+      --radius: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -53,48 +52,51 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Unrestricted iOS Safari, Android Chrome & WebView Vertical Scroll */
+    /* Unrestricted iOS Safari & Android Chrome Scrolling */
     html, body {
       height: auto;
       min-height: 100%;
       overflow-x: hidden;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Sticky Opaque Topbar (No backdrop-filter to prevent mobile scroll freeze) */
+    /* Opaque Sticky Topbar (No backdrop-filter so mobile touch scroll never freezes) */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
       background: #ffffff;
       border-bottom: 1px solid var(--border);
-      padding: calc(10px + var(--safe-top)) 16px 10px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      padding: calc(10px + var(--safe-top)) 14px 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
     .topbar-inner {
-      max-width: 840px;
+      max-width: 960px;
       margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topbar-row-1 {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
     }
 
     .brand-mark {
@@ -108,8 +110,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      letter-spacing: -0.03em;
-      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.25);
+      letter-spacing: -0.02em;
       flex-shrink: 0;
     }
 
@@ -117,42 +118,26 @@
       font-size: 16px;
       font-weight: 800;
       color: var(--text);
-      letter-spacing: -0.02em;
       line-height: 1.2;
     }
 
     .brand p {
       font-size: 11.5px;
-      font-weight: 500;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .header-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-    }
-
-    .header-credit {
-      font-size: 10.5px;
       font-weight: 600;
       color: var(--muted);
-      letter-spacing: 0.01em;
     }
 
-    .header-actions {
+    .header-status-group {
       display: flex;
       align-items: center;
-      gap: 6px;
       flex-wrap: wrap;
+      gap: 6px;
     }
 
     .sync-pill {
       font-size: 11px;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #f8fafc;
@@ -172,19 +157,19 @@
       font-size: 11.5px;
       font-weight: 700;
       color: #334155;
-      background: #ffffff;
+      background: #f8fafc;
       border: 1px solid var(--border);
-      padding: 6px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
     }
 
     .btn-header-alert {
-      min-height: 34px;
-      padding: 0 12px;
+      min-height: 32px;
+      padding: 0 11px;
       border-radius: 999px;
       border: none;
-      background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+      background: var(--primary);
       color: #ffffff;
       font-family: inherit;
       font-size: 11.5px;
@@ -192,59 +177,81 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      gap: 4px;
+    }
+
+    /* Top Role Switcher Pills */
+    .top-role-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .role-pill-btn {
+      min-height: 38px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       gap: 5px;
-      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.22);
+      transition: all 0.15s ease;
     }
 
-    .btn-header-alert:active {
-      transform: scale(0.97);
+    .role-pill-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
-    /* Main Container with Safe Bottom Padding for Sticky Mobile Nav */
+    /* Main Container */
     main.container {
-      max-width: 820px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 18px 14px calc(96px + var(--safe-bottom));
+      padding: 16px 14px calc(92px + var(--safe-bottom));
     }
 
-    .view-section {
+    .role-section {
       display: none;
     }
 
-    .view-section.active {
+    .role-section.active {
       display: block;
-      animation: fadeSlide 0.2s ease-out;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Cards */
     .card {
       background: var(--surface);
-      border: 1px solid rgba(226, 232, 240, 0.95);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow-md);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .card-header {
-      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .card-title {
       font-size: 18px;
       font-weight: 800;
       color: var(--text);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
     }
 
     .card-sub {
@@ -253,61 +260,23 @@
       margin-top: 2px;
     }
 
-    /* Segmented Tabs */
-    .seg-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: #f1f5f9;
-      padding: 5px;
-      border-radius: 14px;
-      margin-bottom: 18px;
-    }
-
-    .seg-tabs.three-cols {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .seg-btn {
-      min-height: 44px;
-      border-radius: 10px;
-      border: none;
-      background: transparent;
-      color: #64748b;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 5px;
-      padding: 6px 8px;
-      line-height: 1.2;
-      transition: all 0.16s ease;
-    }
-
-    .seg-btn.active {
-      background: #ffffff;
-      color: var(--primary);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-    }
-
-    /* Forms — 16px Font on Mobile Prevents iOS Safari Auto-Zoom */
+    /* Forms — 16px Font Prevents Safari Auto-Zoom */
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .form-row {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 13px;
+      gap: 12px;
     }
 
-    @media (min-width: 580px) {
+    @media (min-width: 600px) {
       .form-row {
         grid-template-columns: 1fr 1fr;
+      }
+      .form-row-3 {
+        grid-template-columns: 1fr 1fr 1fr;
       }
     }
 
@@ -315,37 +284,36 @@
       display: block;
       font-size: 12.5px;
       font-weight: 700;
-      color: #475569;
-      margin-bottom: 6px;
+      color: #334155;
+      margin-bottom: 5px;
     }
 
     input, select, textarea {
       width: 100%;
-      min-height: 48px;
-      padding: 11px 14px;
+      min-height: 46px;
+      padding: 10px 13px;
       font-family: inherit;
       font-size: 16px;
       font-weight: 500;
       color: var(--text);
       background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
       outline: none;
       -webkit-appearance: none;
       appearance: none;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     textarea {
-      min-height: 76px;
+      min-height: 70px;
       resize: vertical;
     }
 
     select {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 14px center;
-      padding-right: 38px;
+      background-position: right 12px center;
+      padding-right: 36px;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -354,13 +322,13 @@
       box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.12);
     }
 
-    /* Primary & Secondary Buttons */
+    /* Buttons */
     .btn-primary {
       width: 100%;
-      min-height: 50px;
-      padding: 12px 18px;
+      min-height: 48px;
+      padding: 11px 16px;
       border: none;
-      border-radius: 13px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #065f46 0%, #059669 100%);
       color: #ffffff;
       font-family: inherit;
@@ -370,8 +338,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      box-shadow: 0 6px 16px rgba(6, 95, 70, 0.24);
+      gap: 7px;
+      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.22);
     }
 
     .btn-primary:active {
@@ -380,11 +348,11 @@
 
     .btn-secondary {
       width: 100%;
-      min-height: 46px;
+      min-height: 44px;
       margin-top: 10px;
-      padding: 10px 16px;
+      padding: 9px 14px;
       border: 1.5px solid var(--primary-border);
-      border-radius: 12px;
+      border-radius: 11px;
       background: var(--primary-soft);
       color: var(--primary);
       font-family: inherit;
@@ -397,241 +365,189 @@
       gap: 6px;
     }
 
-    .btn-wa-full {
-      width: 100%;
-      min-height: 46px;
-      margin-top: 10px;
-      padding: 10px 16px;
-      border: none;
-      border-radius: 12px;
-      background: #16a34a;
-      color: #ffffff;
+    .btn-sm {
+      min-height: 40px;
+      padding: 0 13px;
+      border-radius: 10px;
       font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
+      text-decoration: none;
     }
 
-    /* Associate Banner */
-    .assoc-banner {
+    .btn-sm.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-sm.wa {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #15803d;
+    }
+
+    .btn-sm.danger {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn-logout {
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--danger-border);
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* User Banner */
+    .user-banner {
       background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
       color: #ffffff;
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 15px 16px;
       margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 8px 20px -4px rgba(6, 95, 70, 0.28);
+      gap: 10px;
     }
 
-    .assoc-banner-info h3 {
+    .user-banner h3 {
       font-size: 16px;
       font-weight: 800;
-      color: #ffffff;
     }
 
-    .assoc-banner-info p {
+    .user-banner p {
       font-size: 12.5px;
       color: #a7f3d0;
-      margin-top: 2px;
     }
 
-    .btn-logout {
-      min-height: 40px;
-      padding: 0 14px;
-      border-radius: 10px;
-      border: 1px solid #e2e8f0;
+    .user-banner .btn-logout {
       background: #ffffff;
+      border-color: #ffffff;
       color: var(--danger);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
     }
 
-    /* Confirmation Box */
+    /* Warning & Confirmation Banners */
+    .warn-banner {
+      display: none;
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber-border);
+      color: #92400e;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 13px;
+    }
+
     .confirm-box {
       display: none;
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 14px;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
       background: var(--primary-soft);
       border: 1.5px solid var(--primary-border);
     }
 
-    .confirm-box h4 {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-
-    .confirm-box p {
-      font-size: 13px;
-      color: #1e293b;
-    }
-
-    /* Stats Strip */
-    .stats-strip {
+    /* KPI Stats */
+    .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .stats-strip.four-cols {
       grid-template-columns: repeat(2, 1fr);
-    }
-
-    @media (min-width: 540px) {
-      .stats-strip.four-cols {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .stat-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 12px 8px;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
-
-    .stat-lbl {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-top: 2px;
-    }
-
-    /* Vehicle Usage Grid */
-    .veh-usage-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-
-    .veh-usage-title {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #334155;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .veh-usage-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-      gap: 8px;
-    }
-
-    .veh-usage-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .veh-usage-name {
-      font-size: 12px;
-      font-weight: 700;
-      color: #334155;
-      line-height: 1.3;
-    }
-
-    .veh-usage-count {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--primary-border);
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 8px;
-      flex-shrink: 0;
-    }
-
-    /* Filter Bar */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 14px;
     }
 
-    .pill-btn {
-      min-height: 42px;
-      padding: 0 15px;
+    @media (min-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .kpi-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .kpi-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Filter Chips */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .chip-btn {
+      min-height: 38px;
+      padding: 0 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #ffffff;
       color: #475569;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .pill-btn.active {
+    .chip-btn.active {
       background: var(--text);
       color: #ffffff;
       border-color: var(--text);
-    }
-
-    .date-filter-input {
-      min-height: 42px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      width: auto;
-      flex: 1;
-      min-width: 145px;
-      background: #ffffff;
     }
 
     /* Visit Cards */
     .visit-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .visit-card {
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 15px;
+      border-radius: 14px;
+      padding: 14px;
       background: #ffffff;
       box-shadow: var(--shadow-sm);
     }
 
-    .visit-card.completed {
-      background: #f8fafc;
-      opacity: 0.85;
+    .visit-card.status-card-cancelled {
+      opacity: 0.72;
+      background: #fafafa;
     }
 
     .vc-top {
@@ -639,313 +555,245 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 8px;
     }
 
-    .time-badge {
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .badge-time {
       background: var(--primary-soft);
       color: var(--primary);
       border: 1px solid var(--primary-border);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 11px;
-      border-radius: 999px;
     }
 
-    .status-pill {
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-
-    .status-pending {
+    .badge-pending {
       background: var(--amber-soft);
       color: var(--amber);
       border: 1px solid var(--amber-border);
     }
 
-    .status-arranged {
+    .badge-assigned {
       background: var(--blue-soft);
       color: var(--blue);
       border: 1px solid var(--blue-border);
     }
 
-    .status-dispatched {
+    .badge-dispatched {
       background: var(--primary-soft);
       color: var(--primary);
       border: 1px solid var(--primary-border);
     }
 
-    .status-completed {
+    .badge-completed {
       background: #e2e8f0;
       color: #334155;
     }
 
-    .status-cancelled {
+    .badge-cancelled {
       background: var(--danger-soft);
       color: var(--danger);
       border: 1px solid var(--danger-border);
     }
 
-    .outcome-pill {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #f3e8ff;
-      color: #6b21a8;
-      border: 1px solid #e9d5ff;
+    .badge-outcome {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border: 1px solid var(--purple-border);
     }
 
-    .vc-title {
+    .vc-client {
       font-size: 16px;
       font-weight: 800;
       color: var(--text);
-      letter-spacing: -0.01em;
     }
 
-    .vc-meta {
-      margin-top: 8px;
-      font-size: 13.5px;
-      color: #475569;
+    .vc-details {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #334155;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
-    .call-link {
-      color: var(--blue);
+    .audit-stamp {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 12px;
       font-weight: 700;
-      text-decoration: none;
     }
 
-    /* Receptionist Exclusive Dispatch Box */
-    .dispatch-box {
-      margin-top: 14px;
-      padding: 13px;
+    .dispatch-panel {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
       background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .action-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Admin Sub-tabs */
+    .admin-subtabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .admin-subtabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .subtab-btn {
+      min-height: 40px;
+      padding: 6px 8px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Read-Only Admin Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: 12px;
     }
 
-    .dispatch-box label {
-      font-size: 12px;
-      margin-bottom: 4px;
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+      min-width: 680px;
     }
 
-    .dispatch-box select, .dispatch-box input {
-      min-height: 44px;
-      margin-bottom: 8px;
-      background: #ffffff;
+    table.data-table th {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 800;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .rented-fields {
-      display: none;
-      margin-top: 4px;
+    table.data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
     }
 
-    .rented-fields.open {
-      display: block;
-    }
-
-    .vc-actions {
-      margin-top: 10px;
+    /* Vehicle Usage Grid */
+    .usage-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
       gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .act-btn {
-      min-height: 44px;
-      padding: 0 12px;
-      border-radius: 11px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-
-    .act-btn:active {
-      transform: scale(0.98);
-    }
-
-    .act-btn.save {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .act-btn.wa {
-      background: #f0fdf4;
-      border-color: #bbf7d0;
-      color: #15803d;
-    }
-
-    .act-btn.del {
-      background: var(--danger-soft);
-      border-color: var(--danger-border);
-      color: var(--danger);
-    }
-
-    /* Associate & Receptionist Directory Item */
-    .assoc-item {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px;
-      background: #ffffff;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .assoc-item.blocked {
+    .usage-item {
       background: #f8fafc;
-      border-color: var(--danger-border);
-    }
-
-    .assoc-item-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .cred-box {
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 13.5px;
+      padding: 10px 12px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .assoc-item-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 8px;
-    }
-
-    /* Admin Top Bar & Tools */
-    .admin-top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .tool-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .tool-btn {
-      min-height: 44px;
-      padding: 0 14px;
-      border-radius: 11px;
-      font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      flex: 1;
-      min-width: 135px;
     }
 
-    .tool-btn.wa {
-      background: #f0fdf4;
-      border-color: #bbf7d0;
-      color: #15803d;
-    }
-
-    /* Toast Notification */
+    /* Toast */
     .toast {
       position: fixed;
-      top: calc(76px + var(--safe-top));
+      top: calc(74px + var(--safe-top));
       left: 50%;
       transform: translateX(-50%);
-      z-index: 80;
+      z-index: 95;
       background: #0f172a;
       color: #ffffff;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.3);
       max-width: 92vw;
       text-align: center;
       display: none;
     }
 
-    /* STRICT ISOLATION FOR 10:00 AM MODAL — NEVER BLEEDS WHEN CLOSED */
+    /* 10 AM Modal — Strictly Hidden Unless .open */
     .modal-backdrop {
       display: none !important;
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       z-index: 90;
       background: rgba(15, 23, 42, 0.72);
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
-      padding: 12px 12px calc(16px + var(--safe-bottom));
+      padding: 14px;
     }
 
     .modal-backdrop.open {
       display: flex !important;
     }
 
-    @media (min-width: 640px) {
-      .modal-backdrop.open {
-        align-items: center;
-      }
-    }
-
     .modal-card {
       width: 100%;
       max-width: 520px;
       background: #ffffff;
-      border-radius: 22px;
+      border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
-      max-height: 85vh;
+      max-height: 84vh;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
     }
 
     .modal-head {
       background: linear-gradient(135deg, #065f46 0%, #059669 100%);
       color: #ffffff;
-      padding: 18px 20px;
+      padding: 16px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
     .modal-body {
-      padding: 16px 18px;
+      padding: 16px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       display: flex;
@@ -953,42 +801,34 @@
       gap: 10px;
     }
 
-    .modal-item {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      border-radius: 12px;
-      padding: 13px;
-    }
-
     .modal-foot {
-      padding: 14px 18px;
+      padding: 12px 16px;
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: 1.5fr 1fr;
-      gap: 10px;
+      gap: 8px;
     }
 
-    /* Sticky Bottom Thumb Bar for iOS & Android */
+    /* Sticky Bottom Mobile Role Bar */
     .mobile-bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 45;
-      height: calc(60px + var(--safe-bottom));
+      height: calc(58px + var(--safe-bottom));
       background: #ffffff;
       border-top: 1px solid var(--border);
-      padding: 5px 10px calc(5px + var(--safe-bottom));
+      padding: 4px 10px calc(4px + var(--safe-bottom));
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
     }
 
     .mbn-btn {
-      min-height: 46px;
       border: none;
-      border-radius: 10px;
+      border-radius: 9px;
       background: transparent;
       color: var(--muted);
       font-family: inherit;
@@ -1002,56 +842,47 @@
       cursor: pointer;
     }
 
-    .mbn-btn .mbn-ico {
-      font-size: 17px;
-      line-height: 1;
-    }
-
     .mbn-btn.active {
       background: var(--primary-soft);
       color: var(--primary);
     }
 
-    @media (max-width: 768px) {
-      input, select, textarea {
-        font-size: 16px !important;
-      }
-      .desktop-role-tabs {
-        display: none !important;
-      }
-    }
-
-    .empty-state {
+    .empty-box {
       text-align: center;
-      padding: 30px 16px;
-      color: var(--muted);
-      font-size: 13.5px;
-      font-weight: 500;
+      padding: 26px 14px;
       border: 1px dashed #cbd5e1;
-      border-radius: 14px;
+      border-radius: 12px;
       background: #f8fafc;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
     }
 
     footer {
       text-align: center;
       font-size: 12px;
       color: var(--muted);
-      padding: 16px 12px 12px;
+      padding: 14px 10px 8px;
       line-height: 1.6;
     }
 
-    /* Clean A4 Print / PDF Daily Dispatch Sheet */
+    .print-only-header {
+      display: none;
+    }
+
     @media print {
       body {
         background: #ffffff !important;
-        padding: 0 !important;
       }
-      .topbar, .toast, .modal-backdrop, footer, .mobile-bottom-nav,
-      .btn-logout, .tool-row, .filter-bar, .dispatch-box,
-      .vc-actions, .seg-tabs, #recepAddVehicleOptForm,
-      #recepSearchInput, #adminSearchInput, .veh-usage-box,
-      #viewLogin, #viewAssociate, #adminCloudCard, #adminBackupCard {
+      .topbar, .mobile-bottom-nav, .toast, .modal-backdrop, .no-print,
+      .dispatch-panel, .action-grid, .filter-row, .btn-logout, .admin-subtabs {
         display: none !important;
+      }
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid #065f46;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
       }
       main.container {
         max-width: 100% !important;
@@ -1072,602 +903,1683 @@
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Top Header & Role Switcher -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark">MV</div>
-        <div>
-          <h1>Magadh Vatika Site Visits</h1>
-          <p>Helping Human Infratech Pvt. Ltd. • Ashiyana Branch, Patna</p>
+      <div class="topbar-row-1">
+        <div class="brand">
+          <div class="brand-mark">MV</div>
+          <div>
+            <h1>Magadh Vatika Site Visits</h1>
+            <p>Helping Human Infratech Pvt. Ltd. • Patna</p>
+          </div>
+        </div>
+        <div class="header-status-group">
+          <span id="syncStatusBadge" class="sync-pill">💾 Local</span>
+          <span id="liveClock" class="clock-pill">--:--:--</span>
+          <button type="button" id="btnHeaderAlert" class="btn-header-alert">🔔 10 AM Alert</button>
         </div>
       </div>
-      <div class="header-right">
-        <span class="header-credit">Made by Sunny Dev Anand • 7667765215</span>
-        <div class="header-actions">
-          <span id="cloudSyncBadge" class="sync-pill">💾 Local</span>
-          <span id="liveClock" class="clock-pill">--:--:--</span>
-          <button type="button" class="btn-header-alert" onclick="trigger10AMAlert(true)">
-            🔔 10 AM Alert
-          </button>
-        </div>
+
+      <!-- Top Role Switcher Pills -->
+      <div class="top-role-bar" role="tablist">
+        <button type="button" id="topRoleAssoc" class="role-pill-btn active" data-role="associate">👤 Associate</button>
+        <button type="button" id="topRoleRecep" class="role-pill-btn" data-role="receptionist">🚗 Receptionist</button>
+        <button type="button" id="topRoleAdmin" class="role-pill-btn" data-role="admin">🛡️ Main Admin</button>
       </div>
     </div>
   </header>
 
-  <!-- Toast -->
   <div id="toast" class="toast"></div>
 
   <main class="container">
+    <div class="print-only-header">
+      <h2>Helping Human Infratech Pvt. Ltd. — Magadh Vatika Daily Site Visit &amp; Dispatch Sheet</h2>
+      <p>Ashiyana Digha, Patna | Generated on <span id="printTimestamp"></span> | Made by Sunny Dev Anand • 7667765215</p>
+    </div>
 
-    <!-- ========================================================= -->
-    <!-- VIEW 1: 3-ROLE LOGIN SCREEN                               -->
-    <!-- ========================================================= -->
-    <section id="viewLogin" class="view-section active">
-      <div class="card">
-        <div class="seg-tabs three-cols desktop-role-tabs">
-          <button type="button" id="loginTabAssoc" class="seg-btn active" onclick="switchLoginTab('assoc')">
-            👤 Associate
-          </button>
-          <button type="button" id="loginTabRecep" class="seg-btn" onclick="switchLoginTab('recep')">
-            🚗 Receptionist
-          </button>
-          <button type="button" id="loginTabAdmin" class="seg-btn" onclick="switchLoginTab('admin')">
-            🛡️ Main Admin
-          </button>
-        </div>
-
-        <!-- 1. Associate Login Form -->
-        <div id="assocLoginPane">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">Associate Site Visit Login</h2>
-              <p class="card-sub">Admin dwara banaya gaya Associate Username aur Password dalein</p>
-            </div>
-          </div>
-
-          <form id="assocLoginForm">
-            <div class="form-group">
-              <label for="loginAssocUser">Associate Username / ID *</label>
-              <input type="text" id="loginAssocUser" autocomplete="username" autocapitalize="off" autocorrect="off" required placeholder="e.g. amit01" />
-            </div>
-            <div class="form-group">
-              <label for="loginAssocPass">Password *</label>
-              <input type="password" id="loginAssocPass" autocomplete="current-password" required placeholder="••••" />
-            </div>
-            <button type="submit" class="btn-primary">Login to Book Site Visit</button>
-          </form>
-
-          <button type="button" class="btn-secondary" onclick="fillDemoAssociate()">
-            ⚡ 1-Tap Demo Associate Login (amit01 / 1234)
-          </button>
-        </div>
-
-        <!-- 2. Receptionist Login Form -->
-        <div id="recepLoginPane" style="display: none;">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">Receptionist Site & Vehicle Desk</h2>
-              <p class="card-sub">Sirf Receptionist hi vehicle assign aur dispatch kar sakti hain</p>
-            </div>
-          </div>
-
-          <form id="recepLoginForm">
-            <div class="form-group">
-              <label for="loginRecepUser">Receptionist Username *</label>
-              <input type="text" id="loginRecepUser" autocomplete="username" autocapitalize="off" autocorrect="off" required placeholder="e.g. shalu" />
-            </div>
-            <div class="form-group">
-              <label for="loginRecepPass">Password / PIN *</label>
-              <input type="password" id="loginRecepPass" autocomplete="current-password" required placeholder="••••" />
-            </div>
-            <button type="submit" class="btn-primary">Login to Receptionist Desk</button>
-          </form>
-
-          <button type="button" class="btn-secondary" onclick="fillDemoReceptionist()">
-            ⚡ 1-Tap Demo Receptionist Login (shalu / 1111)
-          </button>
-        </div>
-
-        <!-- 3. Main Admin Login Form -->
-        <div id="adminLoginPane" style="display: none;">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">Main Admin Oversight Panel</h2>
-              <p class="card-sub">Associates, Receptionist IDs, Live Cloud Sync aur Reports Control</p>
-            </div>
-          </div>
-
-          <form id="adminPinForm">
-            <div class="form-group">
-              <label for="adminPinInput">Main Admin PIN *</label>
-              <input type="password" id="adminPinInput" inputmode="numeric" pattern="[0-9]*" maxlength="8" required placeholder="Enter Admin PIN (9999)" />
-            </div>
-            <button type="submit" class="btn-primary">Unlock Main Admin Panel</button>
-          </form>
-
-          <button type="button" class="btn-secondary" onclick="quickUnlockAdmin()">
-            ⚡ Admin Quick Login (9999)
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- VIEW 2: ASSOCIATE BOOKING PANEL                           -->
-    <!-- ========================================================= -->
-    <section id="viewAssociate" class="view-section">
-      <div class="assoc-banner">
-        <div class="assoc-banner-info">
-          <h3 id="loggedAssocName">Associate Name</h3>
-          <p id="loggedAssocMeta">ID: -- • Mobile: --</p>
-        </div>
-        <button type="button" class="btn-logout" onclick="logoutAssociate()">Logout</button>
-      </div>
-
-      <!-- Booking Form Card -->
-      <div class="card">
+    <!-- =================================================================== -->
+    <!-- ROLE 1: ASSOCIATE PORTAL                                            -->
+    <!-- =================================================================== -->
+    <section id="sectionAssociate" class="role-section active">
+      <!-- Associate Login Card -->
+      <div id="assocLoginCard" class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Book Client Site Visit</h2>
-            <p class="card-sub">Aapki ID automatically linked hai — Receptionist vehicle arrange karengi</p>
+            <h2 class="card-title">Associate Site Visit Login</h2>
+            <p class="card-sub">Apna Associate Username / ID aur Password enter karein</p>
           </div>
         </div>
-
-        <form id="bookingForm">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="clientName">Client Name *</label>
-              <input type="text" id="clientName" required placeholder="Client ka poora naam" />
-            </div>
-            <div class="form-group">
-              <label for="clientPhone">Client Mobile (10-digit) *</label>
-              <input type="tel" id="clientPhone" inputmode="numeric" pattern="[0-9]*" maxlength="10" oninput="checkDuplicateClientMobile(this.value)" required placeholder="e.g. 9835012345" />
-            </div>
-          </div>
-
-          <!-- Duplicate Active Client Warning Banner -->
-          <div id="duplicateClientWarning" style="display:none;background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:10px 13px;font-size:12.5px;font-weight:700;margin-bottom:14px;"></div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="projectName">Project / Site *</label>
-              <select id="projectName" required>
-                <option value="Magadh Vatika - Ashiyana Digha" selected>Magadh Vatika - Ashiyana Digha</option>
-                <option value="Magadh Vatika Phase 2">Magadh Vatika Phase 2</option>
-                <option value="Greater Patna Commercial">Greater Patna Commercial</option>
-                <option value="Sonpur Project">Sonpur Project</option>
-                <option value="Aero City">Aero City</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="plotNumber">Preferred Plot / Sector (Optional)</label>
-              <input type="text" id="plotNumber" placeholder="e.g. Block A - Plot 14" />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="visitDate">Visit Date *</label>
-              <input type="date" id="visitDate" required />
-            </div>
-            <div class="form-group">
-              <label for="visitTimeSlot">Pickup Time *</label>
-              <select id="visitTimeSlot" required>
-                <option value="10:30 AM">10:30 AM</option>
-                <option value="11:00 AM">11:00 AM</option>
-                <option value="11:30 AM" selected>11:30 AM</option>
-                <option value="12:00 PM">12:00 PM</option>
-                <option value="12:30 PM">12:30 PM</option>
-                <option value="01:00 PM">01:00 PM</option>
-                <option value="02:00 PM">02:00 PM</option>
-                <option value="02:30 PM">02:30 PM</option>
-                <option value="03:00 PM">03:00 PM</option>
-                <option value="03:30 PM">03:30 PM</option>
-                <option value="04:00 PM">04:00 PM</option>
-                <option value="04:30 PM">04:30 PM</option>
-                <option value="05:00 PM">05:00 PM</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="pickupLocation">Pickup Location *</label>
-              <input type="text" id="pickupLocation" required placeholder="e.g. Ashiyana Branch Office / Bailey Road" />
-            </div>
-            <div class="form-group">
-              <label for="numberOfClients">Number of Clients *</label>
-              <input type="number" id="numberOfClients" inputmode="numeric" pattern="[0-9]*" min="1" max="50" value="1" required placeholder="1 to 10+" />
-            </div>
-          </div>
-
+        <form id="formAssocLogin">
           <div class="form-group">
-            <label for="visitRemarks">Remarks / Notes (Optional)</label>
-            <textarea id="visitRemarks" placeholder="Client requirement, budget ya pickup landmark..."></textarea>
+            <label for="assocLoginUser">Associate Username / ID *</label>
+            <input type="text" id="assocLoginUser" autocomplete="username" autocapitalize="off" autocorrect="off" required placeholder="e.g. amit01" />
           </div>
-
-          <button type="submit" class="btn-primary">Confirm & Submit Site Visit</button>
+          <div class="form-group">
+            <label for="assocLoginPass">Password *</label>
+            <input type="password" id="assocLoginPass" autocomplete="current-password" required placeholder="••••" />
+          </div>
+          <button type="submit" class="btn-primary">Login to Book Site Visit</button>
         </form>
-
-        <!-- Post-Booking Confirmation -->
-        <div id="bookingConfirmBox" class="confirm-box">
-          <h4>✅ Site Visit Booked Successfully!</h4>
-          <p id="bookingConfirmText"></p>
-          <button type="button" class="btn-wa-full" onclick="shareLastBookingWA()">
-            📲 Share Booking on WhatsApp
-          </button>
-        </div>
+        <button type="button" id="btnDemoAssoc" class="btn-secondary">⚡ 1-Tap Demo Associate Fill (amit01 / 1234)</button>
       </div>
 
-      <!-- My Booked Visits -->
-      <div class="card">
+      <!-- Associate Logged-In Workspace -->
+      <div id="assocWorkspace" style="display: none;">
+        <div class="user-banner">
+          <div>
+            <h3 id="assocBannerName">Associate Name</h3>
+            <p id="assocBannerMeta">ID: -- • Mobile: --</p>
+          </div>
+          <button type="button" id="btnLogoutAssoc" class="btn-logout">Logout</button>
+        </div>
+
+        <!-- Book New Client Site Visit -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Book New Client Site Visit</h2>
+              <p class="card-sub">Visit submit karte hi Receptionist desk par live dikhega</p>
+            </div>
+          </div>
+
+          <form id="formNewVisit">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="visitClientName">Client Full Name *</label>
+                <input type="text" id="visitClientName" required placeholder="Client ka poora naam" />
+              </div>
+              <div class="form-group">
+                <label for="visitClientMobile">Client Mobile (10-digit) *</label>
+                <input type="tel" id="visitClientMobile" inputmode="numeric" maxlength="10" required placeholder="e.g. 9835012345" />
+              </div>
+            </div>
+
+            <div id="duplicateMobileBanner" class="warn-banner"></div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="visitDateInput">Visit Date *</label>
+                <input type="date" id="visitDateInput" required />
+              </div>
+              <div class="form-group">
+                <label for="visitTimeSlot">Pickup Time Slot *</label>
+                <select id="visitTimeSlot" required>
+                  <option value="10:00 AM">10:00 AM</option>
+                  <option value="10:30 AM">10:30 AM</option>
+                  <option value="11:00 AM">11:00 AM</option>
+                  <option value="11:30 AM" selected>11:30 AM</option>
+                  <option value="12:00 PM">12:00 PM</option>
+                  <option value="12:30 PM">12:30 PM</option>
+                  <option value="01:30 PM">01:30 PM</option>
+                  <option value="02:30 PM">02:30 PM</option>
+                  <option value="03:30 PM">03:30 PM</option>
+                  <option value="04:30 PM">04:30 PM</option>
+                  <option value="05:00 PM">05:00 PM</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="visitPickup">Pickup Location *</label>
+                <input type="text" id="visitPickup" required placeholder="e.g. Ashiyana Digha / Saguna More / Bailey Road" />
+              </div>
+              <div class="form-group">
+                <label for="visitVisitors">Number of Visitors *</label>
+                <input type="number" id="visitVisitors" inputmode="numeric" min="1" max="30" value="1" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="visitProject">Project / Plot Interest *</label>
+                <select id="visitProject" required>
+                  <option value="Magadh Vatika - Ashiyana Digha" selected>Magadh Vatika - Ashiyana Digha</option>
+                  <option value="Magadh Vatika Phase 2">Magadh Vatika Phase 2</option>
+                  <option value="Magadh Vatika Commercial">Magadh Vatika Commercial</option>
+                  <option value="Greater Patna Township">Greater Patna Township</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="visitNotes">Notes / Plot Requirement</label>
+                <input type="text" id="visitNotes" placeholder="e.g. 1200 sq.ft residential plot, East facing" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary">Confirm &amp; Submit Site Visit</button>
+          </form>
+
+          <div id="bookingSuccessBox" class="confirm-box">
+            <strong style="color:var(--primary);font-size:15px;">✅ Site Visit Booked &amp; Synced Live!</strong>
+            <p id="bookingSuccessText" style="font-size:13px;margin-top:4px;"></p>
+            <button type="button" id="btnShareLastBookingWA" class="btn-sm wa" style="margin-top:10px;width:100%;">📲 Share Booking Details on WhatsApp</button>
+          </div>
+        </div>
+
+        <!-- My Booked Visits -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">My Booked Visits</h2>
+              <p class="card-sub">Live Vehicle/Driver status dekhein, Lead Outcome update karein ya visit cancel karein</p>
+            </div>
+          </div>
+          <div id="assocVisitsContainer" class="visit-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ROLE 2: RECEPTIONIST PORTAL (EXCLUSIVE CAB & DRIVER DISPATCH)       -->
+    <!-- =================================================================== -->
+    <section id="sectionReceptionist" class="role-section">
+      <!-- Receptionist Login Card -->
+      <div id="recepLoginCard" class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">My Booked Visits</h2>
-            <p class="card-sub">Live vehicle status dekhein, lead tag update karein ya booking cancel karein</p>
+            <h2 class="card-title">Receptionist Vehicle &amp; Dispatch Login</h2>
+            <p class="card-sub">Exclusive Cab Assignment, Driver Dispatch &amp; Daily Sheet Control</p>
           </div>
         </div>
-        <div id="myVisitsList" class="visit-list"></div>
+        <form id="formRecepLogin">
+          <div class="form-group">
+            <label for="recepLoginUser">Receptionist Username *</label>
+            <input type="text" id="recepLoginUser" autocomplete="username" autocapitalize="off" autocorrect="off" required placeholder="e.g. shalu" />
+          </div>
+          <div class="form-group">
+            <label for="recepLoginPass">Password *</label>
+            <input type="password" id="recepLoginPass" autocomplete="current-password" required placeholder="••••" />
+          </div>
+          <button type="submit" class="btn-primary">Login to Receptionist Desk</button>
+        </form>
+        <button type="button" id="btnDemoRecep" class="btn-secondary">⚡ 1-Tap Demo Receptionist Fill (shalu / 1111)</button>
       </div>
-    </section>
 
-    <!-- ========================================================= -->
-    <!-- VIEW 3: RECEPTIONIST PANEL (EXCLUSIVE VEHICLE OWNERSHIP)  -->
-    <!-- ========================================================= -->
-    <section id="viewReceptionist" class="view-section">
-      <div class="card">
-        <div class="admin-top-bar">
+      <!-- Receptionist Logged-In Workspace -->
+      <div id="recepWorkspace" style="display: none;">
+        <div class="user-banner">
           <div>
-            <h2 id="recepHeaderTitle" class="card-title">Receptionist Desk</h2>
-            <p class="card-sub">100% Exclusive Vehicle Assignment & Dispatch Control</p>
+            <h3 id="recepBannerName">Shalu (Receptionist)</h3>
+            <p>Exclusive Vehicle Assignment &amp; Dispatch Desk</p>
           </div>
-          <button type="button" class="btn-logout" onclick="logoutReceptionist()">Logout</button>
-        </div>
-
-        <div class="tool-row">
-          <button type="button" id="btnMuteVoiceRecep" class="tool-btn" onclick="toggleVoiceMute()">🔊 Voice Alert: ON</button>
-          <button type="button" class="tool-btn wa" onclick="shareAllFilteredWA()">📲 Group Schedule WA</button>
-          <button type="button" class="tool-btn" onclick="printDispatchSheet()">🖨️ Print / PDF Sheet</button>
-        </div>
-
-        <!-- Summary Strip -->
-        <div class="stats-strip">
-          <div class="stat-box">
-            <div id="recepStatTotal" class="stat-num">0</div>
-            <div class="stat-lbl">Total Visits</div>
-          </div>
-          <div class="stat-box">
-            <div id="recepStatPending" class="stat-num" style="color:#b45309;">0</div>
-            <div class="stat-lbl">Pending Vehicle</div>
-          </div>
-          <div class="stat-box">
-            <div id="recepStatArranged" class="stat-num" style="color:#065f46;">0</div>
-            <div class="stat-lbl">Assigned / Active</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btnPrintDispatch" class="btn-sm no-print">🖨️ Print / PDF Daily Dispatch Sheet</button>
+            <button type="button" id="btnLogoutRecep" class="btn-logout">Logout</button>
           </div>
         </div>
 
-        <!-- Receptionist Exclusive Vehicle / Cab Master Options -->
-        <div class="veh-usage-box" style="background:#f0fdf4;border-color:var(--primary-border);">
-          <div class="veh-usage-title">
-            <span style="color:var(--primary);">🚗 Vehicle / Cab Master Options (Receptionist Only)</span>
-            <span style="font-size:11px;font-weight:600;color:var(--muted);">Apne Hisaab Se Gaadi Option Jodein</span>
-          </div>
-          <form id="recepAddVehicleOptForm" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
-            <input type="text" id="recepNewVehicleOptionName" required placeholder="e.g. Office Bolero (BR01-HH-1001) / Rented Cab" style="flex:1;min-width:190px;min-height:44px;background:#ffffff;" />
-            <button type="submit" class="act-btn save" style="min-height:44px;padding:0 16px;">➕ Add Option</button>
-          </form>
-          <div id="recepVehicleUsageGrid" class="veh-usage-grid"></div>
-        </div>
-
-        <!-- Date Filter Pills -->
-        <div class="filter-bar">
-          <button type="button" id="rfToday" class="pill-btn active" onclick="setVisitFilter('today')">Today</button>
-          <button type="button" id="rfTomorrow" class="pill-btn" onclick="setVisitFilter('tomorrow')">Tomorrow</button>
-          <button type="button" id="rfAll" class="pill-btn" onclick="setVisitFilter('all')">All</button>
-          <input type="date" id="rfCustomDate" class="date-filter-input" onchange="setCustomDateFilter(this.value)" />
-        </div>
-
-        <!-- Instant Search Bar -->
-        <div class="form-group" style="margin-bottom:14px;">
-          <input type="search" id="recepSearchInput" oninput="setVisitSearch(this.value)" placeholder="🔍 Search Client Name, Mobile, Associate, Project or Pickup..." style="min-height:44px;background:#ffffff;" />
-        </div>
-
-        <!-- Receptionist Visits List -->
-        <div id="recepVisitsList" class="visit-list"></div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- VIEW 4: MAIN ADMIN PANEL (READ-ONLY OVERSIGHT & USERS)    -->
-    <!-- ========================================================= -->
-    <section id="viewAdmin" class="view-section">
-      <div class="card">
-        <div class="admin-top-bar">
-          <div>
-            <h2 class="card-title">Main Admin Panel</h2>
-            <p class="card-sub">Read-Only Vehicle Oversight, Reports & Team Credentials</p>
-          </div>
-          <button type="button" class="btn-logout" onclick="logoutAdmin()">🔒 Lock Admin</button>
-        </div>
-
-        <!-- 2 Main Tabs -->
-        <div class="seg-tabs">
-          <button type="button" id="adminTabOversight" class="seg-btn active" onclick="switchAdminTab('oversight')">
-            📋 All Visits & Reports (<span id="visitsCountBadge">0</span>)
-          </button>
-          <button type="button" id="adminTabUsers" class="seg-btn" onclick="switchAdminTab('users')">
-            👥 Associates & Receptionist (<span id="usersCountBadge">0</span>)
-          </button>
-        </div>
-
-        <!-- ======================================================= -->
-        <!-- TAB A: ALL VISITS (READ-ONLY OVERSIGHT) & CLOUD SYNC    -->
-        <!-- ======================================================= -->
-        <div id="adminPaneOversight">
-          <div class="tool-row">
-            <button type="button" class="tool-btn" onclick="trigger10AMAlert(true)">🔔 Test 10:00 AM Alert</button>
-            <button type="button" class="tool-btn wa" onclick="shareAllFilteredWA()">📲 WhatsApp Report</button>
-            <button type="button" class="tool-btn" onclick="printDispatchSheet()">🖨️ Print / PDF Sheet</button>
-            <button type="button" class="tool-btn" onclick="exportVisitsCSV()">📊 Excel / CSV</button>
-          </div>
-
-          <!-- Firebase Multi-Device Live Cloud Sync Card -->
-          <div id="adminCloudCard" style="background:#f0fdf4;border:1px solid var(--primary-border);border-radius:14px;padding:14px;margin-bottom:14px;">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">
-              <div>
-                <strong style="font-size:13.5px;color:var(--primary);">☁️ Multi-Device Live Cloud Sync (Google Firebase Realtime DB)</strong>
-                <div style="font-size:11.5px;color:#334155;">Sabhi Associates ke phones aur Receptionist PC ko live connect karne ke liye Firebase URL dalein</div>
-              </div>
-              <span id="adminCloudStatusText" style="font-size:11.5px;font-weight:800;color:var(--muted);">Not Connected</span>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
-              <input type="url" id="firebaseUrlInput" autocapitalize="off" autocorrect="off" placeholder="https://your-project-default-rtdb.firebaseio.com" style="flex:1;min-width:210px;min-height:44px;background:#ffffff;" />
-              <button type="button" class="act-btn save" style="min-height:44px;padding:0 14px;" onclick="connectFirebaseSync()">🔗 Connect & Sync</button>
-              <button type="button" class="act-btn" style="min-height:44px;padding:0 12px;" onclick="disconnectFirebaseSync()">Disconnect</button>
-            </div>
-            <div style="font-size:11px;color:#334155;background:#ffffff;border:1px solid #d1fae5;border-radius:9px;padding:8px 10px;line-height:1.45;">
-              <strong>3-Step Setup:</strong> 1) Firebase Console → Build → Realtime Database → Create Database. 2) Rules tab me <code>{ "rules": { ".read": true, ".write": true } }</code> publish karein. 3) Upar wala <code>.firebaseio.com</code> URL paste karke Connect dabayein.
-            </div>
-          </div>
-
-          <!-- Daily Office Backup & Restore -->
-          <div id="adminBackupCard" style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <!-- Fleet Vehicles Master Manager -->
+        <div class="card no-print">
+          <div class="card-header">
             <div>
-              <strong style="font-size:13px;color:var(--text);">💾 Office Backup & Restore (.JSON)</strong>
-              <div style="font-size:11.5px;color:var(--muted);">Associates, Receptionist & Visits ka safe backup download ya restore karein</div>
+              <h2 class="card-title">Fleet Vehicles Master</h2>
+              <p class="card-sub">Company cabs aur drivers add ya remove karein (Dropdown me auto-update hoga)</p>
             </div>
-            <div style="display:flex;gap:8px;">
-              <button type="button" class="act-btn save" style="min-height:40px;padding:0 12px;" onclick="downloadOfficeBackup()">⬇️ Backup JSON</button>
-              <label class="act-btn" style="min-height:40px;padding:0 12px;margin:0;cursor:pointer;">
-                ⬆️ Restore JSON
-                <input type="file" id="restoreBackupFile" accept=".json" style="display:none;" onchange="restoreOfficeBackup(event)" />
+          </div>
+          <form id="formAddFleet" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <input type="text" id="newFleetInput" required placeholder="e.g. Innova (BR-01-PE-7890) - Driver Deepak" style="flex:1;min-width:220px;" />
+            <button type="submit" class="btn-sm primary" style="min-height:46px;padding:0 16px;">➕ Add Vehicle</button>
+          </form>
+          <div id="fleetChipsList" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
+
+        <!-- Dispatch Schedule & Filters -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Site Visit Vehicle Dispatch Desk</h2>
+              <p class="card-sub">Vehicle assign karke 'Save &amp; Verify Dispatch' dabayein</p>
+            </div>
+          </div>
+
+          <div class="filter-row no-print">
+            <input type="date" id="recepDateFilter" style="width:auto;min-height:38px;padding:6px 11px;font-size:14px;" />
+            <button type="button" id="btnRecepToday" class="chip-btn">Today</button>
+            <button type="button" id="btnRecepAllDates" class="chip-btn">All Dates</button>
+          </div>
+
+          <div class="filter-row no-print" id="recepStatusFilterBar">
+            <button type="button" class="chip-btn active" data-rstatus="All">All</button>
+            <button type="button" class="chip-btn" data-rstatus="Pending Vehicle">Pending Vehicle</button>
+            <button type="button" class="chip-btn" data-rstatus="Vehicle Assigned">Vehicle Assigned</button>
+            <button type="button" class="chip-btn" data-rstatus="Completed">Completed</button>
+            <button type="button" class="chip-btn" data-rstatus="Cancelled">Cancelled</button>
+          </div>
+
+          <div id="recepVisitsContainer" class="visit-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ROLE 3: MAIN ADMIN PORTAL (READ-ONLY OVERSIGHT & CREDENTIALS)       -->
+    <!-- =================================================================== -->
+    <section id="sectionAdmin" class="role-section">
+      <!-- Admin Login Card -->
+      <div id="adminLoginCard" class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Main Admin Oversight Login</h2>
+            <p class="card-sub">Read-Only Oversight, Vehicle Usage Reports, Team Credentials &amp; Cloud Sync</p>
+          </div>
+        </div>
+        <form id="formAdminLogin">
+          <div class="form-group">
+            <label for="adminPinInput">Main Admin PIN *</label>
+            <input type="password" id="adminPinInput" inputmode="numeric" maxlength="8" required placeholder="Enter PIN (9999)" />
+          </div>
+          <button type="submit" class="btn-primary">Unlock Main Admin Portal</button>
+        </form>
+        <button type="button" id="btnDemoAdmin" class="btn-secondary">⚡ 1-Tap Demo Admin Fill (9999)</button>
+      </div>
+
+      <!-- Admin Logged-In Workspace -->
+      <div id="adminWorkspace" style="display: none;">
+        <div class="user-banner">
+          <div>
+            <h3>Main Admin Oversight Portal</h3>
+            <p>Helping Human Infratech Pvt. Ltd. • Read-Only Visit Oversight</p>
+          </div>
+          <button type="button" id="btnLogoutAdmin" class="btn-logout">🔒 Lock Admin</button>
+        </div>
+
+        <!-- 4 Admin Sub-tabs -->
+        <div class="admin-subtabs no-print">
+          <button type="button" class="subtab-btn active" data-admintab="oversight">1. All Visits &amp; Usage</button>
+          <button type="button" class="subtab-btn" data-admintab="credentials">2. Team Credentials</button>
+          <button type="button" class="subtab-btn" data-admintab="cloud">3. Cloud Sync &amp; Backup</button>
+          <button type="button" class="subtab-btn" data-admintab="alert10am">4. 10 AM Alert Preview</button>
+        </div>
+
+        <!-- SUBTAB 1: All Visits & Vehicle Usage (Strict Read-Only) -->
+        <div id="adminSubOversight" class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">All Visits &amp; Vehicle Usage (Read-Only)</h2>
+              <p class="card-sub">Vehicle assignment aur dispatch sirf Receptionist desk se manage hota hai</p>
+            </div>
+            <input type="date" id="adminDateFilter" class="no-print" style="width:auto;min-height:38px;padding:6px 11px;font-size:14px;" />
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div id="kpiTotalVisits" class="kpi-num">0</div>
+              <div class="kpi-lbl">Total Visits</div>
+            </div>
+            <div class="kpi-card">
+              <div id="kpiVehiclesAssigned" class="kpi-num" style="color:var(--blue);">0</div>
+              <div class="kpi-lbl">Vehicles Assigned</div>
+            </div>
+            <div class="kpi-card">
+              <div id="kpiPendingDispatch" class="kpi-num" style="color:var(--amber);">0</div>
+              <div class="kpi-lbl">Pending Dispatch</div>
+            </div>
+            <div class="kpi-card">
+              <div id="kpiHotLeads" class="kpi-num" style="color:var(--purple);">0</div>
+              <div class="kpi-lbl">Hot / Token Leads</div>
+            </div>
+          </div>
+
+          <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;">🚗 Today's Vehicle Usage Breakdown</h3>
+          <div id="adminVehicleUsageGrid" class="usage-grid"></div>
+
+          <h3 style="font-size:14px;font-weight:800;margin:12px 0 8px;">📋 Master Site Visit Log (Read-Only)</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Client &amp; Mobile</th>
+                  <th>Associate</th>
+                  <th>Pickup &amp; Project</th>
+                  <th>Vehicle &amp; Audit Stamp</th>
+                  <th>Status &amp; Lead Tag</th>
+                </tr>
+              </thead>
+              <tbody id="adminMasterTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUBTAB 2: Team Credentials -->
+        <div id="adminSubCredentials" class="card" style="display: none;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Team Credentials Management</h2>
+              <p class="card-sub">Associates aur Receptionist ke login ID/Password banayein ya edit karein</p>
+            </div>
+          </div>
+
+          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:16px;">
+            <h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">➕ Add New Associate or Receptionist Account</h3>
+            <form id="formCreateUser">
+              <div class="form-row form-row-3">
+                <div class="form-group">
+                  <label for="newUserRole">Role *</label>
+                  <select id="newUserRole" required>
+                    <option value="associate" selected>Associate</option>
+                    <option value="receptionist">Receptionist</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="newUserName">Full Name *</label>
+                  <input type="text" id="newUserName" required placeholder="e.g. Priya Sharma" />
+                </div>
+                <div class="form-group">
+                  <label for="newUserMobile">Mobile Number *</label>
+                  <input type="tel" id="newUserMobile" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="newUserUsername">Username / ID *</label>
+                  <input type="text" id="newUserUsername" autocapitalize="off" autocorrect="off" required placeholder="e.g. priya02" />
+                </div>
+                <div class="form-group">
+                  <label for="newUserPassword">Password *</label>
+                  <input type="text" id="newUserPassword" autocapitalize="off" autocorrect="off" required placeholder="e.g. 1234" />
+                </div>
+              </div>
+              <button type="submit" class="btn-primary">Create Team Account</button>
+            </form>
+          </div>
+
+          <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;">Receptionist Accounts</h3>
+          <div id="adminRecepList" style="margin-bottom:16px;"></div>
+
+          <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;">Associate Accounts</h3>
+          <div id="adminAssocList"></div>
+        </div>
+
+        <!-- SUBTAB 3: Cloud Sync & Backup -->
+        <div id="adminSubCloud" class="card" style="display: none;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Firebase Live Cloud Sync &amp; Backup</h2>
+              <p class="card-sub">Har 4 second me sabhi devices ke saath automatic synchronization active hai</p>
+            </div>
+          </div>
+
+          <div style="background:var(--primary-soft);border:1px solid var(--primary-border);border-radius:12px;padding:14px;margin-bottom:16px;">
+            <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:4px;">CONNECTED FIREBASE REALTIME DATABASE URL:</div>
+            <div id="displayFirebaseUrl" style="font-size:13px;font-weight:700;word-break:break-all;color:var(--text);margin-bottom:10px;"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" id="btnForceSync" class="btn-sm primary">🔄 Force Sync Now</button>
+              <button type="button" id="btnTestCloudPing" class="btn-sm">📡 Test Connection</button>
+            </div>
+          </div>
+
+          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:14px;">
+            <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;">📊 Reports &amp; Office Data Backup</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" id="btnExportCSV" class="btn-sm primary">📊 Export CSV (Excel)</button>
+              <button type="button" id="btnDownloadJSON" class="btn-sm">⬇️ Download JSON Backup</button>
+              <label class="btn-sm" style="cursor:pointer;margin:0;">
+                ⬆️ Restore JSON Backup
+                <input type="file" id="inputRestoreJSON" accept=".json" style="display:none;" />
               </label>
             </div>
           </div>
-
-          <!-- Overall Stats Strip -->
-          <div class="stats-strip four-cols">
-            <div class="stat-box">
-              <div id="adminStatTotal" class="stat-num">0</div>
-              <div class="stat-lbl">Total Visits</div>
-            </div>
-            <div class="stat-box">
-              <div id="adminStatPending" class="stat-num" style="color:#b45309;">0</div>
-              <div class="stat-lbl">Pending Vehicle</div>
-            </div>
-            <div class="stat-box">
-              <div id="adminStatArranged" class="stat-num" style="color:#065f46;">0</div>
-              <div class="stat-lbl">Assigned / Done</div>
-            </div>
-            <div class="stat-box">
-              <div id="adminStatHot" class="stat-num" style="color:#6b21a8;">0</div>
-              <div class="stat-lbl">Hot / Tokens</div>
-            </div>
-          </div>
-
-          <!-- Today's Vehicle Usage Breakdown Card -->
-          <div class="veh-usage-box">
-            <div class="veh-usage-title">
-              <span>🚗 Today's Vehicle Usage Breakdown</span>
-              <span style="font-size:11px;font-weight:600;color:var(--muted);">Aaj Kis Gaadi Se Kitni Visit Hui</span>
-            </div>
-            <div id="adminTodayVehicleUsageGrid" class="veh-usage-grid"></div>
-          </div>
-
-          <div class="filter-bar">
-            <button type="button" id="afToday" class="pill-btn active" onclick="setVisitFilter('today')">Today</button>
-            <button type="button" id="afTomorrow" class="pill-btn" onclick="setVisitFilter('tomorrow')">Tomorrow</button>
-            <button type="button" id="afAll" class="pill-btn" onclick="setVisitFilter('all')">All</button>
-            <input type="date" id="afCustomDate" class="date-filter-input" onchange="setCustomDateFilter(this.value)" />
-          </div>
-
-          <div class="form-group" style="margin-bottom:14px;">
-            <input type="search" id="adminSearchInput" oninput="setVisitSearch(this.value)" placeholder="🔍 Search Client Name, Mobile, Associate, Project or Pickup..." style="min-height:44px;background:#ffffff;" />
-          </div>
-
-          <!-- Read-Only Oversight Visit Cards -->
-          <div id="adminVisitsList" class="visit-list"></div>
         </div>
 
-        <!-- ======================================================= -->
-        <!-- TAB B: MANAGE ASSOCIATES & RECEPTIONIST CREDENTIALS     -->
-        <!-- ======================================================= -->
-        <div id="adminPaneUsers" style="display: none;">
-          <!-- Create Associate -->
-          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:16px;">
-            <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">➕ Create Associate Login ID</h3>
-            <form id="createAssocForm">
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="newAssocName">Full Name *</label>
-                  <input type="text" id="newAssocName" required placeholder="e.g. Amit Kumar" />
-                </div>
-                <div class="form-group">
-                  <label for="newAssocPhone">Mobile Number *</label>
-                  <input type="tel" id="newAssocPhone" inputmode="numeric" pattern="[0-9]*" maxlength="10" required placeholder="10-digit mobile" />
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="newAssocTeam">Team / Leader Name</label>
-                <input type="text" id="newAssocTeam" placeholder="e.g. Team Ashiyana" />
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="newAssocUser">Username *</label>
-                  <input type="text" id="newAssocUser" autocapitalize="off" autocorrect="off" required placeholder="e.g. amit01" />
-                </div>
-                <div class="form-group">
-                  <label for="newAssocPass">Password *</label>
-                  <input type="text" id="newAssocPass" autocapitalize="off" autocorrect="off" required placeholder="e.g. 1234" />
-                </div>
-              </div>
-              <button type="submit" class="btn-primary">Create Associate Account</button>
-            </form>
+        <!-- SUBTAB 4: 10 AM Alert Preview -->
+        <div id="adminSubAlert10am" class="card" style="display: none;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Automated 10:00 AM Daily Schedule Alert</h2>
+              <p class="card-sub">Roz subah 10:00 AM par aaj ki saari site visits ka alert automatically popup hota hai</p>
+            </div>
           </div>
-
-          <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Active Associates (<span id="assocCountBadge">0</span>)</h3>
-          <div id="associatesList" style="margin-bottom: 20px;"></div>
-
-          <!-- Create Receptionist -->
-          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:16px;">
-            <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">➕ Create Receptionist Login ID</h3>
-            <form id="createRecepForm">
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="newRecepName">Receptionist Name *</label>
-                  <input type="text" id="newRecepName" required placeholder="e.g. Shalu (Receptionist)" />
-                </div>
-                <div class="form-group">
-                  <label for="newRecepPhone">Mobile Number *</label>
-                  <input type="tel" id="newRecepPhone" inputmode="numeric" pattern="[0-9]*" maxlength="10" required placeholder="10-digit mobile" />
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="newRecepUser">Username *</label>
-                  <input type="text" id="newRecepUser" autocapitalize="off" autocorrect="off" required placeholder="e.g. shalu" />
-                </div>
-                <div class="form-group">
-                  <label for="newRecepPass">Password / PIN *</label>
-                  <input type="text" id="newRecepPass" autocapitalize="off" autocorrect="off" required placeholder="e.g. 1111" />
-                </div>
-              </div>
-              <button type="submit" class="btn-primary">Create Receptionist Account</button>
-            </form>
-          </div>
-
-          <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Receptionist Accounts (<span id="recepCountBadge">0</span>)</h3>
-          <div id="receptionistsList" style="margin-bottom: 18px;"></div>
-
-          <!-- Change Main Admin PIN -->
-          <div style="background:#fffbeb;border:1px solid var(--amber-border);border-radius:14px;padding:14px;">
-            <h3 style="font-size:15px;font-weight:800;color:var(--amber);margin-bottom:8px;">🔐 Change Main Admin PIN</h3>
-            <form id="changeAdminPinForm" class="form-row" style="align-items:end;">
-              <div class="form-group" style="margin-bottom:0;">
-                <label for="updatedAdminPin">New Admin PIN (4-8 digits)</label>
-                <input type="text" id="updatedAdminPin" inputmode="numeric" pattern="[0-9]*" maxlength="8" required placeholder="e.g. 9999" />
-              </div>
-              <button type="submit" class="btn-primary" style="min-height:48px;">Update Admin PIN</button>
-            </form>
-          </div>
+          <p style="font-size:13.5px;color:#334155;margin-bottom:14px;">
+            Neeche button dabakar aap abhi 10:00 AM automated company schedule modal preview kar sakte hain aur WhatsApp group summary bhej sakte hain.
+          </p>
+          <button type="button" id="btnAdminTrigger10AM" class="btn-primary">🔔 Launch 10:00 AM Alert Modal Now</button>
         </div>
-
       </div>
     </section>
 
     <footer>
-      Helping Human Infratech Pvt. Ltd. • Ashiyana Branch, Patna<br />
+      Helping Human Infratech Pvt. Ltd. • Magadh Vatika, Ashiyana Digha, Patna<br />
       Made by Sunny Dev Anand • 7667765215
     </footer>
   </main>
 
-  <!-- Sticky Bottom Thumb Bar for iOS & Android -->
-  <nav id="mobileNav" class="mobile-bottom-nav" aria-label="Role Navigation">
-    <button type="button" id="mbnAssoc" class="mbn-btn active" onclick="mobileNavSwitch('assoc')">
-      <span class="mbn-ico">👤</span>
+  <!-- Sticky Mobile Bottom Role Navigation Bar -->
+  <nav class="mobile-bottom-nav no-print" aria-label="Mobile Role Switcher">
+    <button type="button" id="botRoleAssoc" class="mbn-btn active" data-role="associate">
+      <span style="font-size:16px;">👤</span>
       <span>Associate</span>
     </button>
-    <button type="button" id="mbnRecep" class="mbn-btn" onclick="mobileNavSwitch('recep')">
-      <span class="mbn-ico">🚗</span>
+    <button type="button" id="botRoleRecep" class="mbn-btn" data-role="receptionist">
+      <span style="font-size:16px;">🚗</span>
       <span>Receptionist</span>
     </button>
-    <button type="button" id="mbnAdmin" class="mbn-btn" onclick="mobileNavSwitch('admin')">
-      <span class="mbn-ico">🛡️</span>
+    <button type="button" id="botRoleAdmin" class="mbn-btn" data-role="admin">
+      <span style="font-size:16px;">🛡️</span>
       <span>Main Admin</span>
     </button>
   </nav>
 
-  <!-- 10:00 AM Automated Company Alert Modal (Strictly display:none unless .open) -->
-  <div id="alertModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <!-- 10:00 AM Automated Company Alert Modal -->
+  <div id="alertModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="alertModalTitle">
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <p id="modalTag" style="font-size:11px;font-weight:700;opacity:0.9;">10:00 AM AUTOMATED COMPANY ALERT</p>
-          <h3 id="modalTitle" style="font-size:16px;font-weight:800;">Today's Site Visits</h3>
+          <div style="font-size:11px;font-weight:800;opacity:0.9;">10:00 AM AUTOMATED COMPANY ALERT</div>
+          <h3 id="alertModalTitle" style="font-size:16px;font-weight:800;">Today's Magadh Vatika Site Visits</h3>
         </div>
-        <button type="button" onclick="closeAlertModal()" aria-label="Close Alert" style="background:none;border:none;color:#fff;font-size:28px;line-height:1;cursor:pointer;padding:0 6px;">&times;</button>
+        <button type="button" id="btnCloseAlertModalX" style="background:none;border:none;color:#ffffff;font-size:26px;line-height:1;cursor:pointer;">&times;</button>
       </div>
-      <div id="modalBody" class="modal-body"></div>
+      <div id="alertModalBody" class="modal-body"></div>
       <div class="modal-foot">
-        <button type="button" class="act-btn wa" onclick="share10AMReportWA()">📲 WhatsApp 10 AM Summary</button>
-        <button type="button" class="act-btn" onclick="closeAlertModal()">Close</button>
+        <button type="button" id="btnShare10AMWA" class="btn-sm wa">📲 Share on WhatsApp</button>
+        <button type="button" id="btnCloseAlertModal" class="btn-sm">Close</button>
       </div>
     </div>
   </div>
 
   <script>
-    const ASSOC_KEY = 'hhi_mv_associates_final_v1';
-    const RECEP_KEY = 'hhi_mv_receptionists_final_v1';
-    const ADMIN_PIN_KEY = 'hhi_mv_admin_pin_final_v1';
-    const VISITS_KEY = 'hhi_mv_visits_final_v1';
-    const VEHICLES_KEY = 'hhi_mv_vehicles_final_v1';
-    const ALERTED_DATES_KEY = 'hhi_mv_alerted_dates_final_v1';
-    const FIREBASE_URL_KEY = 'hhi_mv_firebase_url_final_v1';
-    const DEFAULT_FIREBASE_URL = 'https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app';
+    (function () {
+      'use strict';
 
-    let associates = [];
-// ... existing code ... -->
-    function disconnectFirebaseSync() {
-      firebaseBaseUrl = '';
-      localStorage.setItem(FIREBASE_URL_KEY, 'DISABLED');
-      if (cloudPollTimer) clearInterval(cloudPollTimer);
-      const input = document.getElementById('firebaseUrlInput');
-      if (input) input.value = '';
-      updateCloudBadgeUI(false);
-      showToast('Cloud Sync disconnected. Switched to Local Mode.');
-    }
+      // =========================================================================
+      // CONSTANTS & PERMANENT FIREBASE CONFIGURATION
+      // =========================================================================
+      const FIREBASE_BASE_URL = 'https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app';
+      const FIREBASE_ENDPOINT = FIREBASE_BASE_URL + '/magadh_vatika_portal.json';
+      const LOCAL_STATE_KEY = 'hhi_magadh_vatika_state_v2';
+      const ALERT_SHOWN_DATE_KEY = 'hhi_mv_10am_alert_date';
 
-    function startCloudPolling() {
-      if (cloudPollTimer) clearInterval(cloudPollTimer);
-      if (!firebaseBaseUrl) return;
-      cloudPollTimer = setInterval(() => {
-        pullStateFromCloud(true);
-      }, 4000);
-    }
+      // =========================================================================
+      // APPLICATION STATE
+      // =========================================================================
+      let appState = {
+        associates: [],
+        receptionists: [],
+        fleetVehicles: [],
+        visits: [],
+        adminPin: '9999',
+        updatedAt: 0
+      };
 
-    function printDispatchSheet() {
-// ... existing code ... -->
-      initStorage();
+      let activeRole = 'associate';
+      let currentAssociate = null;
+      let currentReceptionist = null;
+      let isAdminUnlocked = false;
+      let recepStatusFilter = 'All';
+      let lastCreatedBooking = null;
+      let pendingCancelVisitId = null;
+      let isSyncing = false;
 
-      const savedFbUrl = localStorage.getItem(FIREBASE_URL_KEY);
-      if (savedFbUrl !== 'DISABLED') {
-        const activeFbUrl = normalizeFirebaseUrl(savedFbUrl || DEFAULT_FIREBASE_URL);
-        firebaseBaseUrl = activeFbUrl;
-        localStorage.setItem(FIREBASE_URL_KEY, activeFbUrl);
-        const fbInput = document.getElementById('firebaseUrlInput');
-        if (fbInput) fbInput.value = activeFbUrl;
-        updateCloudBadgeUI(true, '☁️ Connecting...');
-        pullStateFromCloud(true);
-        startCloudPolling();
-      } else {
-        updateCloudBadgeUI(false);
+      // =========================================================================
+      // DATE & TIME HELPERS
+      // =========================================================================
+      function getTodayISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
       }
 
-      updateClockAndCheck10AM();
-      setInterval(updateClockAndCheck10AM, 1000);
-    };
+      function formatTime12h(dateObj) {
+        let hrs = dateObj.getHours();
+        const mins = String(dateObj.getMinutes()).padStart(2, '0');
+        const ampm = hrs >= 12 ? 'PM' : 'AM';
+        hrs = hrs % 12;
+        hrs = hrs ? hrs : 12;
+        return String(hrs).padStart(2, '0') + ':' + mins + ' ' + ampm;
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(el._timer);
+        el._timer = setTimeout(function () {
+          el.style.display = 'none';
+        }, 3200);
+      }
+
+      // =========================================================================
+      // SEED DATA INITIALIZATION (ONLY IF BOTH FIREBASE & LOCALSTORAGE ARE EMPTY)
+      // =========================================================================
+      function buildDefaultSeedState() {
+        const today = getTodayISO();
+        return {
+          adminPin: '9999',
+          receptionists: [
+            {
+              id: 'rec_shalu',
+              username: 'shalu',
+              password: '1111',
+              name: 'Shalu (Receptionist)',
+              mobile: '9835001111'
+            }
+          ],
+          associates: [
+            {
+              id: 'assoc_amit01',
+              username: 'amit01',
+              password: '1234',
+              name: 'Amit Kumar',
+              mobile: '9876543210'
+            }
+          ],
+          fleetVehicles: [
+            'Bolero (BR-01-PA-1234) - Driver Rajnish',
+            'Scorpio (BR-01-PB-5678) - Driver Suresh',
+            'Dzire Cab (BR-01-PC-9012) - Driver Manoj',
+            'Ertiga (BR-01-PD-3456) - Driver Rakesh'
+          ],
+          visits: [
+            {
+              id: 'vis_seed_1',
+              date: today,
+              timeSlot: '11:30 AM',
+              clientName: 'Rajeshwar Prasad Singh',
+              clientMobile: '9431022456',
+              pickupLocation: 'Ashiyana Digha More, Patna',
+              visitors: 3,
+              project: 'Magadh Vatika - Ashiyana Digha',
+              notes: 'Corner residential plot 1500 sq.ft',
+              associateId: 'assoc_amit01',
+              associateUsername: 'amit01',
+              associateName: 'Amit Kumar',
+              associateMobile: '9876543210',
+              vehicleAssigned: 'Bolero (BR-01-PA-1234) - Driver Rajnish',
+              dispatchStatus: 'Vehicle Assigned',
+              auditStamp: 'Arranged & Verified by Shalu (Receptionist) at 10:05 AM',
+              leadOutcome: 'Pending Visit',
+              createdAt: Date.now() - 3600000
+            },
+            {
+              id: 'vis_seed_2',
+              date: today,
+              timeSlot: '02:30 PM',
+              clientName: 'Dr. Sanjay Verma',
+              clientMobile: '9934188721',
+              pickupLocation: 'Bailey Road, Rupaspur, Patna',
+              visitors: 2,
+              project: 'Magadh Vatika Phase 2',
+              notes: 'Immediate registry plot requirement',
+              associateId: 'assoc_amit01',
+              associateUsername: 'amit01',
+              associateName: 'Amit Kumar',
+              associateMobile: '9876543210',
+              vehicleAssigned: '',
+              dispatchStatus: 'Pending Vehicle',
+              auditStamp: '',
+              leadOutcome: 'Pending Visit',
+              createdAt: Date.now() - 1800000
+            }
+          ],
+          updatedAt: Date.now()
+        };
+      }
+
+      function saveLocalState() {
+        try {
+          localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(appState));
+        } catch (err) {
+          console.error('LocalStorage save failed:', err);
+        }
+      }
+
+      function loadLocalState() {
+        try {
+          const raw = localStorage.getItem(LOCAL_STATE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.visits)) {
+            return parsed;
+          }
+        } catch (err) {
+          console.error('LocalStorage parse failed:', err);
+        }
+        return null;
+      }
+
+      function updateSyncBadge(isLive, labelText) {
+        const badge = document.getElementById('syncStatusBadge');
+        if (!badge) return;
+        if (isLive) {
+          badge.className = 'sync-pill live';
+          badge.textContent = labelText || '☁️ Live Sync';
+        } else {
+          badge.className = 'sync-pill';
+          badge.textContent = labelText || '💾 Local';
+        }
+      }
+
+      // =========================================================================
+      // FIREBASE REALTIME DATABASE SYNC (PUSH & 4-SECOND POLLING)
+      // =========================================================================
+      async function pushStateToCloud(silent) {
+        appState.updatedAt = Date.now();
+        saveLocalState();
+        try {
+          const res = await fetch(FIREBASE_ENDPOINT, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(appState)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          updateSyncBadge(true, '☁️ Live Sync');
+          if (!silent) showToast('☁️ Cloud Synced Successfully!');
+        } catch (err) {
+          updateSyncBadge(false, '💾 Local');
+          if (!silent) showToast('Saved locally (Offline / Network slow)');
+        }
+      }
+
+      async function pullStateFromCloud(isInitialLoad) {
+        if (isSyncing) return;
+        isSyncing = true;
+        try {
+          const res = await fetch(FIREBASE_ENDPOINT + '?t=' + Date.now(), {
+            method: 'GET',
+            cache: 'no-store'
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const remoteData = await res.json();
+
+          if (remoteData && typeof remoteData === 'object' && Array.isArray(remoteData.associates)) {
+            const localTs = appState.updatedAt || 0;
+            const remoteTs = remoteData.updatedAt || 0;
+            if (isInitialLoad || remoteTs >= localTs) {
+              appState = {
+                adminPin: remoteData.adminPin || '9999',
+                receptionists: Array.isArray(remoteData.receptionists) ? remoteData.receptionists : [],
+                associates: Array.isArray(remoteData.associates) ? remoteData.associates : [],
+                fleetVehicles: Array.isArray(remoteData.fleetVehicles) ? remoteData.fleetVehicles : [],
+                visits: Array.isArray(remoteData.visits) ? remoteData.visits : [],
+                updatedAt: remoteTs
+              };
+              saveLocalState();
+              renderAllActiveViews();
+            }
+            updateSyncBadge(true, '☁️ Live Sync');
+          } else if (isInitialLoad) {
+            // Firebase is empty; seed if local is also empty, then push to Firebase
+            const localCached = loadLocalState();
+            appState = localCached ? localCached : buildDefaultSeedState();
+            saveLocalState();
+            renderAllActiveViews();
+            await pushStateToCloud(true);
+          }
+        } catch (err) {
+          updateSyncBadge(false, '💾 Local');
+          if (isInitialLoad) {
+            const localCached = loadLocalState();
+            appState = localCached ? localCached : buildDefaultSeedState();
+            saveLocalState();
+            renderAllActiveViews();
+          }
+        } finally {
+          isSyncing = false;
+        }
+      }
+
+      // =========================================================================
+      // ROLE SWITCHER & NAVIGATION (EXPOSED GLOBALLY + BOUND ON DOM READY)
+      // =========================================================================
+      function switchRole(roleName) {
+        activeRole = roleName;
+
+        // Toggle Sections
+        const secMap = {
+          associate: 'sectionAssociate',
+          receptionist: 'sectionReceptionist',
+          admin: 'sectionAdmin'
+        };
+        Object.keys(secMap).forEach(function (key) {
+          const el = document.getElementById(secMap[key]);
+          if (el) {
+            if (key === roleName) el.classList.add('active');
+            else el.classList.remove('active');
+          }
+        });
+
+        // Update Top & Bottom Role Buttons
+        document.querySelectorAll('[data-role]').forEach(function (btn) {
+          if (btn.getAttribute('data-role') === roleName) btn.classList.add('active');
+          else btn.classList.remove('active');
+        });
+
+        renderAllActiveViews();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      window.switchRole = switchRole;
+
+      function renderAllActiveViews() {
+        if (currentAssociate) renderAssociateWorkspace();
+        if (currentReceptionist) renderReceptionistWorkspace();
+        if (isAdminUnlocked) renderAdminWorkspace();
+      }
+
+      // =========================================================================
+      // ROLE 1: ASSOCIATE PORTAL LOGIC
+      // =========================================================================
+      function handleAssociateLogin(e) {
+        e.preventDefault();
+        const uname = document.getElementById('assocLoginUser').value.trim().toLowerCase();
+        const pass = document.getElementById('assocLoginPass').value.trim();
+
+        const found = appState.associates.find(function (a) {
+          return a.username.toLowerCase() === uname && a.password === pass;
+        });
+
+        if (!found) {
+          showToast('❌ Invalid Associate Username or Password');
+          return;
+        }
+
+        currentAssociate = found;
+        document.getElementById('assocLoginCard').style.display = 'none';
+        document.getElementById('assocWorkspace').style.display = 'block';
+        document.getElementById('visitDateInput').value = getTodayISO();
+        renderAssociateWorkspace();
+        showToast('Welcome, ' + found.name + '!');
+      }
+
+      function renderAssociateWorkspace() {
+        if (!currentAssociate) return;
+        document.getElementById('assocBannerName').textContent = currentAssociate.name;
+        document.getElementById('assocBannerMeta').textContent =
+          'ID: ' + currentAssociate.username + ' • Mobile: ' + currentAssociate.mobile;
+
+        const myVisits = appState.visits
+          .filter(function (v) {
+            return v.associateUsername.toLowerCase() === currentAssociate.username.toLowerCase();
+          })
+          .sort(function (a, b) {
+            return (b.createdAt || 0) - (a.createdAt || 0);
+          });
+
+        const container = document.getElementById('assocVisitsContainer');
+        if (!myVisits.length) {
+          container.innerHTML = '<div class="empty-box">Abhi tak aapki koi site visit book nahi hai. Upar form se book karein!</div>';
+          return;
+        }
+
+        container.innerHTML = myVisits
+          .map(function (v) {
+            const isCancelled = v.dispatchStatus === 'Cancelled';
+            const badgeClass =
+              v.dispatchStatus === 'Pending Vehicle'
+                ? 'badge-pending'
+                : v.dispatchStatus === 'Vehicle Assigned'
+                ? 'badge-assigned'
+                : v.dispatchStatus === 'Dispatched'
+                ? 'badge-dispatched'
+                : v.dispatchStatus === 'Cancelled'
+                ? 'badge-cancelled'
+                : 'badge-completed';
+
+            const vehDisplay = v.vehicleAssigned
+              ? '<strong style="color:var(--primary);">🚗 ' + escapeHtml(v.vehicleAssigned) + '</strong>'
+              : '<span style="color:var(--amber);font-weight:700;">⏳ Waiting for Receptionist to assign vehicle</span>';
+
+            const auditHtml = v.auditStamp
+              ? '<div class="audit-stamp">✅ ' + escapeHtml(v.auditStamp) + '</div>'
+              : '';
+
+            const outcomes = ['Pending Visit', 'Hot Lead', 'Token Booked', 'Follow-up Needed', 'Not Interested'];
+            const outcomeOptions = outcomes
+              .map(function (opt) {
+                return '<option value="' + opt + '"' + (v.leadOutcome === opt ? ' selected' : '') + '>' + opt + '</option>';
+              })
+              .join('');
+
+            const cancelButtonHtml = isCancelled
+              ? ''
+              : pendingCancelVisitId === v.id
+              ? '<button type="button" class="btn-sm danger" data-action="confirm-cancel" data-id="' + v.id + '">⚠️ Tap Again to Confirm Cancel</button>' +
+                '<button type="button" class="btn-sm" data-action="abort-cancel" data-id="' + v.id + '">Keep Visit</button>'
+              : '<button type="button" class="btn-sm danger" data-action="ask-cancel" data-id="' + v.id + '">✖ Cancel Visit</button>';
+
+            return (
+              '<div class="visit-card ' + (isCancelled ? 'status-card-cancelled' : '') + '">' +
+                '<div class="vc-top">' +
+                  '<span class="badge badge-time">📅 ' + escapeHtml(v.date) + ' • ⏰ ' + escapeHtml(v.timeSlot) + '</span>' +
+                  '<span class="badge ' + badgeClass + '">' + escapeHtml(v.dispatchStatus) + '</span>' +
+                '</div>' +
+                '<div class="vc-client">' + escapeHtml(v.clientName) + ' <span style="font-size:13px;font-weight:600;color:var(--muted);">(' + escapeHtml(v.clientMobile) + ')</span></div>' +
+                '<div class="vc-details">' +
+                  '<div>📍 <strong>Pickup:</strong> ' + escapeHtml(v.pickupLocation) + ' (' + escapeHtml(v.visitors) + ' Visitors)</div>' +
+                  '<div>🏢 <strong>Project:</strong> ' + escapeHtml(v.project) + (v.notes ? ' — <em>' + escapeHtml(v.notes) + '</em>' : '') + '</div>' +
+                  '<div>🚘 <strong>Vehicle Status:</strong> ' + vehDisplay + '</div>' +
+                '</div>' +
+                auditHtml +
+                '<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+                  '<div style="flex:1;min-width:170px;">' +
+                    '<label style="font-size:11px;margin-bottom:3px;">Post-Visit Lead Outcome Tag:</label>' +
+                    '<select data-action="update-outcome" data-id="' + v.id + '" style="min-height:40px;font-size:14px;">' + outcomeOptions + '</select>' +
+                  '</div>' +
+                  '<div style="display:flex;gap:6px;align-self:flex-end;">' + cancelButtonHtml + '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      function checkLiveDuplicateMobile() {
+        const mob = document.getElementById('visitClientMobile').value.replace(/\D/g, '');
+        const banner = document.getElementById('duplicateMobileBanner');
+        if (mob.length < 10) {
+          banner.style.display = 'none';
+          return;
+        }
+        const today = getTodayISO();
+        const match = appState.visits.find(function (v) {
+          return v.clientMobile === mob && v.date >= today && v.dispatchStatus !== 'Cancelled';
+        });
+        if (match) {
+          banner.style.display = 'block';
+          banner.textContent =
+            '⚠️ Duplicate Warning: Mobile ' +
+            mob +
+            ' (' +
+            match.clientName +
+            ') is already booked for ' +
+            match.date +
+            ' at ' +
+            match.timeSlot +
+            ' by Associate ' +
+            match.associateName +
+            '.';
+        } else {
+          banner.style.display = 'none';
+        }
+      }
+
+      async function handleNewVisitSubmit(e) {
+        e.preventDefault();
+        if (!currentAssociate) {
+          showToast('Please login as Associate first');
+          return;
+        }
+        const mobileClean = document.getElementById('visitClientMobile').value.replace(/\D/g, '');
+        if (mobileClean.length !== 10) {
+          showToast('❌ Please enter a valid 10-digit Client Mobile number');
+          return;
+        }
+
+        const newVisit = {
+          id: 'vis_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          date: document.getElementById('visitDateInput').value || getTodayISO(),
+          timeSlot: document.getElementById('visitTimeSlot').value,
+          clientName: document.getElementById('visitClientName').value.trim(),
+          clientMobile: mobileClean,
+          pickupLocation: document.getElementById('visitPickup').value.trim(),
+          visitors: parseInt(document.getElementById('visitVisitors').value, 10) || 1,
+          project: document.getElementById('visitProject').value,
+          notes: document.getElementById('visitNotes').value.trim(),
+          associateId: currentAssociate.id,
+          associateUsername: currentAssociate.username,
+          associateName: currentAssociate.name,
+          associateMobile: currentAssociate.mobile,
+          vehicleAssigned: '',
+          dispatchStatus: 'Pending Vehicle',
+          auditStamp: '',
+          leadOutcome: 'Pending Visit',
+          createdAt: Date.now()
+        };
+
+        appState.visits.unshift(newVisit);
+        lastCreatedBooking = newVisit;
+
+        document.getElementById('formNewVisit').reset();
+        document.getElementById('visitDateInput').value = getTodayISO();
+        document.getElementById('visitVisitors').value = '1';
+        document.getElementById('duplicateMobileBanner').style.display = 'none';
+
+        const box = document.getElementById('bookingSuccessBox');
+        document.getElementById('bookingSuccessText').textContent =
+          newVisit.clientName + ' (' + newVisit.clientMobile + ') — ' + newVisit.date + ' at ' + newVisit.timeSlot + ' from ' + newVisit.pickupLocation;
+        box.style.display = 'block';
+
+        renderAssociateWorkspace();
+        await pushStateToCloud(false);
+      }
+
+      // =========================================================================
+      // ROLE 2: RECEPTIONIST PORTAL LOGIC (EXCLUSIVE VEHICLE & DISPATCH)
+      // =========================================================================
+      function handleReceptionistLogin(e) {
+        e.preventDefault();
+        const uname = document.getElementById('recepLoginUser').value.trim().toLowerCase();
+        const pass = document.getElementById('recepLoginPass').value.trim();
+
+        const found = appState.receptionists.find(function (r) {
+          return r.username.toLowerCase() === uname && r.password === pass;
+        });
+
+        if (!found) {
+          showToast('❌ Invalid Receptionist Username or Password');
+          return;
+        }
+
+        currentReceptionist = found;
+        document.getElementById('recepLoginCard').style.display = 'none';
+        document.getElementById('recepWorkspace').style.display = 'block';
+        document.getElementById('recepDateFilter').value = getTodayISO();
+        renderReceptionistWorkspace();
+        showToast('Welcome, ' + found.name + '!');
+      }
+
+      function renderReceptionistWorkspace() {
+        if (!currentReceptionist) return;
+        document.getElementById('recepBannerName').textContent = currentReceptionist.name;
+
+        // Render Fleet Master Chips
+        const fleetContainer = document.getElementById('fleetChipsList');
+        if (!appState.fleetVehicles.length) {
+          fleetContainer.innerHTML = '<span style="font-size:12.5px;color:var(--muted);">No fleet vehicles added yet.</span>';
+        } else {
+          fleetContainer.innerHTML = appState.fleetVehicles
+            .map(function (veh, idx) {
+              return (
+                '<div style="background:#f8fafc;border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:8px;">' +
+                  '<span>🚘 ' + escapeHtml(veh) + '</span>' +
+                  '<button type="button" data-action="remove-fleet" data-idx="' + idx + '" style="background:none;border:none;color:var(--danger);font-weight:800;cursor:pointer;font-size:14px;">&times;</button>' +
+                '</div>'
+              );
+            })
+            .join('');
+        }
+
+        // Filter Visits
+        const selectedDate = document.getElementById('recepDateFilter').value;
+        const filtered = appState.visits
+          .filter(function (v) {
+            const matchDate = !selectedDate || v.date === selectedDate;
+            const matchStatus = recepStatusFilter === 'All' || v.dispatchStatus === recepStatusFilter;
+            return matchDate && matchStatus;
+          })
+          .sort(function (a, b) {
+            return (a.timeSlot || '').localeCompare(b.timeSlot || '');
+          });
+
+        const container = document.getElementById('recepVisitsContainer');
+        if (!filtered.length) {
+          container.innerHTML = '<div class="empty-box">Is filter me koi site visit nahi mili.</div>';
+          return;
+        }
+
+        container.innerHTML = filtered
+          .map(function (v) {
+            const badgeClass =
+              v.dispatchStatus === 'Pending Vehicle'
+                ? 'badge-pending'
+                : v.dispatchStatus === 'Vehicle Assigned'
+                ? 'badge-assigned'
+                : v.dispatchStatus === 'Dispatched'
+                ? 'badge-dispatched'
+                : v.dispatchStatus === 'Cancelled'
+                ? 'badge-cancelled'
+                : 'badge-completed';
+
+            const isCustomVeh =
+              v.vehicleAssigned && appState.fleetVehicles.indexOf(v.vehicleAssigned) === -1;
+
+            const fleetOpts =
+              '<option value="">-- Select Company Fleet Vehicle --</option>' +
+              appState.fleetVehicles
+                .map(function (fv) {
+                  return '<option value="' + escapeHtml(fv) + '"' + (v.vehicleAssigned === fv ? ' selected' : '') + '>' + escapeHtml(fv) + '</option>';
+                })
+                .join('') +
+              '<option value="__CUSTOM__"' + (isCustomVeh ? ' selected' : '') + '>✍️ Custom / Rented Cab &amp; Driver...</option>';
+
+            const statuses = ['Pending Vehicle', 'Vehicle Assigned', 'Dispatched', 'Completed', 'Cancelled'];
+            const statusOpts = statuses
+              .map(function (st) {
+                return '<option value="' + st + '"' + (v.dispatchStatus === st ? ' selected' : '') + '>' + st + '</option>';
+              })
+              .join('');
+
+            const auditHtml = v.auditStamp
+              ? '<div class="audit-stamp">✅ ' + escapeHtml(v.auditStamp) + '</div>'
+              : '';
+
+            return (
+              '<div class="visit-card" data-visit-card="' + v.id + '">' +
+                '<div class="vc-top">' +
+                  '<span class="badge badge-time">📅 ' + escapeHtml(v.date) + ' • ⏰ ' + escapeHtml(v.timeSlot) + '</span>' +
+                  '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+                    '<span class="badge badge-outcome">' + escapeHtml(v.leadOutcome || 'Pending Visit') + '</span>' +
+                    '<span class="badge ' + badgeClass + '">' + escapeHtml(v.dispatchStatus) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="vc-client">' + escapeHtml(v.clientName) + ' — <a href="tel:' + escapeHtml(v.clientMobile) + '" style="color:var(--blue);text-decoration:none;">' + escapeHtml(v.clientMobile) + '</a></div>' +
+                '<div class="vc-details">' +
+                  '<div>👤 <strong>Associate:</strong> ' + escapeHtml(v.associateName) + ' (' + escapeHtml(v.associateMobile) + ')</div>' +
+                  '<div>📍 <strong>Pickup:</strong> ' + escapeHtml(v.pickupLocation) + ' • <strong>Visitors:</strong> ' + escapeHtml(v.visitors) + '</div>' +
+                  '<div>🏢 <strong>Project:</strong> ' + escapeHtml(v.project) + (v.notes ? ' — <em>' + escapeHtml(v.notes) + '</em>' : '') + '</div>' +
+                '</div>' +
+                auditHtml +
+                '<div class="dispatch-panel">' +
+                  '<div class="form-row">' +
+                    '<div class="form-group" style="margin-bottom:6px;">' +
+                      '<label>Assign Fleet Vehicle / Driver:</label>' +
+                      '<select class="inp-fleet-select" data-id="' + v.id + '">' + fleetOpts + '</select>' +
+                    '</div>' +
+                    '<div class="form-group" style="margin-bottom:6px;">' +
+                      '<label>Dispatch Status:</label>' +
+                      '<select class="inp-status-select" data-id="' + v.id + '">' + statusOpts + '</select>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="custom-veh-wrap" data-id="' + v.id + '" style="display:' + (isCustomVeh ? 'block' : 'none') + ';margin-bottom:8px;">' +
+                    '<label>Custom Cab &amp; Driver Details:</label>' +
+                    '<input type="text" class="inp-custom-veh" data-id="' + v.id + '" value="' + (isCustomVeh ? escapeHtml(v.vehicleAssigned) : '') + '" placeholder="e.g. Ola Swift (BR01-XX-0000) - Driver Sonu 98350XXXXX" />' +
+                  '</div>' +
+                  '<div class="action-grid">' +
+                    '<button type="button" class="btn-sm primary" data-action="save-dispatch" data-id="' + v.id + '">✅ Save &amp; Verify Dispatch</button>' +
+                    '<button type="button" class="btn-sm wa" data-action="driver-wa" data-id="' + v.id + '">📲 Driver WA</button>' +
+                    '<button type="button" class="btn-sm wa" data-action="group-wa" data-id="' + v.id + '">📋 Group Slip WA</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      // =========================================================================
+      // ROLE 3: MAIN ADMIN PORTAL LOGIC (STRICT READ-ONLY OVERSIGHT)
+      // =========================================================================
+      function handleAdminLogin(e) {
+        e.preventDefault();
+        const pin = document.getElementById('adminPinInput').value.trim();
+        if (pin !== appState.adminPin) {
+          showToast('❌ Incorrect Main Admin PIN');
+          return;
+        }
+        isAdminUnlocked = true;
+        document.getElementById('adminLoginCard').style.display = 'none';
+        document.getElementById('adminWorkspace').style.display = 'block';
+        document.getElementById('adminDateFilter').value = getTodayISO();
+        renderAdminWorkspace();
+        showToast('🛡️ Main Admin Portal Unlocked');
+      }
+
+      function renderAdminWorkspace() {
+        if (!isAdminUnlocked) return;
+
+        const filterDate = document.getElementById('adminDateFilter').value;
+        const targetVisits = filterDate
+          ? appState.visits.filter(function (v) { return v.date === filterDate; })
+          : appState.visits;
+
+        // KPIs
+        const total = targetVisits.length;
+        const assigned = targetVisits.filter(function (v) {
+          return v.vehicleAssigned && v.dispatchStatus !== 'Cancelled';
+        }).length;
+        const pending = targetVisits.filter(function (v) {
+          return v.dispatchStatus === 'Pending Vehicle';
+        }).length;
+        const hot = targetVisits.filter(function (v) {
+          return v.leadOutcome === 'Hot Lead' || v.leadOutcome === 'Token Booked';
+        }).length;
+
+        document.getElementById('kpiTotalVisits').textContent = total;
+        document.getElementById('kpiVehiclesAssigned').textContent = assigned;
+        document.getElementById('kpiPendingDispatch').textContent = pending;
+        document.getElementById('kpiHotLeads').textContent = hot;
+
+        // Today's Vehicle Usage Breakdown
+        const todayStr = filterDate || getTodayISO();
+        const todayVisits = appState.visits.filter(function (v) {
+          return v.date === todayStr && v.dispatchStatus !== 'Cancelled';
+        });
+        const usageMap = {};
+        todayVisits.forEach(function (v) {
+          const key = v.vehicleAssigned ? v.vehicleAssigned : 'Unassigned / Pending';
+          usageMap[key] = (usageMap[key] || 0) + 1;
+        });
+
+        const usageGrid = document.getElementById('adminVehicleUsageGrid');
+        const usageKeys = Object.keys(usageMap);
+        if (!usageKeys.length) {
+          usageGrid.innerHTML = '<div class="empty-box" style="grid-column:1/-1;padding:12px;">Is date par koi vehicle usage record nahi hai.</div>';
+        } else {
+          usageGrid.innerHTML = usageKeys
+            .map(function (k) {
+              return (
+                '<div class="usage-item">' +
+                  '<span>' + escapeHtml(k) + '</span>' +
+                  '<span class="badge badge-time">' + usageMap[k] + ' Visit' + (usageMap[k] > 1 ? 's' : '') + '</span>' +
+                '</div>'
+              );
+            })
+            .join('');
+        }
+
+        // Read-Only Master Table
+        const tbody = document.getElementById('adminMasterTableBody');
+        if (!targetVisits.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">No site visits found for selected date.</td></tr>';
+        } else {
+          tbody.innerHTML = targetVisits
+            .map(function (v) {
+              return (
+                '<tr>' +
+                  '<td><strong>' + escapeHtml(v.date) + '</strong><br>' + escapeHtml(v.timeSlot) + '</td>' +
+                  '<td><strong>' + escapeHtml(v.clientName) + '</strong><br>' + escapeHtml(v.clientMobile) + ' (' + escapeHtml(v.visitors) + ' pax)</td>' +
+                  '<td>' + escapeHtml(v.associateName) + '<br><span style="color:var(--muted);">' + escapeHtml(v.associateMobile) + '</span></td>' +
+                  '<td>' + escapeHtml(v.pickupLocation) + '<br><em>' + escapeHtml(v.project) + '</em></td>' +
+                  '<td>' +
+                    (v.vehicleAssigned ? '<strong>' + escapeHtml(v.vehicleAssigned) + '</strong>' : '<span style="color:var(--amber);">Pending</span>') +
+                    (v.auditStamp ? '<br><span style="color:#166534;font-size:11px;font-weight:700;">' + escapeHtml(v.auditStamp) + '</span>' : '') +
+                  '</td>' +
+                  '<td><strong>' + escapeHtml(v.dispatchStatus) + '</strong><br><span class="badge badge-outcome">' + escapeHtml(v.leadOutcome || 'Pending Visit') + '</span></td>' +
+                '</tr>'
+              );
+            })
+            .join('');
+        }
+
+        // Credentials Lists
+        document.getElementById('adminRecepList').innerHTML = appState.receptionists
+          .map(function (r) {
+            return (
+              '<div class="visit-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">' +
+                '<div><strong>' + escapeHtml(r.name) + '</strong> • ID: <code>' + escapeHtml(r.username) + '</code> • Pass: <code>' + escapeHtml(r.password) + '</code></div>' +
+                '<div style="display:flex;gap:6px;">' +
+                  '<button type="button" class="btn-sm" data-action="edit-pass" data-utype="receptionist" data-id="' + r.id + '">🔑 Change Pass</button>' +
+                  (appState.receptionists.length > 1
+                    ? '<button type="button" class="btn-sm danger" data-action="del-user" data-utype="receptionist" data-id="' + r.id + '">Delete</button>'
+                    : '') +
+                '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        document.getElementById('adminAssocList').innerHTML = appState.associates
+          .map(function (a) {
+            return (
+              '<div class="visit-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">' +
+                '<div><strong>' + escapeHtml(a.name) + '</strong> (' + escapeHtml(a.mobile) + ') • ID: <code>' + escapeHtml(a.username) + '</code> • Pass: <code>' + escapeHtml(a.password) + '</code></div>' +
+                '<div style="display:flex;gap:6px;">' +
+                  '<button type="button" class="btn-sm" data-action="edit-pass" data-utype="associate" data-id="' + a.id + '">🔑 Change Pass</button>' +
+                  '<button type="button" class="btn-sm danger" data-action="del-user" data-utype="associate" data-id="' + a.id + '">Delete</button>' +
+                '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        document.getElementById('displayFirebaseUrl').textContent = FIREBASE_BASE_URL;
+      }
+
+      // =========================================================================
+      // 10:00 AM AUTOMATED COMPANY ALERT MODAL & WHATSAPP
+      // =========================================================================
+      function open10AMModal() {
+        const today = getTodayISO();
+        const todays = appState.visits.filter(function (v) {
+          return v.date === today && v.dispatchStatus !== 'Cancelled';
+        });
+
+        const body = document.getElementById('alertModalBody');
+        if (!todays.length) {
+          body.innerHTML = '<div class="empty-box">Aaj (' + today + ') ke liye abhi koi active site visit scheduled nahi hai.</div>';
+        } else {
+          body.innerHTML = todays
+            .map(function (v, idx) {
+              return (
+                '<div style="border:1px solid var(--border);border-radius:11px;padding:11px;background:#f8fafc;">' +
+                  '<strong>' + (idx + 1) + '. ' + escapeHtml(v.timeSlot) + ' — ' + escapeHtml(v.clientName) + ' (' + escapeHtml(v.clientMobile) + ')</strong>' +
+                  '<div style="font-size:12.5px;color:#334155;margin-top:3px;">📍 Pickup: ' + escapeHtml(v.pickupLocation) + ' (' + escapeHtml(v.visitors) + ' pax)</div>' +
+                  '<div style="font-size:12.5px;color:#334155;">👤 Associate: ' + escapeHtml(v.associateName) + ' • 🚘 ' + (v.vehicleAssigned ? escapeHtml(v.vehicleAssigned) : 'Pending Vehicle') + '</div>' +
+                '</div>'
+              );
+            })
+            .join('');
+        }
+
+        document.getElementById('alertModal').classList.add('open');
+      }
+
+      function close10AMModal() {
+        document.getElementById('alertModal').classList.remove('open');
+      }
+
+      function updateClockAnd10AMCheck() {
+        const now = new Date();
+        const clockEl = document.getElementById('liveClock');
+        if (clockEl) {
+          clockEl.textContent = now.toLocaleTimeString('en-IN', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          });
+        }
+
+        // Automated 10:00 AM daily trigger
+        if (now.getHours() === 10 && now.getMinutes() === 0) {
+          const today = getTodayISO();
+          if (localStorage.getItem(ALERT_SHOWN_DATE_KEY) !== today) {
+            localStorage.setItem(ALERT_SHOWN_DATE_KEY, today);
+            open10AMModal();
+          }
+        }
+      }
+
+      // =========================================================================
+      // WHATSAPP & CSV EXPORT HELPERS
+      // =========================================================================
+      function openWhatsAppText(text) {
+        const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      function exportCSVReport() {
+        const headers = ['Date', 'Time', 'Client Name', 'Client Mobile', 'Visitors', 'Pickup', 'Project', 'Associate', 'Vehicle', 'Status', 'Audit Stamp', 'Lead Outcome'];
+        const rows = appState.visits.map(function (v) {
+          return [
+            v.date, v.timeSlot, v.clientName, v.clientMobile, v.visitors,
+            v.pickupLocation, v.project, v.associateName,
+            v.vehicleAssigned || 'Pending', v.dispatchStatus,
+            v.auditStamp || '', v.leadOutcome || 'Pending Visit'
+          ]
+            .map(function (cell) {
+              return '"' + String(cell || '').replace(/"/g, '""') + '"';
+            })
+            .join(',');
+        });
+        const csv = [headers.join(',')].concat(rows).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'Magadh_Vatika_Visits_' + getTodayISO() + '.csv';
+        link.click();
+        showToast('📊 Excel/CSV Report Downloaded');
+      }
+
+      // =========================================================================
+      // EVENT DELEGATION & INITIALIZATION ON DOMContentLoaded
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', function () {
+        // Role Switcher Buttons (Top & Mobile Bottom)
+        document.querySelectorAll('[data-role]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            switchRole(this.getAttribute('data-role'));
+          });
+        });
+
+        // 10 AM Modal Controls
+        document.getElementById('btnHeaderAlert').addEventListener('click', open10AMModal);
+        document.getElementById('btnAdminTrigger10AM').addEventListener('click', open10AMModal);
+        document.getElementById('btnCloseAlertModal').addEventListener('click', close10AMModal);
+        document.getElementById('btnCloseAlertModalX').addEventListener('click', close10AMModal);
+        document.getElementById('btnShare10AMWA').addEventListener('click', function () {
+          const today = getTodayISO();
+          const list = appState.visits.filter(function (v) {
+            return v.date === today && v.dispatchStatus !== 'Cancelled';
+          });
+          let msg = '*HELPING HUMAN INFRATECH PVT. LTD.*\n*Magadh Vatika 10:00 AM Site Visit Schedule (' + today + ')*\n\n';
+          if (!list.length) {
+            msg += 'No visits scheduled yet.';
+          } else {
+            list.forEach(function (v, i) {
+              msg += (i + 1) + '. *' + v.timeSlot + '* | ' + v.clientName + ' (' + v.clientMobile + ')\n   📍 ' + v.pickupLocation + ' | 👤 ' + v.associateName + '\n   🚘 ' + (v.vehicleAssigned || 'Pending Vehicle') + '\n\n';
+            });
+          }
+          openWhatsAppText(msg);
+        });
+
+        // Associate Login & Demo Fill
+        document.getElementById('formAssocLogin').addEventListener('submit', handleAssociateLogin);
+        document.getElementById('btnDemoAssoc').addEventListener('click', function () {
+          document.getElementById('assocLoginUser').value = 'amit01';
+          document.getElementById('assocLoginPass').value = '1234';
+          showToast('Demo Associate credentials filled — tap Login');
+        });
+        document.getElementById('btnLogoutAssoc').addEventListener('click', function () {
+          currentAssociate = null;
+          document.getElementById('assocWorkspace').style.display = 'none';
+          document.getElementById('assocLoginCard').style.display = 'block';
+          document.getElementById('formAssocLogin').reset();
+          showToast('Logged out');
+        });
+
+        // Associate New Booking & Live Duplicate Check
+        document.getElementById('visitClientMobile').addEventListener('input', checkLiveDuplicateMobile);
+        document.getElementById('formNewVisit').addEventListener('submit', handleNewVisitSubmit);
+        document.getElementById('btnShareLastBookingWA').addEventListener('click', function () {
+          if (!lastCreatedBooking) return;
+          const v = lastCreatedBooking;
+          const msg =
+            '*MAGADH VATIKA SITE VISIT BOOKING*\n' +
+            'Helping Human Infratech Pvt. Ltd.\n\n' +
+            '📅 Date: ' + v.date + ' at ' + v.timeSlot + '\n' +
+            '👤 Client: ' + v.clientName + ' (' + v.clientMobile + ')\n' +
+            '📍 Pickup: ' + v.pickupLocation + ' (' + v.visitors + ' Visitors)\n' +
+            '🏢 Project: ' + v.project + '\n' +
+            '🤝 Associate: ' + v.associateName + ' (' + v.associateMobile + ')';
+          openWhatsAppText(msg);
+        });
+
+        // Associate Visit Actions (Lead Outcome & 2-Step Cancel)
+        document.getElementById('assocVisitsContainer').addEventListener('change', async function (e) {
+          if (e.target.getAttribute('data-action') === 'update-outcome') {
+            const vid = e.target.getAttribute('data-id');
+            const visit = appState.visits.find(function (item) { return item.id === vid; });
+            if (visit) {
+              visit.leadOutcome = e.target.value;
+              await pushStateToCloud(false);
+            }
+          }
+        });
+
+        document.getElementById('assocVisitsContainer').addEventListener('click', async function (e) {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const action = btn.getAttribute('data-action');
+          const vid = btn.getAttribute('data-id');
+
+          if (action === 'ask-cancel') {
+            pendingCancelVisitId = vid;
+            renderAssociateWorkspace();
+          } else if (action === 'abort-cancel') {
+            pendingCancelVisitId = null;
+            renderAssociateWorkspace();
+          } else if (action === 'confirm-cancel') {
+            const visit = appState.visits.find(function (item) { return item.id === vid; });
+            if (visit) {
+              visit.dispatchStatus = 'Cancelled';
+              pendingCancelVisitId = null;
+              renderAssociateWorkspace();
+              await pushStateToCloud(false);
+            }
+          }
+        });
+
+        // Receptionist Login & Demo Fill
+        document.getElementById('formRecepLogin').addEventListener('submit', handleReceptionistLogin);
+        document.getElementById('btnDemoRecep').addEventListener('click', function () {
+          document.getElementById('recepLoginUser').value = 'shalu';
+          document.getElementById('recepLoginPass').value = '1111';
+          showToast('Demo Receptionist credentials filled — tap Login');
+        });
+        document.getElementById('btnLogoutRecep').addEventListener('click', function () {
+          currentReceptionist = null;
+          document.getElementById('recepWorkspace').style.display = 'none';
+          document.getElementById('recepLoginCard').style.display = 'block';
+          document.getElementById('formRecepLogin').reset();
+          showToast('Receptionist logged out');
+        });
+
+        // Print Dispatch Sheet
+        document.getElementById('btnPrintDispatch').addEventListener('click', function () {
+          document.getElementById('printTimestamp').textContent = new Date().toLocaleString('en-IN');
+          window.print();
+        });
+
+        // Fleet Master Add / Remove
+        document.getElementById('formAddFleet').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const val = document.getElementById('newFleetInput').value.trim();
+          if (!val) return;
+          appState.fleetVehicles.push(val);
+          document.getElementById('newFleetInput').value = '';
+          renderReceptionistWorkspace();
+          await pushStateToCloud(false);
+        });
+
+        document.getElementById('fleetChipsList').addEventListener('click', async function (e) {
+          const btn = e.target.closest('button[data-action="remove-fleet"]');
+          if (!btn) return;
+          const idx = parseInt(btn.getAttribute('data-idx'), 10);
+          if (!isNaN(idx)) {
+            appState.fleetVehicles.splice(idx, 1);
+            renderReceptionistWorkspace();
+            await pushStateToCloud(false);
+          }
+        });
+
+        // Receptionist Date & Status Filters
+        document.getElementById('recepDateFilter').addEventListener('change', renderReceptionistWorkspace);
+        document.getElementById('btnRecepToday').addEventListener('click', function () {
+          document.getElementById('recepDateFilter').value = getTodayISO();
+          renderReceptionistWorkspace();
+        });
+        document.getElementById('btnRecepAllDates').addEventListener('click', function () {
+          document.getElementById('recepDateFilter').value = '';
+          renderReceptionistWorkspace();
+        });
+        document.getElementById('recepStatusFilterBar').addEventListener('click', function (e) {
+          const btn = e.target.closest('button[data-rstatus]');
+          if (!btn) return;
+          recepStatusFilter = btn.getAttribute('data-rstatus');
+          document.querySelectorAll('#recepStatusFilterBar .chip-btn').forEach(function (b) {
+            b.classList.remove('active');
+          });
+          btn.classList.add('active');
+          renderReceptionistWorkspace();
+        });
+
+        // Receptionist Dispatch Card Events
+        document.getElementById('recepVisitsContainer').addEventListener('change', function (e) {
+          if (e.target.classList.contains('inp-fleet-select')) {
+            const vid = e.target.getAttribute('data-id');
+            const wrap = document.querySelector('.custom-veh-wrap[data-id="' + vid + '"]');
+            if (wrap) {
+              wrap.style.display = e.target.value === '__CUSTOM__' ? 'block' : 'none';
+            }
+          }
+        });
+
+        document.getElementById('recepVisitsContainer').addEventListener('click', async function (e) {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const action = btn.getAttribute('data-action');
+          const vid = btn.getAttribute('data-id');
+          const visit = appState.visits.find(function (item) { return item.id === vid; });
+          if (!visit) return;
+
+          if (action === 'save-dispatch') {
+            const selVeh = document.querySelector('.inp-fleet-select[data-id="' + vid + '"]').value;
+            const customVeh = document.querySelector('.inp-custom-veh[data-id="' + vid + '"]').value.trim();
+            const selStatus = document.querySelector('.inp-status-select[data-id="' + vid + '"]').value;
+
+            const finalVehicle = selVeh === '__CUSTOM__' ? customVeh : selVeh;
+            visit.vehicleAssigned = finalVehicle;
+            visit.dispatchStatus =
+              finalVehicle && selStatus === 'Pending Vehicle' ? 'Vehicle Assigned' : selStatus;
+
+            if (finalVehicle && currentReceptionist) {
+              visit.auditStamp =
+                'Arranged & Verified by ' +
+                currentReceptionist.name +
+                ' at ' +
+                formatTime12h(new Date());
+            }
+
+            renderReceptionistWorkspace();
+            await pushStateToCloud(false);
+          } else if (action === 'driver-wa') {
+            const msg =
+              '*MAGADH VATIKA DRIVER DUTY SLIP*\n' +
+              'Helping Human Infratech Pvt. Ltd.\n\n' +
+              '🚘 Vehicle: ' + (visit.vehicleAssigned || 'Assigned Cab') + '\n' +
+              '📅 Date & Time: ' + visit.date + ' at ' + visit.timeSlot + '\n' +
+              '👤 Client: ' + visit.clientName + ' (' + visit.clientMobile + ')\n' +
+              '📍 Pickup Point: ' + visit.pickupLocation + ' (' + visit.visitors + ' Visitors)\n' +
+              '🤝 Associate: ' + visit.associateName + ' (' + visit.associateMobile + ')\n' +
+              '🏢 Site: ' + visit.project;
+            openWhatsAppText(msg);
+          } else if (action === 'group-wa') {
+            const msg =
+              '*📋 MAGADH VATIKA DISPATCH SLIP*\n' +
+              'Helping Human Infratech Pvt. Ltd.\n\n' +
+              '📅 Date: ' + visit.date + ' | ⏰ ' + visit.timeSlot + '\n' +
+              '👤 Client: ' + visit.clientName + ' (' + visit.clientMobile + ')\n' +
+              '📍 Pickup: ' + visit.pickupLocation + ' (' + visit.visitors + ' pax)\n' +
+              '🤝 Associate: ' + visit.associateName + '\n' +
+              '🚘 Vehicle: ' + (visit.vehicleAssigned || 'Pending') + '\n' +
+              '✅ Status: ' + visit.dispatchStatus +
+              (visit.auditStamp ? '\n🛡️ ' + visit.auditStamp : '');
+            openWhatsAppText(msg);
+          }
+        });
+
+        // Main Admin Login, Demo Fill & Sub-tabs
+        document.getElementById('formAdminLogin').addEventListener('submit', handleAdminLogin);
+        document.getElementById('btnDemoAdmin').addEventListener('click', function () {
+          document.getElementById('adminPinInput').value = '9999';
+          showToast('Admin PIN filled — tap Unlock');
+        });
+        document.getElementById('btnLogoutAdmin').addEventListener('click', function () {
+          isAdminUnlocked = false;
+          document.getElementById('adminWorkspace').style.display = 'none';
+          document.getElementById('adminLoginCard').style.display = 'block';
+          document.getElementById('formAdminLogin').reset();
+          showToast('Main Admin locked');
+        });
+
+        document.querySelectorAll('[data-admintab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const tab = this.getAttribute('data-admintab');
+            document.querySelectorAll('[data-admintab]').forEach(function (b) {
+              b.classList.remove('active');
+            });
+            this.classList.add('active');
+
+            const panes = {
+              oversight: 'adminSubOversight',
+              credentials: 'adminSubCredentials',
+              cloud: 'adminSubCloud',
+              alert10am: 'adminSubAlert10am'
+            };
+            Object.keys(panes).forEach(function (k) {
+              document.getElementById(panes[k]).style.display = k === tab ? 'block' : 'none';
+            });
+          });
+        });
+
+        document.getElementById('adminDateFilter').addEventListener('change', renderAdminWorkspace);
+
+        // Admin Create & Edit Team Credentials
+        document.getElementById('formCreateUser').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const role = document.getElementById('newUserRole').value;
+          const name = document.getElementById('newUserName').value.trim();
+          const mobile = document.getElementById('newUserMobile').value.replace(/\D/g, '');
+          const username = document.getElementById('newUserUsername').value.trim().toLowerCase();
+          const password = document.getElementById('newUserPassword').value.trim();
+
+          const list = role === 'receptionist' ? appState.receptionists : appState.associates;
+          if (list.some(function (u) { return u.username.toLowerCase() === username; })) {
+            showToast('❌ Username already exists!');
+            return;
+          }
+
+          list.push({
+            id: role + '_' + Date.now(),
+            name: name,
+            mobile: mobile,
+            username: username,
+            password: password
+          });
+
+          document.getElementById('formCreateUser').reset();
+          renderAdminWorkspace();
+          await pushStateToCloud(false);
+        });
+
+        document.getElementById('adminSubCredentials').addEventListener('click', async function (e) {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const action = btn.getAttribute('data-action');
+          const utype = btn.getAttribute('data-utype');
+          const uid = btn.getAttribute('data-id');
+          const list = utype === 'receptionist' ? appState.receptionists : appState.associates;
+          const idx = list.findIndex(function (u) { return u.id === uid; });
+          if (idx === -1) return;
+
+          if (action === 'del-user') {
+            list.splice(idx, 1);
+            renderAdminWorkspace();
+            await pushStateToCloud(false);
+          } else if (action === 'edit-pass') {
+            const newPass = String(Math.floor(1000 + Math.random() * 9000));
+            list[idx].password = newPass;
+            renderAdminWorkspace();
+            showToast('🔑 New Password for ' + list[idx].username + ': ' + newPass);
+            await pushStateToCloud(true);
+          }
+        });
+
+        // Admin Cloud Sync & Backup Controls
+        document.getElementById('btnForceSync').addEventListener('click', function () {
+          pushStateToCloud(false);
+        });
+        document.getElementById('btnTestCloudPing').addEventListener('click', function () {
+          pullStateFromCloud(false).then(function () {
+            showToast('📡 Firebase Cloud Connection Active!');
+          });
+        });
+        document.getElementById('btnExportCSV').addEventListener('click', exportCSVReport);
+        document.getElementById('btnDownloadJSON').addEventListener('click', function () {
+          const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'Magadh_Vatika_Backup_' + getTodayISO() + '.json';
+          a.click();
+          showToast('⬇️ JSON Backup Downloaded');
+        });
+        document.getElementById('inputRestoreJSON').addEventListener('change', function (e) {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async function (ev) {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (parsed && Array.isArray(parsed.visits) && Array.isArray(parsed.associates)) {
+                appState = parsed;
+                renderAllActiveViews();
+                await pushStateToCloud(false);
+                showToast('✅ Backup Restored & Synced!');
+              } else {
+                showToast('❌ Invalid backup file format');
+              }
+            } catch (err) {
+              showToast('❌ Failed to read JSON file');
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        // Boot Clock, Initial Cloud Sync & 4-Second Polling
+        updateClockAnd10AMCheck();
+        setInterval(updateClockAnd10AMCheck, 1000);
+
+        updateSyncBadge(true, '☁️ Connecting...');
+        pullStateFromCloud(true);
+        setInterval(function () {
+          pullStateFromCloud(false);
+        }, 4000);
+      });
+    })();
   </script>
 </body>
 </html>
