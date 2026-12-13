@@ -49,13 +49,18 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a, select, input, label {
       touch-action: manipulation;
     }
 
-    html, body {
-      overscroll-behavior-y: contain;
-      -webkit-overflow-scrolling: touch;
+    html {
+      height: auto;
+      min-height: 100%;
       overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     body {
@@ -63,7 +68,12 @@
       background: radial-gradient(circle at top center, #f1f5f9 0%, #f8fafc 100%);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: calc(88px + var(--safe-bottom));
+      height: auto;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: calc(110px + var(--safe-bottom));
       -webkit-font-smoothing: antialiased;
     }
 
@@ -171,11 +181,13 @@
     .container {
       max-width: 780px;
       margin: 0 auto;
-      padding: 16px 14px;
+      padding: 16px 14px calc(36px + var(--safe-bottom));
+      overflow: visible;
     }
 
     .view-section {
       display: none;
+      overflow: visible;
       animation: fadeSlide 0.22s ease-out;
     }
 
