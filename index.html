@@ -8,75 +8,85 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
   <style>
-    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    .tab-active { background-color: #065f46; color: #ffffff; border-color: #065f46; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: #f1f5f9; }
+    .role-btn-active { background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border-color: #065f46; box-shadow: 0 4px 12px rgba(6, 95, 70, 0.25); }
+    .subtab-active { background-color: #065f46; color: #ffffff; border-color: #065f46; }
   </style>
 </head>
-<body class="bg-slate-100 min-h-screen text-slate-800 pb-16">
+<body class="min-h-screen text-slate-800 pb-20">
 
   <!-- Top Header -->
-  <header class="bg-emerald-900 text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-base sm:text-xl font-bold tracking-tight">Helping Human Infratech Pvt. Ltd.</h1>
-        <p class="text-[11px] sm:text-xs text-emerald-200">Made by Sunny Dev Anand • 7667765215</p>
+  <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center font-extrabold text-lg text-emerald-300 shadow-inner">
+          HH
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-bold tracking-tight leading-tight">Helping Human Infratech Pvt. Ltd.</h1>
+          <p class="text-[11px] sm:text-xs text-emerald-200/90">Magadh Vatika Division • Ashiyana Branch, Patna</p>
+        </div>
       </div>
+
       <div class="flex items-center gap-2">
-        <span id="syncBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500 text-white">
+        <span id="syncBadge" class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm flex items-center gap-1.5">
           ⏳ Connecting...
         </span>
-        <button onclick="manualSync()" class="px-3 py-1 rounded-lg text-xs font-medium bg-emerald-800 hover:bg-emerald-700 border border-emerald-600">
+        <button onclick="manualSync()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/25 transition">
           🔄 Sync Now
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Rules Alert Banner -->
+  <!-- Sync / Rules Error Banner -->
   <div id="rulesAlert" class="hidden max-w-6xl mx-auto mt-4 px-4">
-    <div class="bg-red-50 border-l-4 border-red-600 text-red-800 p-4 rounded-r-lg shadow-sm text-xs sm:text-sm">
-      <p class="font-bold">🔒 Firebase Rules are false! Set .read & .write to true.</p>
-      <p class="mt-1">Firebase Console → Realtime Database → Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> paste karke Publish dabayein.</p>
+    <div class="bg-red-50 border-l-4 border-red-600 text-red-900 p-4 rounded-r-xl shadow-sm text-xs sm:text-sm">
+      <p class="font-bold">🔒 Firebase Sync Blocked (Permission Denied / Offline):</p>
+      <p id="rulesAlertText" class="mt-1">Firebase Console → <b>Realtime Database → Rules</b> me <code>{ "rules": { ".read": true, ".write": true } }</code> paste karke <b>Publish</b> dabayein, phir Sync Now par click karein.</p>
     </div>
   </div>
 
   <!-- Main Container -->
-  <main class="max-w-6xl mx-auto px-4 py-5">
+  <main class="max-w-6xl mx-auto px-4 py-6">
+
     <!-- Role Selector Tabs -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5">
-      <button id="tab-associate" onclick="switchRole('associate')" class="tab-btn tab-active py-2.5 px-3 rounded-xl font-semibold text-sm border bg-white shadow-sm transition">
-        👤 Associate
+    <div id="roleTabsBar" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
+      <button id="tab-associate" onclick="switchRole('associate')" class="role-btn role-btn-active py-3 px-3 rounded-2xl font-bold text-xs sm:text-sm border bg-white transition flex items-center justify-center gap-2">
+        <span>👤</span><span>Associate</span>
       </button>
-      <button id="tab-reception" onclick="switchRole('reception')" class="tab-btn py-2.5 px-3 rounded-xl font-semibold text-sm border border-slate-200 bg-white text-slate-700 shadow-sm transition">
-        🚗 Receptionist
+      <button id="tab-reception" onclick="switchRole('reception')" class="role-btn py-3 px-3 rounded-2xl font-bold text-xs sm:text-sm border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>🚗</span><span>Receptionist</span>
       </button>
-      <button id="tab-management" onclick="switchRole('management')" class="tab-btn py-2.5 px-3 rounded-xl font-semibold text-sm border border-slate-200 bg-white text-slate-700 shadow-sm transition">
-        📊 Management
+      <button id="tab-management" onclick="switchRole('management')" class="role-btn py-3 px-3 rounded-2xl font-bold text-xs sm:text-sm border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>📊</span><span>Management</span>
       </button>
-      <button id="tab-admin" onclick="switchRole('admin')" class="tab-btn py-2.5 px-3 rounded-xl font-semibold text-sm border border-slate-200 bg-white text-slate-700 shadow-sm transition">
-        🛡️ Main Admin
+      <button id="tab-admin" onclick="switchRole('admin')" class="role-btn py-3 px-3 rounded-2xl font-bold text-xs sm:text-sm border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+        <span>🛡️</span><span>Main Admin</span>
       </button>
     </div>
 
-    <!-- LOGIN SECTION -->
-    <section id="loginCard" class="max-w-md mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-6">
-      <h2 id="loginTitle" class="text-lg font-bold text-slate-800 mb-1">👤 Associate Login</h2>
-      <p id="loginSubtitle" class="text-xs text-slate-500 mb-4">Apna Associate ID aur Password daal kar site visit schedule karein.</p>
+    <!-- LOGIN CARD -->
+    <section id="loginCard" class="max-w-md mx-auto bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+      <div class="bg-slate-900 text-white px-6 py-5">
+        <h2 id="loginTitle" class="text-lg font-bold">👤 Associate Login</h2>
+        <p id="loginSubtitle" class="text-xs text-slate-300 mt-1">Apna Username aur Password daal kar site visit schedule karein.</p>
+      </div>
 
-      <form onsubmit="handleLogin(event)" class="space-y-4">
-        <div id="usernameGroup">
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Associate Username / ID</label>
-          <input type="text" id="loginUser" placeholder="Enter your username (e.g. amit01)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm" />
+      <form onsubmit="handleLogin(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Username / ID</label>
+          <input type="text" id="loginUser" required placeholder="Enter username" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm bg-slate-50 focus:bg-white transition" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Password</label>
           <div class="relative">
-            <input type="password" id="loginPass" required placeholder="Enter your password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm pr-10" />
-            <button type="button" onclick="togglePass()" class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 text-sm">👁️</button>
+            <input type="password" id="loginPass" required placeholder="Enter password" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm bg-slate-50 focus:bg-white pr-11 transition" />
+            <button type="button" onclick="togglePass()" class="absolute right-3 top-2.5 text-slate-500 hover:text-slate-800 text-sm">👁️</button>
           </div>
         </div>
-        <p id="loginError" class="text-xs text-red-600 font-medium hidden"></p>
-        <button type="submit" id="loginBtn" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl shadow transition text-sm">
+        <p id="loginError" class="text-xs text-red-600 font-semibold bg-red-50 p-2.5 rounded-lg border border-red-200 hidden"></p>
+        <button type="submit" id="loginBtn" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-md transition text-sm">
           Login to Associate Panel
         </button>
       </form>
@@ -84,146 +94,207 @@
 
     <!-- DASHBOARD SECTION -->
     <section id="dashboardSection" class="hidden space-y-5">
-      <!-- Top Session Bar -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+
+      <!-- Active Session Header -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span id="roleBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 uppercase">ROLE</span>
-          <h2 id="welcomeHeading" class="text-base sm:text-lg font-bold text-slate-800 mt-1">Welcome</h2>
+          <div class="flex items-center gap-2">
+            <span id="roleBadge" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-emerald-100 text-emerald-900 uppercase tracking-wider">ROLE</span>
+            <span id="sessionUserTag" class="text-xs font-mono text-slate-500"></span>
+          </div>
+          <h2 id="welcomeHeading" class="text-lg sm:text-xl font-bold text-slate-900 mt-1">Welcome</h2>
           <p id="subHeading" class="text-xs text-slate-500">Helping Human Infratech Pvt. Ltd. • Ashiyana Branch, Patna</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="exportCSV()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white">
+          <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition">
             📥 Export Excel/CSV
           </button>
-          <button onclick="logout()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200">
+          <button onclick="logout()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition">
             Logout
           </button>
         </div>
       </div>
 
-      <!-- ADMIN SUB-NAVIGATION -->
-      <div id="adminSubNav" class="hidden flex flex-wrap gap-2">
-        <button id="subbtn-visits" onclick="switchAdminTab('visits')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-800 text-white">1. All Visits & Dispatch</button>
-        <button id="subbtn-projects" onclick="switchAdminTab('projects')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">2. Manage Projects</button>
-        <button id="subbtn-team" onclick="switchAdminTab('team')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">3. Manage Team & Passwords</button>
+      <!-- ADMIN SUB-TABS -->
+      <div id="adminSubNav" class="hidden grid grid-cols-3 gap-2">
+        <button id="subbtn-visits" onclick="switchAdminTab('visits')" class="subtab-active py-2.5 px-3 rounded-xl text-xs font-bold border transition">
+          1. All Visits & Dispatch
+        </button>
+        <button id="subbtn-projects" onclick="switchAdminTab('projects')" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+          2. Manage Projects
+        </button>
+        <button id="subbtn-team" onclick="switchAdminTab('team')" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+          3. All Panel Credentials
+        </button>
       </div>
 
       <!-- ASSOCIATE BOOKING FORM -->
       <div id="associatePanel" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-        <h3 class="text-base font-bold text-slate-800 mb-3">➕ Schedule New Client Site Visit</h3>
+        <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm">➕</span>
+          Schedule New Client Site Visit
+        </h3>
         <form onsubmit="createVisit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Client Name *</label>
-            <input type="text" id="vClientName" required placeholder="Full Name" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Client Name *</label>
+            <input type="text" id="vClientName" required placeholder="Full Name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Client Phone</label>
-            <input type="tel" id="vClientPhone" placeholder="10-digit mobile" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Client Phone</label>
+            <input type="tel" id="vClientPhone" placeholder="10-digit mobile" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Project *</label>
-            <select id="vProject" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Project *</label>
+            <select id="vProject" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none"></select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Visit Date *</label>
-            <input type="date" id="vDate" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Visit Date *</label>
+            <input type="date" id="vDate" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Pickup Time</label>
-            <input type="time" id="vTime" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Pickup Time</label>
+            <input type="time" id="vTime" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Visitors (Pax) *</label>
-            <input type="number" id="vPax" min="1" max="25" value="2" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Visitors (Pax) *</label>
+            <input type="number" id="vPax" min="1" max="30" value="2" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Pickup Location *</label>
-            <input type="text" id="vPickup" required placeholder="e.g. Ashiyana Digha More, Patna" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Pickup Location *</label>
+            <input type="text" id="vPickup" required placeholder="e.g. Ashiyana Digha More, Patna" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Remarks</label>
-            <input type="text" id="vRemarks" placeholder="Optional note" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label class="block text-xs font-bold text-slate-600 mb-1">Remarks</label>
+            <input type="text" id="vRemarks" placeholder="Optional note" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
-          <div class="sm:col-span-2 lg:col-span-3 flex justify-end">
-            <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-xl text-sm shadow">
+          <div class="sm:col-span-2 lg:col-span-3 flex justify-end pt-1">
+            <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow transition">
               Submit Site Visit
             </button>
           </div>
         </form>
       </div>
 
-      <!-- MANAGE PROJECTS PANEL (Admin) -->
+      <!-- ADMIN: MANAGE PROJECTS -->
       <div id="adminProjectsPanel" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
-        <h3 class="text-base font-bold text-slate-800">🏗️ Manage Projects</h3>
+        <h3 class="text-base font-bold text-slate-900">🏗️ Manage Projects</h3>
         <form onsubmit="addProject(event)" class="flex flex-wrap gap-2">
-          <input type="text" id="newProjectName" required placeholder="e.g. Magadh Vatika Phase 2" class="flex-1 min-w-[220px] px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-          <button type="submit" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-sm font-semibold">+ Add Project</button>
+          <input type="text" id="newProjectName" required placeholder="Enter new project name (e.g. Magadh Vatika Phase 3)" class="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <button type="submit" class="px-5 py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold shadow-sm">+ Add Project</button>
         </form>
         <div id="projectsList" class="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden"></div>
       </div>
 
-      <!-- MANAGE TEAM & PASSWORDS PANEL (Admin) -->
-      <div id="adminTeamPanel" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-5">
-        <h3 class="text-base font-bold text-slate-800">🛡️ Manage Team & Passwords</h3>
+      <!-- ADMIN: ALL PANELS USERNAME & PASSWORD MANAGEMENT -->
+      <div id="adminTeamPanel" class="hidden space-y-5">
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+        <!-- Core Panels Username & Password Card -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Main Admin Password</label>
-            <div class="flex gap-1.5">
-              <input type="text" id="cfgAdminPass" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm" />
-              <button onclick="saveCorePassword('admin')" class="px-3 py-1.5 bg-emerald-800 text-white rounded-lg text-xs font-semibold">Save</button>
-            </div>
+            <h3 class="text-base font-bold text-slate-900">🔐 Core Panels Login Credentials (Admin Control)</h3>
+            <p class="text-xs text-slate-500">Yahan se aap Main Admin, Receptionist (Shalu), aur Management teeno panels ka Username aur Password dono set/update kar sakte hain.</p>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Receptionist (Shalu) Password</label>
-            <div class="flex gap-1.5">
-              <input type="text" id="cfgReceptionPass" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm" />
-              <button onclick="saveCorePassword('reception')" class="px-3 py-1.5 bg-emerald-800 text-white rounded-lg text-xs font-semibold">Save</button>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Main Admin Credentials -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-slate-800 uppercase">🛡️ Main Admin Panel</span>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Admin Username</label>
+                <input type="text" id="cfgAdminUser" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white font-mono" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Admin Password</label>
+                <input type="text" id="cfgAdminPass" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white font-mono" />
+              </div>
+              <button onclick="saveCoreCreds('admin')" class="w-full py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition">
+                Save Admin Login
+              </button>
             </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Management Password</label>
-            <div class="flex gap-1.5">
-              <input type="text" id="cfgMgmtPass" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm" />
-              <button onclick="saveCorePassword('management')" class="px-3 py-1.5 bg-emerald-800 text-white rounded-lg text-xs font-semibold">Save</button>
+
+            <!-- Receptionist Credentials -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-slate-800 uppercase">🚗 Receptionist Panel</span>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Receptionist Username</label>
+                <input type="text" id="cfgReceptionUser" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white font-mono" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Receptionist Password</label>
+                <input type="text" id="cfgReceptionPass" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white font-mono" />
+              </div>
+              <button onclick="saveCoreCreds('reception')" class="w-full py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition">
+                Save Receptionist Login
+              </button>
+            </div>
+
+            <!-- Management Credentials -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-slate-800 uppercase">📊 Management Panel</span>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Management Username</label>
+                <input type="text" id="cfgMgmtUser" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white font-mono" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Management Password</label>
+                <input type="text" id="cfgMgmtPass" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white font-mono" />
+              </div>
+              <button onclick="saveCoreCreds('management')" class="w-full py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition">
+                Save Management Login
+              </button>
             </div>
           </div>
         </div>
 
-        <form onsubmit="addAssociate(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
+        <!-- Associates Panel Accounts -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Associate Name *</label>
-            <input type="text" id="newAssocName" required placeholder="e.g. Amit Kumar" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <h3 class="text-base font-bold text-slate-900">👤 Associate Panel Accounts (Create / Edit / Delete)</h3>
+            <p class="text-xs text-slate-500">Naye Associates add karein ya purane Associates ka Username aur Password update karein.</p>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Username / ID *</label>
-            <input type="text" id="newAssocId" required placeholder="e.g. amit01" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Password *</label>
-            <input type="text" id="newAssocPass" required placeholder="e.g. 1234" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp Phone</label>
-            <input type="tel" id="newAssocPhone" placeholder="919876543210" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
-          </div>
-          <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-lg text-sm">
-            + Add Associate
-          </button>
-        </form>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="bg-slate-100 text-slate-600 text-xs uppercase">
-                <th class="p-2.5">Username</th>
-                <th class="p-2.5">Name</th>
-                <th class="p-2.5">Password</th>
-                <th class="p-2.5">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="associatesTableBody" class="divide-y divide-slate-200"></tbody>
-          </table>
+          <form onsubmit="addAssociate(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Full Name *</label>
+              <input type="text" id="newAssocName" required placeholder="e.g. Amit Kumar" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Username / ID *</label>
+              <input type="text" id="newAssocId" required placeholder="e.g. amit01" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Password *</label>
+              <input type="text" id="newAssocPass" required placeholder="e.g. 1234" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">WhatsApp No.</label>
+              <input type="tel" id="newAssocPhone" placeholder="919876543210" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+            </div>
+            <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-xl text-sm shadow-sm">
+              + Add Associate
+            </button>
+          </form>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                  <th class="p-3">Name</th>
+                  <th class="p-3">Username / ID</th>
+                  <th class="p-3">Password</th>
+                  <th class="p-3">WhatsApp</th>
+                  <th class="p-3">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="associatesTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -231,29 +302,29 @@
       <div id="visitsRegisterPanel" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-base font-bold text-slate-800">📋 Master Site Visit Register</h3>
-            <p id="visitCountLabel" class="text-xs text-slate-500">0 Total Visit(s)</p>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">📋 Master Site Visit Register</h3>
+            <p id="visitCountLabel" class="text-xs font-semibold text-emerald-700">0 Total Visit(s)</p>
           </div>
         </div>
 
         <!-- Filters -->
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
           <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">From Date</label>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">From Date</label>
             <input type="date" id="filterFrom" onchange="renderVisits()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">To Date</label>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">To Date</label>
             <input type="date" id="filterTo" onchange="renderVisits()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Project</label>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Project</label>
             <select id="filterProject" onchange="renderVisits()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
               <option value="">All Projects</option>
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Status</label>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Status</label>
             <select id="filterStatus" onchange="renderVisits()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
               <option value="">All Statuses</option>
               <option value="Pending">Pending</option>
@@ -263,42 +334,55 @@
             </select>
           </div>
           <div class="flex items-end">
-            <button onclick="clearFilters()" class="w-full py-1.5 px-3 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold">
+            <button onclick="clearFilters()" class="w-full py-1.5 px-3 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
               Clear Filters
             </button>
           </div>
         </div>
 
         <!-- Visit Cards -->
-        <div id="visitsCardsContainer" class="space-y-3"></div>
+        <div id="visitsCardsContainer" class="space-y-3.5"></div>
       </div>
+
     </section>
   </main>
 
+  <!-- Footer -->
+  <footer class="text-center text-xs text-slate-500 py-6">
+    Made by Sunny Dev Anand • 7667765215 • Helping Human Infratech Pvt. Ltd.
+  </footer>
+
   <script>
-    // Firebase Configuration (sunnydevanand-fe5ed)
+    // Firebase Realtime Database Direct REST + SDK Hybrid Sync (Works reliably without API key restrictions)
+    const DB_URL = "https://sunnydevanand-fe5ed-default-rtdb.firebaseio.com";
+
     const firebaseConfig = {
-      apiKey: "AIzaSyDummyKeyReplaceWithYourFirebaseWebApiKey",
-      authDomain: "sunnydevanand-fe5ed.firebaseapp.com",
-      databaseURL: "https://sunnydevanand-fe5ed-default-rtdb.firebaseio.com",
-      projectId: "sunnydevanand-fe5ed",
-      storageBucket: "sunnydevanand-fe5ed.appspot.com",
-      appId: "1:000000000000:web:magadhvatika"
+      databaseURL: DB_URL,
+      projectId: "sunnydevanand-fe5ed"
     };
 
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.database();
-    // Root reference matches { "rules": { ".read": true, ".write": true } }
-    const rootRef = db.ref("/");
+    let db = null;
+    let rootRef = null;
+    try {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.database();
+      rootRef = db.ref("/");
+    } catch (e) {
+      console.warn("SDK init fallback to REST:", e);
+    }
 
     let activeRole = "associate";
     let currentUser = null;
     let adminSubTab = "visits";
+    let syncTimer = null;
 
     let portalData = {
       config: {
+        adminUser: "admin",
         adminPass: "999",
+        receptionUser: "shalu",
         receptionPass: "111",
+        managementUser: "mgmt",
         managementPass: "222"
       },
       projects: [
@@ -313,76 +397,140 @@
       visits: {}
     };
 
-    function initSync() {
+    function setSyncStatus(ok, msg) {
       const badge = document.getElementById("syncBadge");
       const alertBox = document.getElementById("rulesAlert");
-
-      rootRef.on("value", (snapshot) => {
+      if (ok) {
         badge.textContent = "☁️ Live Sync";
-        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500 text-white";
+        badge.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500 text-white shadow-sm flex items-center gap-1.5";
         alertBox.classList.add("hidden");
-
-        const val = snapshot.val();
-        if (val) {
-          portalData.config = Object.assign({ adminPass: "999", receptionPass: "111", managementPass: "222" }, val.config || {});
-          if (val.projects) {
-            portalData.projects = Array.isArray(val.projects) ? val.projects.filter(Boolean) : Object.values(val.projects);
-          }
-          if (val.associates) {
-            portalData.associates = val.associates;
-          }
-          portalData.visits = val.visits || {};
-        } else {
-          rootRef.set(portalData).catch(() => {});
-        }
-        populateProjectDropdowns();
-        refreshUI();
-      }, (error) => {
-        badge.textContent = "🔒 Rules Locked";
-        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-red-600 text-white";
+      } else {
+        badge.textContent = "🔒 Sync Error";
+        badge.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-red-600 text-white shadow-sm flex items-center gap-1.5";
         alertBox.classList.remove("hidden");
+        if (msg) document.getElementById("rulesAlertText").innerHTML = msg;
+      }
+    }
+
+    function applyIncomingData(val) {
+      if (val && typeof val === "object") {
+        portalData.config = Object.assign({
+          adminUser: "admin",
+          adminPass: "999",
+          receptionUser: "shalu",
+          receptionPass: "111",
+          managementUser: "mgmt",
+          managementPass: "222"
+        }, val.config || {});
+
+        if (val.projects) {
+          portalData.projects = Array.isArray(val.projects) ? val.projects.filter(Boolean) : Object.values(val.projects);
+        }
+        if (val.associates) {
+          portalData.associates = val.associates;
+        }
+        portalData.visits = val.visits || {};
+      }
+      populateProjectDropdowns();
+      refreshUI();
+    }
+
+    // Direct REST Fetch fallback + SDK Realtime Listener
+    async function fetchViaREST() {
+      try {
+        const res = await fetch(`${DB_URL}/.json?t=${Date.now()}`);
+        if (!res.ok) {
+          setSyncStatus(false, `HTTP ${res.status}: Firebase Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> publish karein.`);
+          return false;
+        }
+        const data = await res.json();
+        setSyncStatus(true);
+        if (data === null) {
+          await writePathREST("", portalData);
+        } else {
+          applyIncomingData(data);
+        }
+        return true;
+      } catch (err) {
+        setSyncStatus(false, "Network / Database connection error. Internet check karke Sync Now dabayein.");
+        return false;
+      }
+    }
+
+    async function writePathREST(path, payload, method = "PUT") {
+      const cleanPath = path ? `/${path.replace(/^\/+/, "")}` : "";
+      const res = await fetch(`${DB_URL}${cleanPath}.json`, {
+        method: method,
+        headers: { "Content-Type": "application/json" },
+        body: method === "DELETE" ? undefined : JSON.stringify(payload)
       });
+      if (!res.ok) {
+        alert("Save failed! Firebase Rules check karein (.write: true hona chahiye).");
+        setSyncStatus(false);
+        return false;
+      }
+      await fetchViaREST();
+      return true;
+    }
+
+    function initSync() {
+      fetchViaREST();
+      if (rootRef) {
+        rootRef.off();
+        rootRef.on("value", (snapshot) => {
+          setSyncStatus(true);
+          const val = snapshot.val();
+          if (val) applyIncomingData(val);
+        }, (err) => {
+          console.warn("SDK listener fallback:", err);
+        });
+      }
+      if (syncTimer) clearInterval(syncTimer);
+      syncTimer = setInterval(fetchViaREST, 8000);
     }
 
     function manualSync() {
-      initSync();
+      const badge = document.getElementById("syncBadge");
+      badge.textContent = "⏳ Syncing...";
+      badge.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm";
+      fetchViaREST();
     }
 
     function switchRole(role) {
       activeRole = role;
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.remove("tab-active");
-        btn.classList.add("text-slate-700", "border-slate-200");
+      document.querySelectorAll(".role-btn").forEach(btn => {
+        btn.classList.remove("role-btn-active");
+        btn.classList.add("text-slate-700", "border-slate-200", "bg-white");
       });
       const activeBtn = document.getElementById("tab-" + role);
-      activeBtn.classList.add("tab-active");
-      activeBtn.classList.remove("text-slate-700", "border-slate-200");
+      activeBtn.classList.add("role-btn-active");
+      activeBtn.classList.remove("text-slate-700", "border-slate-200", "bg-white");
 
-      const userGroup = document.getElementById("usernameGroup");
       const title = document.getElementById("loginTitle");
       const subtitle = document.getElementById("loginSubtitle");
       const loginBtn = document.getElementById("loginBtn");
+      const userInp = document.getElementById("loginUser");
       document.getElementById("loginError").classList.add("hidden");
 
       if (role === "associate") {
-        userGroup.classList.remove("hidden");
         title.textContent = "👤 Associate Login";
-        subtitle.textContent = "Apna Associate Username aur Password daal kar site visit book karein.";
+        subtitle.textContent = "Apna Associate Username aur Password daal kar site visit schedule karein.";
+        userInp.placeholder = "e.g. amit01";
         loginBtn.textContent = "Login to Associate Panel";
       } else if (role === "reception") {
-        userGroup.classList.add("hidden");
-        title.textContent = "🚗 Receptionist Login (Shalu)";
-        subtitle.textContent = "Site visit vehicles assign karne ke liye password daalein.";
+        title.textContent = "🚗 Receptionist Login";
+        subtitle.textContent = "Site visit vehicles assign karne ke liye Receptionist credentials daalein.";
+        userInp.placeholder = "Enter Receptionist Username";
         loginBtn.textContent = "Login to Reception Panel";
       } else if (role === "management") {
-        userGroup.classList.add("hidden");
         title.textContent = "📊 Management Login";
         subtitle.textContent = "Live site visit register aur vehicle status dekhne ke liye login karein.";
+        userInp.placeholder = "Enter Management Username";
         loginBtn.textContent = "Login to Management Panel";
       } else {
-        userGroup.classList.add("hidden");
         title.textContent = "🛡️ Main Admin Login";
-        subtitle.textContent = "Full Control: Visits, Projects, Team Passwords & Backup.";
+        subtitle.textContent = "Full Control: Visits, Projects, All Panel Credentials & Backup.";
+        userInp.placeholder = "Enter Admin Username";
         loginBtn.textContent = "Login to Main Admin Panel";
       }
     }
@@ -397,46 +545,51 @@
       const rawUser = document.getElementById("loginUser").value.trim();
       const pass = document.getElementById("loginPass").value.trim();
       const err = document.getElementById("loginError");
+      err.classList.add("hidden");
 
       if (activeRole === "associate") {
         const matchedKey = Object.keys(portalData.associates || {}).find(
-          k => k.toLowerCase() === rawUser.toLowerCase()
+          k => k.toLowerCase() === rawUser.toLowerCase() || (portalData.associates[k].id || "").toLowerCase() === rawUser.toLowerCase()
         );
         const assoc = matchedKey ? portalData.associates[matchedKey] : null;
         if (assoc && String(assoc.pass) === pass) {
           currentUser = { role: "associate", id: assoc.id || matchedKey, name: assoc.name };
         } else {
-          err.textContent = "Invalid Associate Username ya Password!";
+          err.textContent = "Galat Associate Username ya Password!";
           err.classList.remove("hidden");
           return;
         }
       } else if (activeRole === "reception") {
-        if (pass === String(portalData.config.receptionPass)) {
-          currentUser = { role: "reception", id: "RECEPTION", name: "Shalu (Receptionist)" };
+        const expectedUser = (portalData.config.receptionUser || "shalu").toLowerCase();
+        if (rawUser.toLowerCase() === expectedUser && pass === String(portalData.config.receptionPass)) {
+          currentUser = { role: "reception", id: portalData.config.receptionUser, name: "Receptionist Desk" };
         } else {
-          err.textContent = "Galat Receptionist Password!";
+          err.textContent = "Galat Receptionist Username ya Password!";
           err.classList.remove("hidden");
           return;
         }
       } else if (activeRole === "management") {
-        if (pass === String(portalData.config.managementPass)) {
-          currentUser = { role: "management", id: "MGMT", name: "Head Office Management" };
+        const expectedUser = (portalData.config.managementUser || "mgmt").toLowerCase();
+        if (rawUser.toLowerCase() === expectedUser && pass === String(portalData.config.managementPass)) {
+          currentUser = { role: "management", id: portalData.config.managementUser, name: "Head Office Management" };
         } else {
-          err.textContent = "Galat Management Password!";
+          err.textContent = "Galat Management Username ya Password!";
           err.classList.remove("hidden");
           return;
         }
       } else if (activeRole === "admin") {
-        if (pass === String(portalData.config.adminPass)) {
-          currentUser = { role: "admin", id: "ADMIN", name: "Main Admin Control Panel" };
+        const expectedUser = (portalData.config.adminUser || "admin").toLowerCase();
+        if (rawUser.toLowerCase() === expectedUser && pass === String(portalData.config.adminPass)) {
+          currentUser = { role: "admin", id: portalData.config.adminUser, name: "Main Admin Control Panel" };
         } else {
-          err.textContent = "Galat Admin Master Password!";
+          err.textContent = "Galat Admin Username ya Password!";
           err.classList.remove("hidden");
           return;
         }
       }
 
       document.getElementById("loginCard").classList.add("hidden");
+      document.getElementById("roleTabsBar").classList.add("hidden");
       document.getElementById("dashboardSection").classList.remove("hidden");
       document.getElementById("vDate").valueAsDate = new Date();
       refreshUI();
@@ -447,6 +600,7 @@
       document.getElementById("loginPass").value = "";
       document.getElementById("dashboardSection").classList.add("hidden");
       document.getElementById("loginCard").classList.remove("hidden");
+      document.getElementById("roleTabsBar").classList.remove("hidden");
     }
 
     function switchAdminTab(tab) {
@@ -454,9 +608,9 @@
       ["visits", "projects", "team"].forEach(t => {
         const btn = document.getElementById("subbtn-" + t);
         if (t === tab) {
-          btn.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-800 text-white";
+          btn.className = "subtab-active py-2.5 px-3 rounded-xl text-xs font-bold border transition";
         } else {
-          btn.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200";
+          btn.className = "py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition";
         }
       });
       refreshUI();
@@ -465,11 +619,12 @@
     function refreshUI() {
       if (!currentUser) return;
       document.getElementById("roleBadge").textContent = currentUser.role.toUpperCase();
+      document.getElementById("sessionUserTag").textContent = `@${currentUser.id}`;
       document.getElementById("welcomeHeading").textContent =
         currentUser.role === "admin" ? "🛡️ Main Admin Control Panel" : "Welcome, " + currentUser.name;
       document.getElementById("subHeading").textContent =
         currentUser.role === "admin"
-          ? "Full Control: Visits, Projects, Team Passwords & Backup"
+          ? "Full Control: Visits, Projects, All Panel Credentials & Backup"
           : "Helping Human Infratech Pvt. Ltd. • Ashiyana Branch, Patna";
 
       const isAdmin = currentUser.role === "admin";
@@ -481,9 +636,13 @@
         document.getElementById("adminProjectsPanel").classList.toggle("hidden", adminSubTab !== "projects");
         document.getElementById("adminTeamPanel").classList.toggle("hidden", adminSubTab !== "team");
 
-        document.getElementById("cfgAdminPass").value = portalData.config.adminPass;
-        document.getElementById("cfgReceptionPass").value = portalData.config.receptionPass;
-        document.getElementById("cfgMgmtPass").value = portalData.config.managementPass;
+        document.getElementById("cfgAdminUser").value = portalData.config.adminUser || "admin";
+        document.getElementById("cfgAdminPass").value = portalData.config.adminPass || "999";
+        document.getElementById("cfgReceptionUser").value = portalData.config.receptionUser || "shalu";
+        document.getElementById("cfgReceptionPass").value = portalData.config.receptionPass || "111";
+        document.getElementById("cfgMgmtUser").value = portalData.config.managementUser || "mgmt";
+        document.getElementById("cfgMgmtPass").value = portalData.config.managementPass || "222";
+
         renderProjects();
         renderAssociates();
       } else {
@@ -510,19 +669,19 @@
       fProj.value = currentFilter;
     }
 
-    function addProject(e) {
+    async function addProject(e) {
       e.preventDefault();
       const name = document.getElementById("newProjectName").value.trim();
       if (!name) return;
       const updated = [...(portalData.projects || []), name];
-      rootRef.child("projects").set(updated);
+      await writePathREST("projects", updated, "PUT");
       e.target.reset();
     }
 
-    function removeProject(idx) {
+    async function removeProject(idx) {
       if (confirm("Is project ko list se hatayein?")) {
         const updated = (portalData.projects || []).filter((_, i) => i !== idx);
-        rootRef.child("projects").set(updated);
+        await writePathREST("projects", updated, "PUT");
       }
     }
 
@@ -531,15 +690,15 @@
       box.innerHTML = "";
       (portalData.projects || []).forEach((p, idx) => {
         box.innerHTML += `
-          <div class="flex items-center justify-between p-3 bg-white text-sm">
-            <span class="font-medium text-slate-800">${p}</span>
-            <button onclick="removeProject(${idx})" class="px-2.5 py-1 bg-red-50 text-red-700 rounded-lg text-xs font-semibold">Delete</button>
+          <div class="flex items-center justify-between p-3.5 bg-white text-sm">
+            <span class="font-semibold text-slate-800">${p}</span>
+            <button onclick="removeProject(${idx})" class="px-3 py-1 bg-red-50 hover:bg-red-100 text-red-700 rounded-lg text-xs font-bold">Delete</button>
           </div>
         `;
       });
     }
 
-    function createVisit(e) {
+    async function createVisit(e) {
       e.preventDefault();
       const id = "SV" + Date.now();
       const visitObj = {
@@ -560,28 +719,31 @@
         createdAt: new Date().toISOString()
       };
 
-      rootRef.child("visits/" + id).set(visitObj);
-      e.target.reset();
-      document.getElementById("vDate").valueAsDate = new Date();
-      alert("Site Visit successfully submitted!");
+      const ok = await writePathREST(`visits/${id}`, visitObj, "PUT");
+      if (ok) {
+        e.target.reset();
+        document.getElementById("vDate").valueAsDate = new Date();
+        alert("✅ Site Visit successfully scheduled!");
+      }
     }
 
-    function saveAssignment(visitId) {
+    async function saveAssignment(visitId) {
       const vehicle = document.getElementById("veh-" + visitId).value.trim();
       const status = document.getElementById("sts-" + visitId).value;
       const driverNote = document.getElementById("drv-" + visitId).value.trim();
 
-      rootRef.child("visits/" + visitId).update({
+      const ok = await writePathREST(`visits/${visitId}`, {
         vehicle: vehicle,
         status: status,
         driverNote: driverNote
-      });
-      alert("✅ Assignment Saved!");
+      }, "PATCH");
+
+      if (ok) alert("✅ Assignment Saved & Synced!");
     }
 
-    function deleteVisit(visitId) {
+    async function deleteVisit(visitId) {
       if (confirm("Kya aap is site visit ko permanently delete karna chahte hain?")) {
-        rootRef.child("visits/" + visitId).remove();
+        await writePathREST(`visits/${visitId}`, null, "DELETE");
       }
     }
 
@@ -610,7 +772,7 @@
       const statusFilter = document.getElementById("filterStatus").value;
 
       container.innerHTML = "";
-      const entries = Object.entries(portalData.visits || {}).map(([key, val]) => ({ ...val, _key: val.id || key }));
+      const entries = Object.entries(portalData.visits || {}).map(([key, val]) => ({ ...val, _key: key }));
       entries.sort((a, b) => (b.createdAt || b._key || "").localeCompare(a.createdAt || a._key || ""));
 
       let shownCount = 0;
@@ -630,30 +792,21 @@
 
         shownCount++;
         const paxCount = v.pax || v.visitors || 1;
-        const badgeStyle = status === "Completed" ? "bg-emerald-100 text-emerald-800"
-          : status === "Vehicle Assigned" ? "bg-blue-100 text-blue-800"
-          : status === "Cancelled" ? "bg-red-100 text-red-800"
-          : "bg-amber-100 text-amber-800";
+        const badgeStyle = status === "Completed" ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+          : status === "Vehicle Assigned" ? "bg-blue-100 text-blue-800 border-blue-200"
+          : status === "Cancelled" ? "bg-red-100 text-red-800 border-red-200"
+          : "bg-amber-100 text-amber-800 border-amber-200";
 
         const slipText = encodeURIComponent(
-          `*Helping Human Infratech Pvt. Ltd.*
-` +
-          `*Site Visit Dispatch Slip*
-` +
-          `Client: ${v.clientName || "—"} (${paxCount} Pax)
-` +
-          `Project: ${proj}
-` +
-          `Date & Time: ${formatDisplayDate(rawDate)} ${rawTime}
-` +
-          `Pickup: ${v.pickup || "—"}
-` +
-          `Associate: ${v.associateName || "—"} (${v.associateId || ""})
-` +
-          `Vehicle: ${v.vehicle || "Pending"}
-` +
-          `Driver/Note: ${v.driverNote || "—"}
-` +
+          `*Helping Human Infratech Pvt. Ltd.*\n` +
+          `*Site Visit Dispatch Slip*\n` +
+          `Client: ${v.clientName || "—"} (${paxCount} Pax)\n` +
+          `Project: ${proj}\n` +
+          `Date & Time: ${formatDisplayDate(rawDate)} ${rawTime}\n` +
+          `Pickup: ${v.pickup || "—"}\n` +
+          `Associate: ${v.associateName || "—"} (${v.associateId || ""})\n` +
+          `Vehicle: ${v.vehicle || "Pending"}\n` +
+          `Driver/Note: ${v.driverNote || "—"}\n` +
           `Status: ${status}`
         );
 
@@ -661,15 +814,16 @@
         const canDelete = currentUser.role === "admin";
 
         container.innerHTML += `
-          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/60 space-y-3">
+          <div class="border border-slate-200 rounded-2xl p-4 bg-white shadow-sm hover:shadow-md transition space-y-3">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <h4 class="font-bold text-slate-900 text-base">${v.clientName || "Client"} <span class="text-xs font-semibold text-emerald-700">• ${proj}</span></h4>
+                <h4 class="font-bold text-slate-900 text-base">${v.clientName || "Client"}</h4>
+                <span class="inline-block mt-0.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">${proj}</span>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeStyle}">${status}</span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold border ${badgeStyle}">${status}</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
               <div>📅 <b>Date & Time:</b> ${formatDisplayDate(rawDate)} ${rawTime ? "• " + rawTime : ""}</div>
               <div>📞 <b>Client Phone:</b> ${v.clientPhone || "—"}</div>
               <div>🤝 <b>Associate:</b> ${v.associateName || "—"} (${v.associateId || "—"})</div>
@@ -681,11 +835,11 @@
             ${canEdit ? `
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Vehicle Type / Number</label>
-                  <input type="text" id="veh-${v._key}" value="${(v.vehicle || "").replace(/"/g, '&quot;')}" placeholder="e.g. Bolero BR01XX1234 / Swift / Own Car" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Vehicle Type / Number</label>
+                  <input type="text" id="veh-${v._key}" value="${(v.vehicle || "").replace(/"/g, '&quot;')}" placeholder="e.g. Bolero BR01XX1234 / Swift" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Dispatch Status</label>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Dispatch Status</label>
                   <select id="sts-${v._key}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
                     <option value="Pending" ${status === "Pending" ? "selected" : ""}>Pending</option>
                     <option value="Vehicle Assigned" ${status === "Vehicle Assigned" ? "selected" : ""}>Vehicle Assigned</option>
@@ -694,19 +848,19 @@
                   </select>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Driver Name / Phone / Note</label>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Driver Name / Phone / Note</label>
                   <input type="text" id="drv-${v._key}" value="${(v.driverNote || "").replace(/"/g, '&quot;')}" placeholder="e.g. Driver Raju 98350XXXXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-2 pt-1">
-                <button onclick="saveAssignment('${v._key}')" class="px-3.5 py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold">✅ Save Assignment</button>
-                <a href="https://wa.me/?text=${slipText}" target="_blank" class="px-3.5 py-2 bg-green-600 hover:bg-green-500 text-white rounded-xl text-xs font-semibold">📲 WhatsApp Slip</a>
-                ${canDelete ? `<button onclick="deleteVisit('${v._key}')" class="px-3.5 py-2 bg-red-600 hover:bg-red-500 text-white rounded-xl text-xs font-semibold">🗑️ Delete</button>` : ""}
+                <button onclick="saveAssignment('${v._key}')" class="px-4 py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition">✅ Save Assignment</button>
+                <a href="https://wa.me/?text=${slipText}" target="_blank" class="px-4 py-2 bg-green-600 hover:bg-green-500 text-white rounded-xl text-xs font-bold shadow-sm transition">📲 WhatsApp Slip</a>
+                ${canDelete ? `<button onclick="deleteVisit('${v._key}')" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-xl text-xs font-bold shadow-sm transition">🗑️ Delete</button>` : ""}
               </div>
             ` : `
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-white p-3 rounded-xl border border-slate-200">
-                <div>🚗 <b>Vehicle:</b> ${v.vehicle || "Pending"} • <b>Driver/Note:</b> ${v.driverNote || "—"}</div>
-                <a href="https://wa.me/?text=${slipText}" target="_blank" class="px-3 py-1.5 bg-green-600 text-white rounded-lg font-semibold">📲 WhatsApp Slip</a>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-emerald-50/50 p-3 rounded-xl border border-emerald-200/70">
+                <div>🚗 <b>Vehicle:</b> ${v.vehicle || "Pending"} &nbsp;|&nbsp; <b>Driver/Note:</b> ${v.driverNote || "—"}</div>
+                <a href="https://wa.me/?text=${slipText}" target="_blank" class="px-3.5 py-1.5 bg-green-600 hover:bg-green-500 text-white rounded-lg font-bold">📲 WhatsApp Slip</a>
               </div>
             `}
           </div>
@@ -715,35 +869,61 @@
 
       document.getElementById("visitCountLabel").textContent = `${shownCount} Total Visit(s)`;
       if (!shownCount) {
-        container.innerHTML = `<div class="p-8 text-center text-slate-400 text-sm border border-dashed border-slate-300 rounded-xl">Koi site visit record nahi mila.</div>`;
+        container.innerHTML = `<div class="p-8 text-center text-slate-400 text-sm border border-dashed border-slate-300 rounded-2xl">Koi site visit record nahi mila.</div>`;
       }
     }
 
-    function saveCorePassword(type) {
+    async function saveCoreCreds(type) {
+      let patch = {};
       if (type === "admin") {
-        rootRef.child("config/adminPass").set(document.getElementById("cfgAdminPass").value.trim());
+        const u = document.getElementById("cfgAdminUser").value.trim();
+        const p = document.getElementById("cfgAdminPass").value.trim();
+        if (!u || !p) return alert("Username aur Password dono bharna zaroori hai!");
+        patch = { adminUser: u, adminPass: p };
       } else if (type === "reception") {
-        rootRef.child("config/receptionPass").set(document.getElementById("cfgReceptionPass").value.trim());
+        const u = document.getElementById("cfgReceptionUser").value.trim();
+        const p = document.getElementById("cfgReceptionPass").value.trim();
+        if (!u || !p) return alert("Username aur Password dono bharna zaroori hai!");
+        patch = { receptionUser: u, receptionPass: p };
       } else if (type === "management") {
-        rootRef.child("config/managementPass").set(document.getElementById("cfgMgmtPass").value.trim());
+        const u = document.getElementById("cfgMgmtUser").value.trim();
+        const p = document.getElementById("cfgMgmtPass").value.trim();
+        if (!u || !p) return alert("Username aur Password dono bharna zaroori hai!");
+        patch = { managementUser: u, managementPass: p };
       }
-      alert("Password updated!");
+
+      const ok = await writePathREST("config", patch, "PATCH");
+      if (ok) alert("✅ Panel Username & Password updated!");
     }
 
-    function addAssociate(e) {
+    async function addAssociate(e) {
       e.preventDefault();
       const id = document.getElementById("newAssocId").value.trim();
       const name = document.getElementById("newAssocName").value.trim();
       const pass = document.getElementById("newAssocPass").value.trim();
       const phone = document.getElementById("newAssocPhone").value.trim();
 
-      rootRef.child("associates/" + id).set({ id, name, pass, phone });
-      e.target.reset();
+      const ok = await writePathREST(`associates/${encodeURIComponent(id)}`, { id, name, pass, phone }, "PUT");
+      if (ok) e.target.reset();
     }
 
-    function removeAssociate(id) {
-      if (confirm("Associate " + id + " ko delete karein?")) {
-        rootRef.child("associates/" + id).remove();
+    async function updateAssociateRow(key) {
+      const name = document.getElementById("aname-" + key).value.trim();
+      const uid = document.getElementById("auid-" + key).value.trim();
+      const pass = document.getElementById("apass-" + key).value.trim();
+      const phone = document.getElementById("aphone-" + key).value.trim();
+      if (!name || !uid || !pass) return alert("Name, Username aur Password khali nahi chhod sakte!");
+
+      if (uid !== key) {
+        await writePathREST(`associates/${encodeURIComponent(key)}`, null, "DELETE");
+      }
+      const ok = await writePathREST(`associates/${encodeURIComponent(uid)}`, { id: uid, name, pass, phone }, "PUT");
+      if (ok) alert("✅ Associate credentials updated!");
+    }
+
+    async function removeAssociate(key) {
+      if (confirm("Associate " + key + " ko delete karein?")) {
+        await writePathREST(`associates/${encodeURIComponent(key)}`, null, "DELETE");
       }
     }
 
@@ -752,19 +932,18 @@
       tbody.innerHTML = "";
       Object.entries(portalData.associates || {}).forEach(([key, a]) => {
         const uid = a.id || key;
-        const msg = encodeURIComponent(`Magadh Vatika Site Visit Portal
-Link: ${window.location.href}
-Username: ${uid}
-Password: ${a.pass}`);
+        const msg = encodeURIComponent(`Helping Human Infratech - Site Visit Portal\nLink: ${window.location.href}\nPanel: Associate\nUsername: ${uid}\nPassword: ${a.pass}`);
         const waUrl = a.phone ? `https://wa.me/${a.phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
         tbody.innerHTML += `
-          <tr>
-            <td class="p-2.5 font-bold">${uid}</td>
-            <td class="p-2.5">${a.name}</td>
-            <td class="p-2.5 font-mono">${a.pass}</td>
-            <td class="p-2.5 flex gap-2">
-              <a href="${waUrl}" target="_blank" class="px-2.5 py-1 bg-emerald-600 text-white rounded text-xs font-semibold">📲 WhatsApp ID</a>
-              <button onclick="removeAssociate('${key}')" class="px-2.5 py-1 bg-red-100 text-red-700 rounded text-xs font-semibold">Delete</button>
+          <tr class="hover:bg-slate-50">
+            <td class="p-2.5"><input type="text" id="aname-${key}" value="${(a.name || "").replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" /></td>
+            <td class="p-2.5"><input type="text" id="auid-${key}" value="${uid.replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono font-bold" /></td>
+            <td class="p-2.5"><input type="text" id="apass-${key}" value="${String(a.pass || "").replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" /></td>
+            <td class="p-2.5"><input type="text" id="aphone-${key}" value="${String(a.phone || "").replace(/"/g, '&quot;')}" placeholder="9198..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" /></td>
+            <td class="p-2.5 flex flex-wrap gap-1.5">
+              <button onclick="updateAssociateRow('${key}')" class="px-2.5 py-1.5 bg-emerald-800 text-white rounded-lg text-xs font-bold">💾 Save</button>
+              <a href="${waUrl}" target="_blank" class="px-2.5 py-1.5 bg-green-600 text-white rounded-lg text-xs font-bold">📲 WhatsApp</a>
+              <button onclick="removeAssociate('${key}')" class="px-2.5 py-1.5 bg-red-100 text-red-700 rounded-lg text-xs font-bold">Delete</button>
             </td>
           </tr>
         `;
@@ -781,8 +960,7 @@ Password: ${a.pass}`);
           v.pickup || "", v.remarks || "", v.vehicle || "", v.driverNote || "", v.status || ""
         ]);
       });
-      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("
-");
+      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
