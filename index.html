@@ -192,14 +192,14 @@
         </div>
       </div>
 
-      <!-- ANDROID LOCK-SCREEN PUSH SETUP BANNER (Shown to Receptionist / Admin) -->
+      <!-- ANDROID LOCK-SCREEN PUSH SETUP BANNER -->
       <div id="androidPushSetupCard" class="hidden bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white rounded-3xl p-4 sm:p-5 shadow-md border border-emerald-700/50 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
             <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-lg">📱</span>
             <div>
-              <h3 class="text-sm sm:text-base font-extrabold text-white">Android Lock-Screen Push Notification (App Band Hone Par Bhi Alert)</h3>
-              <p class="text-[11px] text-emerald-200/90">Play Store se free <b>ntfy</b> app install karke neeche diye Topic ko subscribe karein — har booking & 10 AM report seedha phone lock-screen par aayega.</p>
+              <h3 class="text-sm sm:text-base font-extrabold text-white">Android Lock-Screen Push Notification (Har Booking Par Alert)</h3>
+              <p class="text-[11px] text-emerald-200/90">Koi bhi topic naam rakhein aur <b>ntfy</b> app me subscribe karein — har booking par push + browser alert + sound turant aayega.</p>
             </div>
           </div>
           <div class="flex items-center gap-2">
@@ -209,10 +209,10 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 bg-white/10 p-3 rounded-2xl text-xs">
-          <span class="font-bold text-emerald-300">ntfy Topic Name:</span>
+          <span class="font-bold text-emerald-300">Active Topic:</span>
           <code id="ntfyTopicDisplay" class="px-2.5 py-1 rounded-lg bg-black/40 font-mono text-amber-300 font-bold select-all">magadh-vatika-dispatch</code>
           <button onclick="copyNtfyTopic()" class="px-2.5 py-1 bg-white/15 hover:bg-white/25 rounded-lg font-bold">📋 Copy Topic</button>
-          <span class="text-[11px] text-slate-300 sm:ml-auto">Admin Panel → <b>3. All Panel Credentials</b> me Topic badal bhi sakte hain.</span>
+          <span class="text-[11px] text-slate-300 sm:ml-auto">Admin Panel → <b>3. All Panel Credentials</b> me koi bhi naam set karein.</span>
         </div>
       </div>
 
@@ -339,7 +339,7 @@
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
           <div>
             <h3 class="text-base font-extrabold text-slate-900">🔐 Core Panels Login Credentials & Android Push Topic</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Main Admin, Receptionist (Shalu), Management credentials aur Android ntfy notification topic yahan se set karein.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Main Admin, Receptionist (Shalu), Management credentials aur Android ntfy notification topic (kuch bhi naam) yahan se set karein.</p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -373,8 +373,8 @@
                 <input type="tel" id="cfgReceptionPhone" placeholder="919876543210" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Android Push Topic (ntfy.sh)</label>
-                <input type="text" id="cfgNtfyTopic" placeholder="magadh-vatika-dispatch" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Android Push Topic Name (Kuch Bhi)</label>
+                <input type="text" id="cfgNtfyTopic" placeholder="e.g. my-office-alerts" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
               </div>
               <button onclick="saveCoreCreds('reception')" class="w-full py-2.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-sm">
                 Save Receptionist & Push
@@ -529,8 +529,33 @@
     let quickDateMode = "all";
     let syncTimer = null;
     let clockTimer = null;
-    let knownVisitIds = null;
+    let isFetching = false;
     let dirtyDrafts = {};
+    let pushQueue = Promise.resolve();
+
+    // Sanitize any custom name so ntfy topic URL stays valid regardless of spaces/symbols
+    function normalizeTopicName(rawName) {
+      const cleaned = String(rawName || "").trim()
+        .replace(/[^a-zA-Z0-9_-]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+      return cleaned || "magadh-vatika-dispatch";
+    }
+
+    function getNotifiedSet() {
+      try {
+        const arr = JSON.parse(localStorage.getItem("mv_notified_visit_ids") || "[]");
+        return new Set(arr);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveNotifiedSet(setObj) {
+      try {
+        const trimmed = Array.from(setObj).slice(-250);
+        localStorage.setItem("mv_notified_visit_ids", JSON.stringify(trimmed));
+      } catch (e) {}
+    }
 
     let portalData = {
       config: {
@@ -568,41 +593,72 @@
       visits: {}
     };
 
-    // Send real Android lock-screen push notification via ntfy.sh (works even when Chrome/App is completely closed)
-    async function sendAndroidNtfyPush(title, message, priority = "high", tags = "car,bell") {
-      const topic = (portalData.config.ntfyTopic || "magadh-vatika-dispatch").trim();
-      if (!topic) return;
-      try {
-        await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
-          method: "POST",
-          headers: {
-            "Title": title,
-            "Priority": priority,
-            "Tags": tags,
-            "Click": window.location.href
-          },
-          body: message
-        });
-      } catch (e) {
-        console.warn("ntfy push skipped:", e);
-      }
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+    // Serialized push queue + retry so 1st, 2nd, 3rd, and every subsequent booking goes reliably
+    function sendAndroidNtfyPush(title, message, priority = "high", tags = "car,bell") {
+      pushQueue = pushQueue.then(async () => {
+        const topic = normalizeTopicName(portalData.config.ntfyTopic);
+        const uniqueTag = `${tags}-${Date.now()}-${Math.floor(Math.random() * 9999)}`;
+
+        for (let attempt = 1; attempt <= 4; attempt++) {
+          try {
+            const res = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
+              method: "POST",
+              cache: "no-store",
+              headers: {
+                "Title": title,
+                "Priority": priority,
+                "Tags": uniqueTag,
+                "Click": window.location.href
+              },
+              body: message
+            });
+
+            if (res.ok) {
+              await sleep(600);
+              return { ok: true, topic };
+            }
+            if (res.status === 429) {
+              const retrySec = Number(res.headers.get("Retry-After")) || (attempt * 2);
+              await sleep(Math.min(retrySec, 6) * 1000);
+              continue;
+            }
+            return { ok: false, reason: `HTTP ${res.status}`, topic };
+          } catch (e) {
+            if (attempt < 4) await sleep(1500);
+          }
+        }
+        return { ok: false, reason: "Burst delay", topic };
+      });
+      return pushQueue;
     }
 
     function copyNtfyTopic() {
-      const topic = (portalData.config.ntfyTopic || "magadh-vatika-dispatch").trim();
+      const topic = normalizeTopicName(portalData.config.ntfyTopic);
       navigator.clipboard?.writeText(topic);
       alert(`Topic "${topic}" copied! Android phone par ntfy app khol kar "+" dabayein aur yeh topic paste karke Subscribe karein.`);
     }
 
     async function sendTestAndroidPush() {
-      const topic = (portalData.config.ntfyTopic || "magadh-vatika-dispatch").trim();
-      await sendAndroidNtfyPush(
+      const res = await sendAndroidNtfyPush(
         "Test Alert: Helping Human Infratech",
-        `Android Lock-Screen Notification active hai! (Topic: ${topic})`,
+        `Android Lock-Screen Notification active hai! (Topic: ${normalizeTopicName(portalData.config.ntfyTopic)})`,
         "high",
-        "white_check_mark,car"
+        "white_check_mark"
       );
-      alert(`✅ Test push notification bhej diya gaya hai!\nAgar Android phone me ntfy app par "${topic}" subscribed hai toh abhi lock-screen par notification aa gaya hoga.`);
+      playAlertChime();
+      sendBrowserNotif(
+        "Test Alert: Helping Human Infratech",
+        `Notification system active hai (Topic: ${res.topic})`,
+        "test-" + Date.now()
+      );
+      if (res.ok) {
+        alert(`✅ Test notification bhej diya gaya hai!
+Topic: ${res.topic}`);
+      } else {
+        alert(`⚠️ Push retry ke baad bhi delay hua (${res.reason}). Browser notification baj gaya hai; 3-4 sec baad dobara test karein.`);
+      }
     }
 
     function playAlertChime() {
@@ -628,10 +684,15 @@
       }
     }
 
-    function sendBrowserNotif(title, body) {
+    function sendBrowserNotif(title, body, uniqueTag) {
       if ("Notification" in window && Notification.permission === "granted") {
         try {
-          new Notification(title, { body: body, icon: "./logo.png" });
+          new Notification(title, {
+            body: body,
+            icon: "./logo.png",
+            tag: uniqueTag || ("mv-" + Date.now() + "-" + Math.random()),
+            renotify: true
+          });
         } catch (e) {}
       }
     }
@@ -698,17 +759,28 @@
         : "Just now";
 
       return (
-        `Booking ID: ${v.id || "—"}\n` +
-        `Associate Name: ${assoc.name}\n` +
-        `Associate ID: ${assoc.id}\n` +
-        `Associate Phone: ${assoc.phone}\n` +
-        `Client Name: ${v.clientName || "—"} (${paxCount} Pax)\n` +
-        `Client Phone: ${v.clientPhone || "—"}\n` +
-        `Project: ${proj}\n` +
-        `Visit Date: ${formatDisplayDate(rawDate)}\n` +
-        `Pickup Time: ${rawTime}\n` +
-        `Pickup Location: ${v.pickup || "—"}\n` +
-        `Remarks: ${v.remarks || "—"}\n` +
+        `Booking ID: ${v.id || "—"}
+` +
+        `Associate Name: ${assoc.name}
+` +
+        `Associate ID: ${assoc.id}
+` +
+        `Associate Phone: ${assoc.phone}
+` +
+        `Client Name: ${v.clientName || "—"} (${paxCount} Pax)
+` +
+        `Client Phone: ${v.clientPhone || "—"}
+` +
+        `Project: ${proj}
+` +
+        `Visit Date: ${formatDisplayDate(rawDate)}
+` +
+        `Pickup Time: ${rawTime}
+` +
+        `Pickup Location: ${v.pickup || "—"}
+` +
+        `Remarks: ${v.remarks || "—"}
+` +
         `Status: ${v.status || "Pending"} • Booked: ${bookedAt}`
       );
     }
@@ -728,23 +800,36 @@
       const fullDetailsPlain = buildFullBookingDetailsText(v);
 
       const waMsg = encodeURIComponent(
-        `🔔 *NEW SITE VISIT BOOKING*\n` +
-        `Booking ID: ${v.id || "—"}\n` +
-        `Associate: *${assoc.name}* (ID: ${assoc.id})\n` +
-        `Associate Phone: ${assoc.phone}\n` +
-        `Client: *${v.clientName || "—"}* (${paxCount} Pax)\n` +
-        `Client Phone: ${v.clientPhone || "—"}\n` +
-        `Project: ${proj}\n` +
-        `Visit Date: ${formatDisplayDate(rawDate)}\n` +
-        `Pickup Time: ${rawTime}\n` +
-        `Pickup Location: ${v.pickup || "—"}\n` +
-        `Remarks: ${v.remarks || "—"}\n` +
+        `🔔 *NEW SITE VISIT BOOKING*
+` +
+        `Booking ID: ${v.id || "—"}
+` +
+        `Associate: *${assoc.name}* (ID: ${assoc.id})
+` +
+        `Associate Phone: ${assoc.phone}
+` +
+        `Client: *${v.clientName || "—"}* (${paxCount} Pax)
+` +
+        `Client Phone: ${v.clientPhone || "—"}
+` +
+        `Project: ${proj}
+` +
+        `Visit Date: ${formatDisplayDate(rawDate)}
+` +
+        `Pickup Time: ${rawTime}
+` +
+        `Pickup Location: ${v.pickup || "—"}
+` +
+        `Remarks: ${v.remarks || "—"}
+` +
         `Status: ${v.status || "Pending"}`
       );
       const rPhone = (portalData.config.receptionPhone || "").replace(/\D/g, "");
       const waLink = rPhone ? `https://wa.me/${rPhone}?text=${waMsg}` : `https://wa.me/?text=${waMsg}`;
 
-      const cardId = "notif-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
+      const cardId = "notif-" + (v.id || Date.now());
+      if (document.getElementById(cardId)) return;
+
       const alertHtml = `
         <div id="${cardId}" class="live-alert-pulse bg-emerald-950 text-white border-2 border-emerald-400 rounded-2xl p-4 shadow-xl space-y-2.5">
           <div class="flex flex-wrap items-start justify-between gap-2">
@@ -775,7 +860,8 @@
       playAlertChime();
       sendBrowserNotif(
         `New Booking: ${v.clientName} (${paxCount} Pax) — By ${assoc.name}`,
-        fullDetailsPlain
+        fullDetailsPlain,
+        v.id
       );
     }
 
@@ -803,16 +889,21 @@
         todayVisits.forEach((v, i) => {
           const assoc = getAssociateInfo(v);
           lines.push(
-            `${i + 1}. *${v.clientName || "Client"}* (${v.pax || 1} Pax) - ${v.project || "Magadh Vatika"}\n` +
-            `   Client Phone: ${v.clientPhone || "—"} | Time: ${v.visitTime || "—"}\n` +
-            `   Pickup: ${v.pickup || "—"} | Remarks: ${v.remarks || "—"}\n` +
-            `   Associate: ${assoc.name} (${assoc.id}) • ${assoc.phone}\n` +
+            `${i + 1}. *${v.clientName || "Client"}* (${v.pax || 1} Pax) - ${v.project || "Magadh Vatika"}
+` +
+            `   Client Phone: ${v.clientPhone || "—"} | Time: ${v.visitTime || "—"}
+` +
+            `   Pickup: ${v.pickup || "—"} | Remarks: ${v.remarks || "—"}
+` +
+            `   Associate: ${assoc.name} (${assoc.id}) • ${assoc.phone}
+` +
             `   Vehicle: ${v.vehicle || "Pending"}`
           );
         });
       }
 
-      const summaryText = lines.join("\n");
+      const summaryText = lines.join("
+");
       const rPhone = (portalData.config.receptionPhone || "").replace(/\D/g, "");
       const waLink = rPhone
         ? `https://wa.me/${rPhone}?text=${encodeURIComponent(summaryText)}`
@@ -852,12 +943,12 @@
 
       localStorage.setItem(storageKey, "1");
       playAlertChime();
-      sendBrowserNotif("10:00 AM Daily Site Visit Report", `Today (${formatDisplayDate(todayStr)}): ${todayVisits.length} Booking(s), ${totalPax} Visitors`);
+      sendBrowserNotif("10:00 AM Daily Site Visit Report", `Today (${formatDisplayDate(todayStr)}): ${todayVisits.length} Booking(s), ${totalPax} Visitors`, "daily-" + todayStr);
       sendAndroidNtfyPush(
         `10 AM Report: ${todayVisits.length} Booking(s) Today`,
         summaryText.replace(/\*/g, ""),
         "high",
-        "calendar,car"
+        "calendar"
       );
     }
 
@@ -897,18 +988,25 @@
 
         const incomingVisits = val.visits || {};
         const incomingKeys = Object.keys(incomingVisits);
+        const notifiedSet = getNotifiedSet();
+        const isFirstInit = localStorage.getItem("mv_notified_initialized") !== "1";
 
-        if (knownVisitIds === null) {
-          knownVisitIds = new Set(incomingKeys);
+        if (isFirstInit) {
+          incomingKeys.forEach(k => notifiedSet.add(k));
+          saveNotifiedSet(notifiedSet);
+          localStorage.setItem("mv_notified_initialized", "1");
         } else {
+          let addedAny = false;
           incomingKeys.forEach(k => {
-            if (!knownVisitIds.has(k)) {
-              knownVisitIds.add(k);
+            if (!notifiedSet.has(k)) {
+              notifiedSet.add(k);
+              addedAny = true;
               if (currentUser && (currentUser.role === "reception" || currentUser.role === "admin")) {
                 showReceptionNewBookingAlert(incomingVisits[k]);
               }
             }
           });
+          if (addedAny) saveNotifiedSet(notifiedSet);
         }
 
         portalData.visits = incomingVisits;
@@ -918,41 +1016,48 @@
     }
 
     async function fetchViaREST() {
-      const urlsToTry = [ACTIVE_DB_URL, ...CANDIDATE_URLS.filter(u => u !== ACTIVE_DB_URL)];
-      let lastStatus = 0;
+      if (isFetching) return true;
+      isFetching = true;
+      try {
+        const urlsToTry = [ACTIVE_DB_URL, ...CANDIDATE_URLS.filter(u => u !== ACTIVE_DB_URL)];
+        let lastStatus = 0;
 
-      for (const baseUrl of urlsToTry) {
-        try {
-          const res = await fetch(`${baseUrl}/.json?t=${Date.now()}`);
-          lastStatus = res.status;
-          if (res.ok) {
-            ACTIVE_DB_URL = baseUrl;
-            localStorage.setItem("mv_custom_db_url", baseUrl);
-            const data = await res.json();
-            setSyncStatus(true);
-            if (data === null) {
-              await writePathREST("", portalData, "PUT");
-            } else {
-              applyIncomingData(data);
+        for (const baseUrl of urlsToTry) {
+          try {
+            const res = await fetch(`${baseUrl}/.json?t=${Date.now()}`, { cache: "no-store" });
+            lastStatus = res.status;
+            if (res.ok) {
+              ACTIVE_DB_URL = baseUrl;
+              localStorage.setItem("mv_custom_db_url", baseUrl);
+              const data = await res.json();
+              setSyncStatus(true);
+              if (data === null) {
+                await writePathREST("", portalData, "PUT");
+              } else {
+                applyIncomingData(data);
+              }
+              return true;
             }
-            return true;
-          }
-          if (res.status === 401 || res.status === 403) {
-            ACTIVE_DB_URL = baseUrl;
-            setSyncStatus(false, `Permission Denied (HTTP ${res.status}) on <code>${baseUrl}</code> — Firebase Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> Publish karein.`);
-            return false;
-          }
-        } catch (err) {}
-      }
+            if (res.status === 401 || res.status === 403) {
+              ACTIVE_DB_URL = baseUrl;
+              setSyncStatus(false, `Permission Denied (HTTP ${res.status}) on <code>${baseUrl}</code> — Firebase Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> Publish karein.`);
+              return false;
+            }
+          } catch (err) {}
+        }
 
-      setSyncStatus(false, `HTTP ${lastStatus || "404"}: Firebase Console → <b>Build → Realtime Database → Data</b> me jaakar upar dikhne wala exact <code>https://...</code> URL neeche paste karke <b>Connect URL</b> dabayein.`);
-      return false;
+        setSyncStatus(false, `HTTP ${lastStatus || "404"}: Firebase Console → <b>Build → Realtime Database → Data</b> me jaakar upar dikhne wala exact <code>https://...</code> URL neeche paste karke <b>Connect URL</b> dabayein.`);
+        return false;
+      } finally {
+        isFetching = false;
+      }
     }
 
     async function writePathREST(path, payload, method = "PUT") {
       const cleanPath = path ? `/${path.replace(/^\/+/, "")}` : "";
       const res = await fetch(`${ACTIVE_DB_URL}${cleanPath}.json`, {
         method: method,
+        cache: "no-store",
         headers: { "Content-Type": "application/json" },
         body: method === "DELETE" ? undefined : JSON.stringify(payload)
       });
@@ -968,7 +1073,7 @@
     function initSync() {
       fetchViaREST();
       if (syncTimer) clearInterval(syncTimer);
-      syncTimer = setInterval(fetchViaREST, 6000);
+      syncTimer = setInterval(fetchViaREST, 5000);
       if (clockTimer) clearInterval(clockTimer);
       clockTimer = setInterval(check10AMClock, 30000);
     }
@@ -1111,7 +1216,7 @@
       const isReceptionOrAdmin = currentUser.role === "reception" || isAdmin;
       document.getElementById("dailyDigestBtn").classList.toggle("hidden", !isReceptionOrAdmin);
       document.getElementById("androidPushSetupCard").classList.toggle("hidden", !isReceptionOrAdmin);
-      document.getElementById("ntfyTopicDisplay").textContent = portalData.config.ntfyTopic || "magadh-vatika-dispatch";
+      document.getElementById("ntfyTopicDisplay").textContent = normalizeTopicName(portalData.config.ntfyTopic);
       document.getElementById("adminSubNav").classList.toggle("hidden", !isAdmin);
       document.getElementById("associatePanel").classList.toggle("hidden", currentUser.role !== "associate");
 
@@ -1250,7 +1355,7 @@
       btn.disabled = true;
       btn.textContent = "Submitting & Sending Notification...";
 
-      const id = "SV" + Date.now();
+      const id = "SV" + Date.now() + "_" + Math.floor(100 + Math.random() * 900);
       const clientName = document.getElementById("vClientName").value.trim();
       const clientPhone = document.getElementById("vClientPhone").value.trim();
       const project = document.getElementById("vProject").value;
@@ -1282,23 +1387,40 @@
         createdAt: new Date().toISOString()
       };
 
+      const notifiedSet = getNotifiedSet();
+      notifiedSet.add(id);
+      saveNotifiedSet(notifiedSet);
+
       const ok = await writePathREST(`visits/${id}`, visitObj, "PUT");
-      btn.disabled = false;
-      btn.textContent = "Submit Site Visit & Notify Reception";
 
       if (ok) {
         const pushMsg = buildFullBookingDetailsText(visitObj);
-
-        await sendAndroidNtfyPush(
+        const pushRes = await sendAndroidNtfyPush(
           `New Booking: ${clientName} (${pax} Pax) • By ${currentUser.name}`,
           pushMsg,
           "urgent",
-          "car,bell"
+          "visit"
         );
 
+        playAlertChime();
+        sendBrowserNotif(
+          `Booking Submitted: ${clientName} (${pax} Pax)`,
+          pushMsg,
+          id
+        );
+
+        btn.disabled = false;
+        btn.textContent = "Submit Site Visit & Notify Reception";
         e.target.reset();
         document.getElementById("vDate").valueAsDate = new Date();
-        alert("✅ Site Visit scheduled! Receptionist ke Android phone aur portal par poori details ke saath notification bhej diya gaya hai.");
+
+        const pushStatusNote = pushRes.ok
+          ? `Android Push & Alert sent ✅ (Topic: ${pushRes.topic})`
+          : `Portal & Alert sent ✅ (Push delayed: ${pushRes.reason})`;
+        alert(`✅ Site Visit scheduled!\n${pushStatusNote}`);
+      } else {
+        btn.disabled = false;
+        btn.textContent = "Submit Site Visit & Notify Reception";
       }
     }
 
@@ -1502,16 +1624,26 @@
         const displayDrvNote = [matchedDriver, extraNoteVal].filter(Boolean).join(" • ");
 
         const slipText = encodeURIComponent(
-          `*Helping Human Infratech Pvt. Ltd.*\n` +
-          `*Site Visit Dispatch Slip*\n` +
-          `Client: ${v.clientName || "—"} (${paxCount} Pax)\n` +
-          `Phone: ${v.clientPhone || "—"}\n` +
-          `Project: ${proj}\n` +
-          `Date & Time: ${formatDisplayDate(rawDate)} ${rawTime}\n` +
-          `Pickup: ${v.pickup || "—"}\n` +
-          `Associate: ${v.associateName || "—"} (${v.associateId || ""})\n` +
-          `Vehicle: ${curVeh || "Pending"}\n` +
-          `Driver/Note: ${displayDrvNote || "—"}\n` +
+          `*Helping Human Infratech Pvt. Ltd.*
+` +
+          `*Site Visit Dispatch Slip*
+` +
+          `Client: ${v.clientName || "—"} (${paxCount} Pax)
+` +
+          `Phone: ${v.clientPhone || "—"}
+` +
+          `Project: ${proj}
+` +
+          `Date & Time: ${formatDisplayDate(rawDate)} ${rawTime}
+` +
+          `Pickup: ${v.pickup || "—"}
+` +
+          `Associate: ${v.associateName || "—"} (${v.associateId || ""})
+` +
+          `Vehicle: ${curVeh || "Pending"}
+` +
+          `Driver/Note: ${displayDrvNote || "—"}
+` +
           `Status: ${status}`
         );
 
@@ -1608,7 +1740,7 @@
         const u = document.getElementById("cfgReceptionUser").value.trim();
         const p = document.getElementById("cfgReceptionPass").value.trim();
         const ph = document.getElementById("cfgReceptionPhone").value.trim();
-        const tp = document.getElementById("cfgNtfyTopic").value.trim() || "magadh-vatika-dispatch";
+        const tp = normalizeTopicName(document.getElementById("cfgNtfyTopic").value);
         if (!u || !p) return alert("Username aur Password dono bharna zaroori hai!");
         patch = { receptionUser: u, receptionPass: p, receptionPhone: ph, ntfyTopic: tp };
       } else if (type === "management") {
@@ -1658,7 +1790,11 @@
       tbody.innerHTML = "";
       Object.entries(portalData.associates || {}).forEach(([key, a]) => {
         const uid = a.id || key;
-        const msg = encodeURIComponent(`Helping Human Infratech - Site Visit Portal\nLink: ${window.location.href}\nPanel: Associate\nUsername: ${uid}\nPassword: ${a.pass}`);
+        const msg = encodeURIComponent(`Helping Human Infratech - Site Visit Portal
+Link: ${window.location.href}
+Panel: Associate
+Username: ${uid}
+Password: ${a.pass}`);
         const waUrl = a.phone ? `https://wa.me/${a.phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
         tbody.innerHTML += `
           <tr class="hover:bg-slate-50">
@@ -1686,7 +1822,8 @@
           v.pickup || "", v.remarks || "", v.vehicle || "", v.driverNote || "", v.status || ""
         ]);
       });
-      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("
+");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
