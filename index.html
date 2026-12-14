@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Magadh Vatika Site Visits — Helping Human Infratech Pvt. Ltd.</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
   <style>
     body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: #f1f5f9; }
     .role-btn-active { background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border-color: #065f46; box-shadow: 0 4px 12px rgba(6, 95, 70, 0.25); }
@@ -41,9 +39,13 @@
 
   <!-- Sync / Rules Error Banner -->
   <div id="rulesAlert" class="hidden max-w-6xl mx-auto mt-4 px-4">
-    <div class="bg-red-50 border-l-4 border-red-600 text-red-900 p-4 rounded-r-xl shadow-sm text-xs sm:text-sm">
-      <p class="font-bold">🔒 Firebase Sync Blocked (Permission Denied / Offline):</p>
-      <p id="rulesAlertText" class="mt-1">Firebase Console → <b>Realtime Database → Rules</b> me <code>{ "rules": { ".read": true, ".write": true } }</code> paste karke <b>Publish</b> dabayein, phir Sync Now par click karein.</p>
+    <div class="bg-red-50 border-l-4 border-red-600 text-red-900 p-4 rounded-r-xl shadow-sm text-xs sm:text-sm space-y-2.5">
+      <p class="font-bold">🔒 Firebase Database URL / Rules Check:</p>
+      <p id="rulesAlertText">Firebase Console → <b>Realtime Database → Data</b> tab ke upar likha exact URL neeche paste karke <b>Connect URL</b> dabayein (aur Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> Publish rakhein):</p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <input type="text" id="customDbUrlInput" placeholder="https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app" class="flex-1 min-w-[240px] px-3 py-1.5 rounded-lg border border-red-300 bg-white text-xs font-mono text-slate-800" />
+        <button onclick="saveCustomDbUrl()" class="px-3.5 py-1.5 bg-red-700 hover:bg-red-800 text-white rounded-lg text-xs font-bold">Connect URL</button>
+      </div>
     </div>
   </div>
 
@@ -353,24 +355,16 @@
   </footer>
 
   <script>
-    // Firebase Realtime Database Direct REST + SDK Hybrid Sync (Works reliably without API key restrictions)
-    const DB_URL = "https://sunnydevanand-fe5ed-default-rtdb.firebaseio.com";
+    // Auto-detects US, Asia-Southeast1 (Singapore), Europe-West1, or Custom Firebase RTDB URL
+    const CANDIDATE_URLS = [
+      localStorage.getItem("mv_custom_db_url"),
+      "https://sunnydevanand-fe5ed-default-rtdb.firebaseio.com",
+      "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app",
+      "https://sunnydevanand-fe5ed-default-rtdb.europe-west1.firebasedatabase.app",
+      "https://sunnydevanand-fe5ed.firebaseio.com"
+    ].filter(Boolean);
 
-    const firebaseConfig = {
-      databaseURL: DB_URL,
-      projectId: "sunnydevanand-fe5ed"
-    };
-
-    let db = null;
-    let rootRef = null;
-    try {
-      firebase.initializeApp(firebaseConfig);
-      db = firebase.database();
-      rootRef = db.ref("/");
-    } catch (e) {
-      console.warn("SDK init fallback to REST:", e);
-    }
-
+    let ACTIVE_DB_URL = CANDIDATE_URLS[0];
     let activeRole = "associate";
     let currentUser = null;
     let adminSubTab = "visits";
@@ -412,6 +406,14 @@
       }
     }
 
+    function saveCustomDbUrl() {
+      const val = document.getElementById("customDbUrlInput").value.trim().replace(/\/+$/, "");
+      if (!val.startsWith("https://")) return alert("Valid https:// Firebase Realtime Database URL paste karein.");
+      localStorage.setItem("mv_custom_db_url", val);
+      ACTIVE_DB_URL = val;
+      manualSync();
+    }
+
     function applyIncomingData(val) {
       if (val && typeof val === "object") {
         portalData.config = Object.assign({
@@ -435,37 +437,49 @@
       refreshUI();
     }
 
-    // Direct REST Fetch fallback + SDK Realtime Listener
     async function fetchViaREST() {
-      try {
-        const res = await fetch(`${DB_URL}/.json?t=${Date.now()}`);
-        if (!res.ok) {
-          setSyncStatus(false, `HTTP ${res.status}: Firebase Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> publish karein.`);
-          return false;
+      const urlsToTry = [ACTIVE_DB_URL, ...CANDIDATE_URLS.filter(u => u !== ACTIVE_DB_URL)];
+      let lastStatus = 0;
+
+      for (const baseUrl of urlsToTry) {
+        try {
+          const res = await fetch(`${baseUrl}/.json?t=${Date.now()}`);
+          lastStatus = res.status;
+          if (res.ok) {
+            ACTIVE_DB_URL = baseUrl;
+            localStorage.setItem("mv_custom_db_url", baseUrl);
+            const data = await res.json();
+            setSyncStatus(true);
+            if (data === null) {
+              await writePathREST("", portalData, "PUT");
+            } else {
+              applyIncomingData(data);
+            }
+            return true;
+          }
+          if (res.status === 401 || res.status === 403) {
+            ACTIVE_DB_URL = baseUrl;
+            setSyncStatus(false, `Permission Denied (HTTP ${res.status}) on <code>${baseUrl}</code> — Firebase Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> Publish karein.`);
+            return false;
+          }
+        } catch (err) {
+          // try next candidate URL
         }
-        const data = await res.json();
-        setSyncStatus(true);
-        if (data === null) {
-          await writePathREST("", portalData);
-        } else {
-          applyIncomingData(data);
-        }
-        return true;
-      } catch (err) {
-        setSyncStatus(false, "Network / Database connection error. Internet check karke Sync Now dabayein.");
-        return false;
       }
+
+      setSyncStatus(false, `HTTP ${lastStatus || "404"}: Firebase Console → <b>Build → Realtime Database → Data</b> me jaakar upar dikhne wala exact <code>https://...</code> URL neeche paste karke <b>Connect URL</b> dabayein.`);
+      return false;
     }
 
     async function writePathREST(path, payload, method = "PUT") {
       const cleanPath = path ? `/${path.replace(/^\/+/, "")}` : "";
-      const res = await fetch(`${DB_URL}${cleanPath}.json`, {
+      const res = await fetch(`${ACTIVE_DB_URL}${cleanPath}.json`, {
         method: method,
         headers: { "Content-Type": "application/json" },
         body: method === "DELETE" ? undefined : JSON.stringify(payload)
       });
       if (!res.ok) {
-        alert("Save failed! Firebase Rules check karein (.write: true hona chahiye).");
+        alert(`Save failed (HTTP ${res.status})! Firebase Rules me ".write": true check karein.`);
         setSyncStatus(false);
         return false;
       }
@@ -475,18 +489,8 @@
 
     function initSync() {
       fetchViaREST();
-      if (rootRef) {
-        rootRef.off();
-        rootRef.on("value", (snapshot) => {
-          setSyncStatus(true);
-          const val = snapshot.val();
-          if (val) applyIncomingData(val);
-        }, (err) => {
-          console.warn("SDK listener fallback:", err);
-        });
-      }
       if (syncTimer) clearInterval(syncTimer);
-      syncTimer = setInterval(fetchViaREST, 8000);
+      syncTimer = setInterval(fetchViaREST, 7000);
     }
 
     function manualSync() {
