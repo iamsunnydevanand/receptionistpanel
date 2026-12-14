@@ -4,35 +4,76 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Magadh Vatika Site Visits — Helping Human Infratech Pvt. Ltd.</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: #f1f5f9; }
-    .role-btn-active { background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border-color: #065f46; box-shadow: 0 4px 12px rgba(6, 95, 70, 0.25); }
-    .subtab-active { background-color: #065f46; color: #ffffff; border-color: #065f46; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top left, #ecfdf5 0%, #f8fafc 45%, #f1f5f9 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+    }
+    .role-pill-active {
+      background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+      color: #ffffff;
+      border-color: #047857;
+      box-shadow: 0 8px 20px -4px rgba(5, 150, 105, 0.35);
+      transform: translateY(-1px);
+    }
+    .subtab-active {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #ffffff;
+      border-color: #047857;
+      box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);
+    }
+    .logo-frame {
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(16, 185, 129, 0.18);
+    }
   </style>
 </head>
-<body class="min-h-screen text-slate-800 pb-20">
+<body class="min-h-screen text-slate-800 pb-20 selection:bg-emerald-200 selection:text-emerald-950">
 
-  <!-- Top Header -->
-  <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white shadow-lg sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-white p-1 border border-white/30 flex items-center justify-center shadow-md overflow-hidden shrink-0">
-          <img src="./logo.png" alt="Helping Human Logo" class="w-full h-full object-contain" onerror="if(!this.dataset.step){this.dataset.step='1';this.src='./Logo.png';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='./LOGO.PNG';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}" />
-          <span style="display:none" class="w-full h-full items-center justify-center font-extrabold text-base text-emerald-900">HH</span>
+  <!-- Top Brand Header -->
+  <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white shadow-xl sticky top-0 z-40 border-b border-emerald-800/60">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <!-- Prominent Company Logo Container -->
+        <div class="logo-frame w-12 h-12 sm:w-14 sm:h-14 rounded-2xl p-1.5 flex items-center justify-center overflow-hidden shrink-0">
+          <img
+            src="./logo.png"
+            alt="Helping Human Infratech Logo"
+            class="w-full h-full object-contain"
+            onerror="if(!this.dataset.s){this.dataset.s='1';this.src='./Logo.png';}else if(this.dataset.s==='1'){this.dataset.s='2';this.src='./LOGO.PNG';}else if(this.dataset.s==='2'){this.dataset.s='3';this.src='logo.png';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+          />
+          <span style="display:none" class="w-full h-full items-center justify-center font-extrabold text-lg text-emerald-900 tracking-tighter">HH</span>
         </div>
         <div>
-          <h1 class="text-base sm:text-xl font-bold tracking-tight leading-tight">Helping Human Infratech Pvt. Ltd.</h1>
-          <p class="text-[11px] sm:text-xs text-emerald-200/90">Magadh Vatika Division • Ashiyana Branch, Patna</p>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-tight text-white">
+              Helping Human Infratech Pvt. Ltd.
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+              Magadh Vatika
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-emerald-200/90 mt-0.5 font-medium">
+            Site Visit & Vehicle Dispatch Portal • Ashiyana Branch, Patna
+          </p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <span id="syncBadge" class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm flex items-center gap-1.5">
+        <span id="syncBadge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm flex items-center gap-1.5">
           ⏳ Connecting...
         </span>
-        <button onclick="manualSync()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/25 transition">
-          🔄 Sync Now
+        <button onclick="manualSync()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 active:scale-95 border border-white/25 transition flex items-center gap-1">
+          <span>🔄</span><span class="hidden sm:inline">Sync Now</span>
         </button>
       </div>
     </div>
@@ -40,168 +81,204 @@
 
   <!-- Sync / Rules Error Banner -->
   <div id="rulesAlert" class="hidden max-w-6xl mx-auto mt-4 px-4">
-    <div class="bg-red-50 border-l-4 border-red-600 text-red-900 p-4 rounded-r-xl shadow-sm text-xs sm:text-sm space-y-2.5">
+    <div class="bg-red-50 border border-red-200 border-l-4 border-l-red-600 text-red-900 p-4 rounded-2xl shadow-sm text-xs sm:text-sm space-y-2.5">
       <p class="font-bold">🔒 Firebase Database URL / Rules Check:</p>
       <p id="rulesAlertText">Firebase Console → <b>Realtime Database → Data</b> tab ke upar likha exact URL neeche paste karke <b>Connect URL</b> dabayein (aur Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> Publish rakhein):</p>
       <div class="flex flex-wrap gap-2 pt-1">
-        <input type="text" id="customDbUrlInput" placeholder="https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app" class="flex-1 min-w-[240px] px-3 py-1.5 rounded-lg border border-red-300 bg-white text-xs font-mono text-slate-800" />
-        <button onclick="saveCustomDbUrl()" class="px-3.5 py-1.5 bg-red-700 hover:bg-red-800 text-white rounded-lg text-xs font-bold">Connect URL</button>
+        <input type="text" id="customDbUrlInput" placeholder="https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app" class="flex-1 min-w-[240px] px-3 py-2 rounded-xl border border-red-300 bg-white text-xs font-mono text-slate-800" />
+        <button onclick="saveCustomDbUrl()" class="px-4 py-2 bg-red-700 hover:bg-red-800 text-white rounded-xl text-xs font-bold shadow-sm">Connect URL</button>
       </div>
     </div>
   </div>
 
   <!-- Main Container -->
-  <main class="max-w-6xl mx-auto px-4 py-6">
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
 
-    <!-- Role Selector Tabs -->
-    <div id="roleTabsBar" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
-      <button id="tab-associate" onclick="switchRole('associate')" class="role-btn role-btn-active py-3 px-3 rounded-2xl font-bold text-xs sm:text-sm border bg-white transition flex items-center justify-center gap-2">
+    <!-- Role Selector Pills -->
+    <div id="roleTabsBar" class="max-w-2xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
+      <button id="tab-associate" onclick="switchRole('associate')" class="role-btn role-pill-active py-3 px-3 rounded-2xl font-bold text-xs sm:text-sm border bg-white transition-all flex items-center justify-center gap-2">
         <span>👤</span><span>Associate</span>
       </button>
-      <button id="tab-reception" onclick="switchRole('reception')" class="role-btn py-3 px-3 rounded-2xl font-bold text-xs sm:text-sm border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+      <button id="tab-reception" onclick="switchRole('reception')" class="role-btn py-3 px-3 rounded-2xl font-bold text-xs sm:text-sm border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
         <span>🚗</span><span>Receptionist</span>
       </button>
-      <button id="tab-management" onclick="switchRole('management')" class="role-btn py-3 px-3 rounded-2xl font-bold text-xs sm:text-sm border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+      <button id="tab-management" onclick="switchRole('management')" class="role-btn py-3 px-3 rounded-2xl font-bold text-xs sm:text-sm border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
         <span>📊</span><span>Management</span>
       </button>
-      <button id="tab-admin" onclick="switchRole('admin')" class="role-btn py-3 px-3 rounded-2xl font-bold text-xs sm:text-sm border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition flex items-center justify-center gap-2">
+      <button id="tab-admin" onclick="switchRole('admin')" class="role-btn py-3 px-3 rounded-2xl font-bold text-xs sm:text-sm border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
         <span>🛡️</span><span>Main Admin</span>
       </button>
     </div>
 
-    <!-- LOGIN CARD -->
-    <section id="loginCard" class="max-w-md mx-auto bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
-      <div class="bg-slate-900 text-white px-6 py-5 flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow">
-          <img src="./logo.png" alt="Helping Human Logo" class="w-full h-full object-contain" onerror="if(!this.dataset.step){this.dataset.step='1';this.src='./Logo.png';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='./LOGO.PNG';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}" />
-          <span style="display:none" class="w-full h-full items-center justify-center font-extrabold text-base text-emerald-900">HH</span>
+    <!-- LOGIN CARD WITH SHOWCASE LOGO -->
+    <section id="loginCard" class="max-w-md mx-auto glass-card rounded-3xl shadow-2xl shadow-slate-300/60 border border-slate-200/90 overflow-hidden">
+      <!-- Brand Top Showcase -->
+      <div class="bg-gradient-to-b from-emerald-950 via-emerald-900 to-slate-900 text-white px-6 pt-7 pb-6 text-center relative">
+        <div class="logo-frame w-24 h-24 mx-auto rounded-3xl p-2.5 flex items-center justify-center mb-3.5 ring-4 ring-emerald-400/25">
+          <img
+            src="./logo.png"
+            alt="Helping Human Infratech Pvt. Ltd."
+            class="w-full h-full object-contain"
+            onerror="if(!this.dataset.s){this.dataset.s='1';this.src='./Logo.png';}else if(this.dataset.s==='1'){this.dataset.s='2';this.src='./LOGO.PNG';}else if(this.dataset.s==='2'){this.dataset.s='3';this.src='logo.png';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+          />
+          <span style="display:none" class="w-full h-full items-center justify-center font-extrabold text-2xl text-emerald-900">HH</span>
         </div>
-        <div>
-          <h2 id="loginTitle" class="text-lg font-bold leading-tight">👤 Associate Login</h2>
-          <p id="loginSubtitle" class="text-xs text-slate-300 mt-1">Apna Username aur Password daal kar site visit schedule karein.</p>
-        </div>
+        <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-300">Helping Human Infratech Pvt. Ltd.</p>
+        <h2 id="loginTitle" class="text-xl font-extrabold mt-1 tracking-tight">👤 Associate Login</h2>
+        <p id="loginSubtitle" class="text-xs text-slate-300 mt-1 max-w-xs mx-auto leading-relaxed">Apna Username aur Password daal kar site visit schedule karein.</p>
       </div>
 
-      <form onsubmit="handleLogin(event)" class="p-6 space-y-4">
+      <form onsubmit="handleLogin(event)" class="p-6 sm:p-7 space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Username / ID</label>
-          <input type="text" id="loginUser" required placeholder="Enter username" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm bg-slate-50 focus:bg-white transition" />
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Username / ID</label>
+          <input type="text" id="loginUser" required placeholder="e.g. amit01" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-sm bg-slate-50/80 focus:bg-white transition font-medium" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Password</label>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Password</label>
           <div class="relative">
-            <input type="password" id="loginPass" required placeholder="Enter password" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm bg-slate-50 focus:bg-white pr-11 transition" />
-            <button type="button" onclick="togglePass()" class="absolute right-3 top-2.5 text-slate-500 hover:text-slate-800 text-sm">👁️</button>
+            <input type="password" id="loginPass" required placeholder="Enter your password" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-sm bg-slate-50/80 focus:bg-white pr-11 transition font-medium" />
+            <button type="button" onclick="togglePass()" class="absolute right-3.5 top-3 text-slate-500 hover:text-slate-800 text-sm">👁️</button>
           </div>
         </div>
-        <p id="loginError" class="text-xs text-red-600 font-semibold bg-red-50 p-2.5 rounded-lg border border-red-200 hidden"></p>
-        <button type="submit" id="loginBtn" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-md transition text-sm">
+        <p id="loginError" class="text-xs text-red-600 font-semibold bg-red-50 p-3 rounded-xl border border-red-200 hidden"></p>
+        <button type="submit" id="loginBtn" class="w-full bg-gradient-to-r from-emerald-800 to-teal-700 hover:from-emerald-700 hover:to-teal-600 active:scale-[0.99] text-white font-bold py-3.5 rounded-xl shadow-lg shadow-emerald-900/20 transition text-sm">
           Login to Associate Panel
         </button>
       </form>
     </section>
 
     <!-- DASHBOARD SECTION -->
-    <section id="dashboardSection" class="hidden space-y-5">
+    <section id="dashboardSection" class="hidden space-y-6">
 
-      <!-- Active Session Header -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2">
-            <span id="roleBadge" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-emerald-100 text-emerald-900 uppercase tracking-wider">ROLE</span>
-            <span id="sessionUserTag" class="text-xs font-mono text-slate-500"></span>
+      <!-- Active Session Banner -->
+      <div class="glass-card rounded-3xl p-4 sm:p-5 shadow-md border border-slate-200/90 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="logo-frame w-12 h-12 rounded-2xl p-1.5 hidden sm:flex items-center justify-center shrink-0">
+            <img
+              src="./logo.png"
+              alt="Logo"
+              class="w-full h-full object-contain"
+              onerror="if(!this.dataset.s){this.dataset.s='1';this.src='./Logo.png';}else{this.style.display='none';}"
+            />
           </div>
-          <h2 id="welcomeHeading" class="text-lg sm:text-xl font-bold text-slate-900 mt-1">Welcome</h2>
-          <p id="subHeading" class="text-xs text-slate-500">Helping Human Infratech Pvt. Ltd. • Ashiyana Branch, Patna</p>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="roleBadge" class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-emerald-100 text-emerald-900 uppercase tracking-wider">ROLE</span>
+              <span id="sessionUserTag" class="text-xs font-mono font-semibold text-slate-500"></span>
+            </div>
+            <h2 id="welcomeHeading" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Welcome</h2>
+            <p id="subHeading" class="text-xs text-slate-500">Helping Human Infratech Pvt. Ltd. • Ashiyana Branch, Patna</p>
+          </div>
         </div>
+
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition">
-            📥 Export Excel/CSV
+          <button onclick="exportCSV()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition flex items-center gap-1.5">
+            <span>📥</span><span>Export Excel/CSV</span>
           </button>
-          <button onclick="logout()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition">
+          <button onclick="logout()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition">
             Logout
           </button>
         </div>
       </div>
 
+      <!-- KPI SUMMARY STRIP -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Visits</p>
+          <p id="statTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-amber-200/80 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Pending Vehicle</p>
+          <p id="statPending" class="text-2xl font-extrabold text-amber-700 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-blue-200/80 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Assigned</p>
+          <p id="statAssigned" class="text-2xl font-extrabold text-blue-700 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-emerald-200/80 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Completed</p>
+          <p id="statCompleted" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+        </div>
+      </div>
+
       <!-- ADMIN SUB-TABS -->
-      <div id="adminSubNav" class="hidden grid grid-cols-3 gap-2">
-        <button id="subbtn-visits" onclick="switchAdminTab('visits')" class="subtab-active py-2.5 px-3 rounded-xl text-xs font-bold border transition">
+      <div id="adminSubNav" class="hidden grid grid-cols-3 gap-2.5">
+        <button id="subbtn-visits" onclick="switchAdminTab('visits')" class="subtab-active py-3 px-3 rounded-2xl text-xs font-bold border transition">
           1. All Visits & Dispatch
         </button>
-        <button id="subbtn-projects" onclick="switchAdminTab('projects')" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+        <button id="subbtn-projects" onclick="switchAdminTab('projects')" class="py-3 px-3 rounded-2xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
           2. Manage Projects
         </button>
-        <button id="subbtn-team" onclick="switchAdminTab('team')" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+        <button id="subbtn-team" onclick="switchAdminTab('team')" class="py-3 px-3 rounded-2xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
           3. All Panel Credentials
         </button>
       </div>
 
       <!-- ASSOCIATE BOOKING FORM -->
-      <div id="associatePanel" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-        <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-          <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm">➕</span>
+      <div id="associatePanel" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90">
+        <h3 class="text-base font-extrabold text-slate-900 mb-4 flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm font-bold">➕</span>
           Schedule New Client Site Visit
         </h3>
         <form onsubmit="createVisit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Client Name *</label>
-            <input type="text" id="vClientName" required placeholder="Full Name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Client Name *</label>
+            <input type="text" id="vClientName" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Client Phone</label>
-            <input type="tel" id="vClientPhone" placeholder="10-digit mobile" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Client Phone</label>
+            <input type="tel" id="vClientPhone" placeholder="10-digit mobile" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Project *</label>
-            <select id="vProject" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none"></select>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Project *</label>
+            <select id="vProject" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none"></select>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Visit Date *</label>
-            <input type="date" id="vDate" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+            <input type="date" id="vDate" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Pickup Time</label>
-            <input type="time" id="vTime" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Pickup Time</label>
+            <input type="time" id="vTime" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Visitors (Pax) *</label>
-            <input type="number" id="vPax" min="1" max="30" value="2" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Visitors (Pax) *</label>
+            <input type="number" id="vPax" min="1" max="30" value="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-600 mb-1">Pickup Location *</label>
-            <input type="text" id="vPickup" required placeholder="e.g. Ashiyana Digha More, Patna" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Pickup Location *</label>
+            <input type="text" id="vPickup" required placeholder="e.g. Ashiyana Digha More, Patna" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Remarks</label>
-            <input type="text" id="vRemarks" placeholder="Optional note" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Remarks</label>
+            <input type="text" id="vRemarks" placeholder="Optional note" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
           <div class="sm:col-span-2 lg:col-span-3 flex justify-end pt-1">
-            <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow transition">
-              Submit Site Visit
+            <button type="submit" class="bg-gradient-to-r from-emerald-800 to-teal-700 hover:from-emerald-700 hover:to-teal-600 text-white font-bold px-7 py-3 rounded-xl text-sm shadow-md transition">
+              Submit Site Visit Request
             </button>
           </div>
         </form>
       </div>
 
       <!-- ADMIN: MANAGE PROJECTS -->
-      <div id="adminProjectsPanel" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
-        <h3 class="text-base font-bold text-slate-900">🏗️ Manage Projects</h3>
-        <form onsubmit="addProject(event)" class="flex flex-wrap gap-2">
-          <input type="text" id="newProjectName" required placeholder="Enter new project name (e.g. Magadh Vatika Phase 3)" class="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <button type="submit" class="px-5 py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold shadow-sm">+ Add Project</button>
+      <div id="adminProjectsPanel" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
+        <h3 class="text-base font-extrabold text-slate-900">🏗️ Manage Projects</h3>
+        <form onsubmit="addProject(event)" class="flex flex-wrap gap-2.5">
+          <input type="text" id="newProjectName" required placeholder="Enter new project name (e.g. Magadh Vatika Phase 3)" class="flex-1 min-w-[220px] px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <button type="submit" class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold shadow-sm">+ Add Project</button>
         </form>
-        <div id="projectsList" class="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden"></div>
+        <div id="projectsList" class="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden"></div>
       </div>
 
       <!-- ADMIN: ALL PANELS USERNAME & PASSWORD MANAGEMENT -->
       <div id="adminTeamPanel" class="hidden space-y-5">
 
         <!-- Core Panels Username & Password Card -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
           <div>
-            <h3 class="text-base font-bold text-slate-900">🔐 Core Panels Login Credentials (Admin Control)</h3>
-            <p class="text-xs text-slate-500">Yahan se aap Main Admin, Receptionist (Shalu), aur Management teeno panels ka Username aur Password dono set/update kar sakte hain.</p>
+            <h3 class="text-base font-extrabold text-slate-900">🔐 Core Panels Login Credentials (Admin Control)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Yahan se aap Main Admin, Receptionist (Shalu), aur Management teeno panels ka Username aur Password dono set/update kar sakte hain.</p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -212,13 +289,13 @@
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Admin Username</label>
-                <input type="text" id="cfgAdminUser" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white font-mono" />
+                <input type="text" id="cfgAdminUser" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Admin Password</label>
-                <input type="text" id="cfgAdminPass" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white font-mono" />
+                <input type="text" id="cfgAdminPass" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
               </div>
-              <button onclick="saveCoreCreds('admin')" class="w-full py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition">
+              <button onclick="saveCoreCreds('admin')" class="w-full py-2.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-sm">
                 Save Admin Login
               </button>
             </div>
@@ -230,13 +307,13 @@
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Receptionist Username</label>
-                <input type="text" id="cfgReceptionUser" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white font-mono" />
+                <input type="text" id="cfgReceptionUser" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Receptionist Password</label>
-                <input type="text" id="cfgReceptionPass" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white font-mono" />
+                <input type="text" id="cfgReceptionPass" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
               </div>
-              <button onclick="saveCoreCreds('reception')" class="w-full py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition">
+              <button onclick="saveCoreCreds('reception')" class="w-full py-2.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-sm">
                 Save Receptionist Login
               </button>
             </div>
@@ -248,13 +325,13 @@
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Management Username</label>
-                <input type="text" id="cfgMgmtUser" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white font-mono" />
+                <input type="text" id="cfgMgmtUser" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Management Password</label>
-                <input type="text" id="cfgMgmtPass" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white font-mono" />
+                <input type="text" id="cfgMgmtPass" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
               </div>
-              <button onclick="saveCoreCreds('management')" class="w-full py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition">
+              <button onclick="saveCoreCreds('management')" class="w-full py-2.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-sm">
                 Save Management Login
               </button>
             </div>
@@ -262,10 +339,10 @@
         </div>
 
         <!-- Associates Panel Accounts -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
           <div>
-            <h3 class="text-base font-bold text-slate-900">👤 Associate Panel Accounts (Create / Edit / Delete)</h3>
-            <p class="text-xs text-slate-500">Naye Associates add karein ya purane Associates ka Username aur Password update karein.</p>
+            <h3 class="text-base font-extrabold text-slate-900">👤 Associate Panel Accounts (Create / Edit / Delete)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Naye Associates add karein ya purane Associates ka Username aur Password update karein.</p>
           </div>
 
           <form onsubmit="addAssociate(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end bg-slate-50 p-4 rounded-2xl border border-slate-200">
@@ -285,12 +362,12 @@
               <label class="block text-xs font-bold text-slate-600 mb-1">WhatsApp No.</label>
               <input type="tel" id="newAssocPhone" placeholder="919876543210" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
             </div>
-            <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-xl text-sm shadow-sm">
+            <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow-sm">
               + Add Associate
             </button>
           </form>
 
-          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
             <table class="w-full text-left border-collapse text-sm">
               <thead>
                 <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
@@ -308,11 +385,11 @@
       </div>
 
       <!-- MASTER SITE VISIT REGISTER -->
-      <div id="visitsRegisterPanel" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+      <div id="visitsRegisterPanel" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-base sm:text-lg font-bold text-slate-900">📋 Master Site Visit Register</h3>
-            <p id="visitCountLabel" class="text-xs font-semibold text-emerald-700">0 Total Visit(s)</p>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📋 Master Site Visit Register</h3>
+            <p id="visitCountLabel" class="text-xs font-bold text-emerald-700 mt-0.5">0 Total Visit(s)</p>
           </div>
         </div>
 
@@ -320,21 +397,21 @@
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">From Date</label>
-            <input type="date" id="filterFrom" onchange="renderVisits()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+            <input type="date" id="filterFrom" onchange="renderVisits()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">To Date</label>
-            <input type="date" id="filterTo" onchange="renderVisits()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+            <input type="date" id="filterTo" onchange="renderVisits()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">Project</label>
-            <select id="filterProject" onchange="renderVisits()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
+            <select id="filterProject" onchange="renderVisits()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
               <option value="">All Projects</option>
             </select>
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">Status</label>
-            <select id="filterStatus" onchange="renderVisits()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
+            <select id="filterStatus" onchange="renderVisits()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
               <option value="">All Statuses</option>
               <option value="Pending">Pending</option>
               <option value="Vehicle Assigned">Vehicle Assigned</option>
@@ -343,7 +420,7 @@
             </select>
           </div>
           <div class="flex items-end">
-            <button onclick="clearFilters()" class="w-full py-1.5 px-3 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
+            <button onclick="clearFilters()" class="w-full py-2 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
               Clear Filters
             </button>
           </div>
@@ -357,8 +434,11 @@
   </main>
 
   <!-- Footer -->
-  <footer class="text-center text-xs text-slate-500 py-6">
-    Made by Sunny Dev Anand • 7667765215 • Helping Human Infratech Pvt. Ltd.
+  <footer class="max-w-6xl mx-auto px-4 pt-4 pb-8 text-center">
+    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm text-xs text-slate-600">
+      <img src="./logo.png" alt="" class="w-4 h-4 object-contain" onerror="this.style.display='none'" />
+      <span>Made by <b class="text-slate-800">Sunny Dev Anand</b> • 7667765215 • Helping Human Infratech Pvt. Ltd.</span>
+    </div>
   </footer>
 
   <script>
@@ -403,11 +483,11 @@
       const alertBox = document.getElementById("rulesAlert");
       if (ok) {
         badge.textContent = "☁️ Live Sync";
-        badge.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500 text-white shadow-sm flex items-center gap-1.5";
+        badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500 text-white shadow-sm flex items-center gap-1.5";
         alertBox.classList.add("hidden");
       } else {
         badge.textContent = "🔒 Sync Error";
-        badge.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-red-600 text-white shadow-sm flex items-center gap-1.5";
+        badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-red-600 text-white shadow-sm flex items-center gap-1.5";
         alertBox.classList.remove("hidden");
         if (msg) document.getElementById("rulesAlertText").innerHTML = msg;
       }
@@ -503,18 +583,18 @@
     function manualSync() {
       const badge = document.getElementById("syncBadge");
       badge.textContent = "⏳ Syncing...";
-      badge.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm";
+      badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm";
       fetchViaREST();
     }
 
     function switchRole(role) {
       activeRole = role;
       document.querySelectorAll(".role-btn").forEach(btn => {
-        btn.classList.remove("role-btn-active");
+        btn.classList.remove("role-pill-active");
         btn.classList.add("text-slate-700", "border-slate-200", "bg-white");
       });
       const activeBtn = document.getElementById("tab-" + role);
-      activeBtn.classList.add("role-btn-active");
+      activeBtn.classList.add("role-pill-active");
       activeBtn.classList.remove("text-slate-700", "border-slate-200", "bg-white");
 
       const title = document.getElementById("loginTitle");
@@ -619,9 +699,9 @@
       ["visits", "projects", "team"].forEach(t => {
         const btn = document.getElementById("subbtn-" + t);
         if (t === tab) {
-          btn.className = "subtab-active py-2.5 px-3 rounded-xl text-xs font-bold border transition";
+          btn.className = "subtab-active py-3 px-3 rounded-2xl text-xs font-bold border transition";
         } else {
-          btn.className = "py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition";
+          btn.className = "py-3 px-3 rounded-2xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition";
         }
       });
       refreshUI();
@@ -787,14 +867,23 @@
       entries.sort((a, b) => (b.createdAt || b._key || "").localeCompare(a.createdAt || a._key || ""));
 
       let shownCount = 0;
+      let totalCount = 0;
+      let pendingCount = 0;
+      let assignedCount = 0;
+      let completedCount = 0;
 
       entries.forEach(v => {
         if (currentUser.role === "associate" && (v.associateId || "").toLowerCase() !== (currentUser.id || "").toLowerCase()) return;
 
+        const status = v.status || "Pending";
+        totalCount++;
+        if (status === "Pending") pendingCount++;
+        else if (status === "Vehicle Assigned") assignedCount++;
+        else if (status === "Completed") completedCount++;
+
         const rawDate = v.visitDate || v.date || "";
         const rawTime = v.visitTime || v.time || "";
         const proj = v.project || "Magadh Vatika - Ashiyana Digha";
-        const status = v.status || "Pending";
 
         if (fromDate && rawDate && rawDate < fromDate) return;
         if (toDate && rawDate && rawDate > toDate) return;
@@ -807,6 +896,11 @@
           : status === "Vehicle Assigned" ? "bg-blue-100 text-blue-800 border-blue-200"
           : status === "Cancelled" ? "bg-red-100 text-red-800 border-red-200"
           : "bg-amber-100 text-amber-800 border-amber-200";
+
+        const borderAccent = status === "Completed" ? "border-l-4 border-l-emerald-600"
+          : status === "Vehicle Assigned" ? "border-l-4 border-l-blue-600"
+          : status === "Cancelled" ? "border-l-4 border-l-red-500"
+          : "border-l-4 border-l-amber-500";
 
         const slipText = encodeURIComponent(
           `*Helping Human Infratech Pvt. Ltd.*\n` +
@@ -825,16 +919,16 @@
         const canDelete = currentUser.role === "admin";
 
         container.innerHTML += `
-          <div class="border border-slate-200 rounded-2xl p-4 bg-white shadow-sm hover:shadow-md transition space-y-3">
+          <div class="border border-slate-200 ${borderAccent} rounded-2xl p-4 sm:p-5 bg-white shadow-sm hover:shadow-md transition space-y-3.5">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <h4 class="font-bold text-slate-900 text-base">${v.clientName || "Client"}</h4>
-                <span class="inline-block mt-0.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">${proj}</span>
+                <h4 class="font-extrabold text-slate-900 text-base sm:text-lg">${v.clientName || "Client"}</h4>
+                <span class="inline-block mt-1 text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 rounded-lg">${proj}</span>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-bold border ${badgeStyle}">${status}</span>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${badgeStyle}">${status}</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs text-slate-700 bg-slate-50/90 p-3.5 rounded-2xl border border-slate-200/80">
               <div>📅 <b>Date & Time:</b> ${formatDisplayDate(rawDate)} ${rawTime ? "• " + rawTime : ""}</div>
               <div>📞 <b>Client Phone:</b> ${v.clientPhone || "—"}</div>
               <div>🤝 <b>Associate:</b> ${v.associateName || "—"} (${v.associateId || "—"})</div>
@@ -844,14 +938,14 @@
             </div>
 
             ${canEdit ? `
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">Vehicle Type / Number</label>
-                  <input type="text" id="veh-${v._key}" value="${(v.vehicle || "").replace(/"/g, '&quot;')}" placeholder="e.g. Bolero BR01XX1234 / Swift" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+                  <input type="text" id="veh-${v._key}" value="${(v.vehicle || "").replace(/"/g, '&quot;')}" placeholder="e.g. Bolero BR01XX1234 / Swift" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
                 </div>
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">Dispatch Status</label>
-                  <select id="sts-${v._key}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                  <select id="sts-${v._key}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
                     <option value="Pending" ${status === "Pending" ? "selected" : ""}>Pending</option>
                     <option value="Vehicle Assigned" ${status === "Vehicle Assigned" ? "selected" : ""}>Vehicle Assigned</option>
                     <option value="Completed" ${status === "Completed" ? "selected" : ""}>Completed</option>
@@ -860,7 +954,7 @@
                 </div>
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">Driver Name / Phone / Note</label>
-                  <input type="text" id="drv-${v._key}" value="${(v.driverNote || "").replace(/"/g, '&quot;')}" placeholder="e.g. Driver Raju 98350XXXXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+                  <input type="text" id="drv-${v._key}" value="${(v.driverNote || "").replace(/"/g, '&quot;')}" placeholder="e.g. Driver Raju 98350XXXXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-2 pt-1">
@@ -869,18 +963,23 @@
                 ${canDelete ? `<button onclick="deleteVisit('${v._key}')" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-xl text-xs font-bold shadow-sm transition">🗑️ Delete</button>` : ""}
               </div>
             ` : `
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-emerald-50/50 p-3 rounded-xl border border-emerald-200/70">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-emerald-50/60 p-3 rounded-xl border border-emerald-200/80">
                 <div>🚗 <b>Vehicle:</b> ${v.vehicle || "Pending"} &nbsp;|&nbsp; <b>Driver/Note:</b> ${v.driverNote || "—"}</div>
-                <a href="https://wa.me/?text=${slipText}" target="_blank" class="px-3.5 py-1.5 bg-green-600 hover:bg-green-500 text-white rounded-lg font-bold">📲 WhatsApp Slip</a>
+                <a href="https://wa.me/?text=${slipText}" target="_blank" class="px-3.5 py-1.5 bg-green-600 hover:bg-green-500 text-white rounded-lg font-bold shadow-sm">📲 WhatsApp Slip</a>
               </div>
             `}
           </div>
         `;
       });
 
-      document.getElementById("visitCountLabel").textContent = `${shownCount} Total Visit(s)`;
+      document.getElementById("statTotal").textContent = totalCount;
+      document.getElementById("statPending").textContent = pendingCount;
+      document.getElementById("statAssigned").textContent = assignedCount;
+      document.getElementById("statCompleted").textContent = completedCount;
+      document.getElementById("visitCountLabel").textContent = `Showing ${shownCount} of ${totalCount} Total Visit(s)`;
+
       if (!shownCount) {
-        container.innerHTML = `<div class="p-8 text-center text-slate-400 text-sm border border-dashed border-slate-300 rounded-2xl">Koi site visit record nahi mila.</div>`;
+        container.innerHTML = `<div class="p-10 text-center text-slate-400 text-sm border border-dashed border-slate-300 rounded-2xl">Koi site visit record nahi mila.</div>`;
       }
     }
 
