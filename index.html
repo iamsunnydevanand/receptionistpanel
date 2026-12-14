@@ -630,20 +630,13 @@
       const proj = v.project || "Magadh Vatika - Ashiyana Digha";
 
       const waMsg = encodeURIComponent(
-        `🔔 *NEW SITE VISIT BOOKING*
-` +
-        `Client: ${v.clientName || "—"} (${paxCount} Pax)
-` +
-        `Phone: ${v.clientPhone || "—"}
-` +
-        `Project: ${proj}
-` +
-        `Date & Time: ${formatDisplayDate(rawDate)} ${rawTime}
-` +
-        `Pickup: ${v.pickup || "—"}
-` +
-        `Associate: ${v.associateName || "—"} (${v.associateId || ""})
-` +
+        `🔔 *NEW SITE VISIT BOOKING*\n` +
+        `Client: ${v.clientName || "—"} (${paxCount} Pax)\n` +
+        `Phone: ${v.clientPhone || "—"}\n` +
+        `Project: ${proj}\n` +
+        `Date & Time: ${formatDisplayDate(rawDate)} ${rawTime}\n` +
+        `Pickup: ${v.pickup || "—"}\n` +
+        `Associate: ${v.associateName || "—"} (${v.associateId || ""})\n` +
         `Remarks: ${v.remarks || "—"}`
       );
       const rPhone = (portalData.config.receptionPhone || "").replace(/\D/g, "");
@@ -700,17 +693,14 @@
       } else {
         todayVisits.forEach((v, i) => {
           lines.push(
-            `${i + 1}. *${v.clientName || "Client"}* (${v.pax || 1} Pax) - ${v.project || "Magadh Vatika"}
-` +
-            `   Time: ${v.visitTime || "—"} | Pickup: ${v.pickup || "—"}
-` +
+            `${i + 1}. *${v.clientName || "Client"}* (${v.pax || 1} Pax) - ${v.project || "Magadh Vatika"}\n` +
+            `   Time: ${v.visitTime || "—"} | Pickup: ${v.pickup || "—"}\n` +
             `   Assoc: ${v.associateName || "—"} | Vehicle: ${v.vehicle || "Pending"}`
           );
         });
       }
 
-      const summaryText = lines.join("
-");
+      const summaryText = lines.join("\n");
       const rPhone = (portalData.config.receptionPhone || "").replace(/\D/g, "");
       const waLink = rPhone
         ? `https://wa.me/${rPhone}?text=${encodeURIComponent(summaryText)}`
@@ -1306,26 +1296,16 @@
         });
 
         const slipText = encodeURIComponent(
-          `*Helping Human Infratech Pvt. Ltd.*
-` +
-          `*Site Visit Dispatch Slip*
-` +
-          `Client: ${v.clientName || "—"} (${paxCount} Pax)
-` +
-          `Phone: ${v.clientPhone || "—"}
-` +
-          `Project: ${proj}
-` +
-          `Date & Time: ${formatDisplayDate(rawDate)} ${rawTime}
-` +
-          `Pickup: ${v.pickup || "—"}
-` +
-          `Associate: ${v.associateName || "—"} (${v.associateId || ""})
-` +
-          `Vehicle: ${curVeh || "Pending"}
-` +
-          `Driver/Note: ${fullDrvNote || "—"}
-` +
+          `*Helping Human Infratech Pvt. Ltd.*\n` +
+          `*Site Visit Dispatch Slip*\n` +
+          `Client: ${v.clientName || "—"} (${paxCount} Pax)\n` +
+          `Phone: ${v.clientPhone || "—"}\n` +
+          `Project: ${proj}\n` +
+          `Date & Time: ${formatDisplayDate(rawDate)} ${rawTime}\n` +
+          `Pickup: ${v.pickup || "—"}\n` +
+          `Associate: ${v.associateName || "—"} (${v.associateId || ""})\n` +
+          `Vehicle: ${curVeh || "Pending"}\n` +
+          `Driver/Note: ${fullDrvNote || "—"}\n` +
           `Status: ${status}`
         );
 
@@ -1468,11 +1448,7 @@
       tbody.innerHTML = "";
       Object.entries(portalData.associates || {}).forEach(([key, a]) => {
         const uid = a.id || key;
-        const msg = encodeURIComponent(`Helping Human Infratech - Site Visit Portal
-Link: ${window.location.href}
-Panel: Associate
-Username: ${uid}
-Password: ${a.pass}`);
+        const msg = encodeURIComponent(`Helping Human Infratech - Site Visit Portal\nLink: ${window.location.href}\nPanel: Associate\nUsername: ${uid}\nPassword: ${a.pass}`);
         const waUrl = a.phone ? `https://wa.me/${a.phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
         tbody.innerHTML += `
           <tr class="hover:bg-slate-50">
@@ -1500,8 +1476,7 @@ Password: ${a.pass}`);
           v.pickup || "", v.remarks || "", v.vehicle || "", v.driverNote || "", v.status || ""
         ]);
       });
-      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("
-");
+      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
