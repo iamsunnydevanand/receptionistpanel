@@ -31,9 +31,21 @@
       border-color: #047857;
       box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);
     }
+    .quick-pill-active {
+      background-color: #065f46;
+      color: #ffffff;
+      border-color: #065f46;
+    }
     .logo-frame {
       background: #ffffff;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(16, 185, 129, 0.18);
+    }
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    }
+    .live-alert-pulse {
+      animation: pulseBorder 2s infinite;
     }
   </style>
 </head>
@@ -89,6 +101,9 @@
       </div>
     </div>
   </div>
+
+  <!-- RECEPTIONIST LIVE NOTIFICATION DRAWER (New Booking & Daily 10 AM Alert) -->
+  <div id="receptionNotifCenter" class="hidden max-w-6xl mx-auto mt-4 px-4 space-y-3"></div>
 
   <!-- Main Container -->
   <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
@@ -165,6 +180,9 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+          <button id="dailyDigestBtn" onclick="triggerDaily10AMSummary(true)" class="hidden px-3.5 py-2.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition flex items-center gap-1.5">
+            <span>🔔</span><span>10 AM Daily Report</span>
+          </button>
           <button onclick="exportCSV()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition flex items-center gap-1.5">
             <span>📥</span><span>Export Excel/CSV</span>
           </button>
@@ -200,7 +218,7 @@
           1. All Visits & Dispatch
         </button>
         <button id="subbtn-projects" onclick="switchAdminTab('projects')" class="py-3 px-3 rounded-2xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
-          2. Manage Projects
+          2. Projects, Vehicles & Drivers
         </button>
         <button id="subbtn-team" onclick="switchAdminTab('team')" class="py-3 px-3 rounded-2xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
           3. All Panel Credentials
@@ -248,20 +266,52 @@
           </div>
           <div class="sm:col-span-2 lg:col-span-3 flex justify-end pt-1">
             <button type="submit" class="bg-gradient-to-r from-emerald-800 to-teal-700 hover:from-emerald-700 hover:to-teal-600 text-white font-bold px-7 py-3 rounded-xl text-sm shadow-md transition">
-              Submit Site Visit Request
+              Submit Site Visit & Notify Reception
             </button>
           </div>
         </form>
       </div>
 
-      <!-- ADMIN: MANAGE PROJECTS -->
-      <div id="adminProjectsPanel" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
-        <h3 class="text-base font-extrabold text-slate-900">🏗️ Manage Projects</h3>
-        <form onsubmit="addProject(event)" class="flex flex-wrap gap-2.5">
-          <input type="text" id="newProjectName" required placeholder="Enter new project name (e.g. Magadh Vatika Phase 3)" class="flex-1 min-w-[220px] px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
-          <button type="submit" class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold shadow-sm">+ Add Project</button>
-        </form>
-        <div id="projectsList" class="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden"></div>
+      <!-- ADMIN: MANAGE PROJECTS, VEHICLES & DRIVERS -->
+      <div id="adminProjectsPanel" class="hidden space-y-5">
+        <!-- Projects Box -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900">🏗️ Manage Projects</h3>
+          <form onsubmit="addProject(event)" class="flex flex-wrap gap-2.5">
+            <input type="text" id="newProjectName" required placeholder="Enter new project name (e.g. Magadh Vatika Phase 3)" class="flex-1 min-w-[220px] px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <button type="submit" class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold shadow-sm">+ Add Project</button>
+          </form>
+          <div id="projectsList" class="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden"></div>
+        </div>
+
+        <!-- Master Vehicles & Drivers Box (Dropdown options for Receptionist) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Vehicle Types / Numbers -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">🚗 Manage Vehicle Types / Numbers</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Yahan jo Vehicles add karenge, wahi Receptionist ko dropdown options me dikhenge.</p>
+            </div>
+            <form onsubmit="addVehicleOption(event)" class="flex gap-2">
+              <input type="text" id="newVehicleName" required placeholder="e.g. Bolero (BR-01-PA-1234)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              <button type="submit" class="px-4 py-2.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm">+ Add</button>
+            </form>
+            <div id="vehiclesList" class="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden"></div>
+          </div>
+
+          <!-- Drivers List -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">🧑‍✈️ Manage Drivers List</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Yahan jo Drivers add karenge, wahi Receptionist ko Driver dropdown me dikhenge.</p>
+            </div>
+            <form onsubmit="addDriverOption(event)" class="flex gap-2">
+              <input type="text" id="newDriverName" required placeholder="e.g. Driver Raju (98350XXXXX)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              <button type="submit" class="px-4 py-2.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm">+ Add</button>
+            </form>
+            <div id="driversList" class="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden"></div>
+          </div>
+        </div>
       </div>
 
       <!-- ADMIN: ALL PANELS USERNAME & PASSWORD MANAGEMENT -->
@@ -271,15 +321,13 @@
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
           <div>
             <h3 class="text-base font-extrabold text-slate-900">🔐 Core Panels Login Credentials (Admin Control)</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Yahan se aap Main Admin, Receptionist (Shalu), aur Management teeno panels ka Username aur Password dono set/update kar sakte hain.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Main Admin, Receptionist (Shalu), aur Management teeno panels ka Username, Password aur Reception WhatsApp number set karein.</p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <!-- Main Admin Credentials -->
             <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-slate-800 uppercase">🛡️ Main Admin Panel</span>
-              </div>
+              <span class="text-xs font-extrabold text-slate-800 uppercase block">🛡️ Main Admin Panel</span>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Admin Username</label>
                 <input type="text" id="cfgAdminUser" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
@@ -295,9 +343,7 @@
 
             <!-- Receptionist Credentials -->
             <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-slate-800 uppercase">🚗 Receptionist Panel</span>
-              </div>
+              <span class="text-xs font-extrabold text-slate-800 uppercase block">🚗 Receptionist Panel</span>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Receptionist Username</label>
                 <input type="text" id="cfgReceptionUser" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
@@ -306,6 +352,10 @@
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Receptionist Password</label>
                 <input type="text" id="cfgReceptionPass" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
               </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Receptionist WhatsApp (with 91)</label>
+                <input type="tel" id="cfgReceptionPhone" placeholder="919876543210" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
+              </div>
               <button onclick="saveCoreCreds('reception')" class="w-full py-2.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-sm">
                 Save Receptionist Login
               </button>
@@ -313,9 +363,7 @@
 
             <!-- Management Credentials -->
             <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-slate-800 uppercase">📊 Management Panel</span>
-              </div>
+              <span class="text-xs font-extrabold text-slate-800 uppercase block">📊 Management Panel</span>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Management Username</label>
                 <input type="text" id="cfgMgmtUser" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
@@ -379,22 +427,35 @@
 
       <!-- MASTER SITE VISIT REGISTER -->
       <div id="visitsRegisterPanel" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📋 Master Site Visit Register</h3>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📋 Site Visit Register</h3>
             <p id="visitCountLabel" class="text-xs font-bold text-emerald-700 mt-0.5">0 Total Visit(s)</p>
+          </div>
+
+          <!-- QUICK DATE PILLS: TODAY / TOMORROW / ALL -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="qpill-all" onclick="applyQuickDate('all')" class="quick-pill-active px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 transition">
+              📋 All Visits
+            </button>
+            <button id="qpill-today" onclick="applyQuickDate('today')" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-emerald-50 transition">
+              📅 Today Visits
+            </button>
+            <button id="qpill-tomorrow" onclick="applyQuickDate('tomorrow')" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-emerald-50 transition">
+              ⏭️ Tomorrow Visits
+            </button>
           </div>
         </div>
 
-        <!-- Filters -->
+        <!-- Detailed Filters -->
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">From Date</label>
-            <input type="date" id="filterFrom" onchange="renderVisits()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+            <input type="date" id="filterFrom" onchange="onManualDateChange()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">To Date</label>
-            <input type="date" id="filterTo" onchange="renderVisits()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+            <input type="date" id="filterTo" onchange="onManualDateChange()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">Project</label>
@@ -435,7 +496,6 @@
   </footer>
 
   <script>
-    // Auto-detects US, Asia-Southeast1 (Singapore), Europe-West1, or Custom Firebase RTDB URL
     const CANDIDATE_URLS = [
       localStorage.getItem("mv_custom_db_url"),
       "https://sunnydevanand-fe5ed-default-rtdb.firebaseio.com",
@@ -448,7 +508,10 @@
     let activeRole = "associate";
     let currentUser = null;
     let adminSubTab = "visits";
+    let quickDateMode = "all";
     let syncTimer = null;
+    let clockTimer = null;
+    let knownVisitIds = null;
 
     let portalData = {
       config: {
@@ -456,6 +519,7 @@
         adminPass: "999",
         receptionUser: "shalu",
         receptionPass: "111",
+        receptionPhone: "",
         managementUser: "mgmt",
         managementPass: "222"
       },
@@ -464,12 +528,75 @@
         "Magadh Vatika Phase 2",
         "Sonpur Project"
       ],
+      vehicles: [
+        "Bolero (BR-01-PA-1234)",
+        "Scorpio (BR-01-PB-5678)",
+        "Ertiga (BR-01-PD-3456)",
+        "Swift Dzire",
+        "Own Car"
+      ],
+      drivers: [
+        "Driver Raju",
+        "Driver Suresh",
+        "Driver Rakesh",
+        "Driver Rajnish"
+      ],
       associates: {
         "amit01": { id: "amit01", name: "Amit Kumar", pass: "1234", phone: "" },
         "rahul123": { id: "rahul123", name: "rahul", pass: "1234", phone: "" }
       },
       visits: {}
     };
+
+    // Soft notification beep using Web Audio API
+    function playAlertChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(784, ctx.currentTime);
+        osc.frequency.setValueAtTime(1046.5, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.46);
+      } catch (e) {}
+    }
+
+    function requestBrowserNotifPermission() {
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(() => {});
+      }
+    }
+
+    function sendBrowserNotif(title, body) {
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification(title, { body: body, icon: "./logo.png" });
+        } catch (e) {}
+      }
+    }
+
+    function getLocalDateISO(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function formatDisplayDate(dStr) {
+      if (!dStr) return "—";
+      const parts = dStr.split("-");
+      if (parts.length === 3 && parts[0].length === 4) {
+        return `${parts[2]}-${parts[1]}-${parts[0]}`;
+      }
+      return dStr;
+    }
 
     function setSyncStatus(ok, msg) {
       const badge = document.getElementById("syncBadge");
@@ -494,6 +621,143 @@
       manualSync();
     }
 
+    function showReceptionNewBookingAlert(v) {
+      const box = document.getElementById("receptionNotifCenter");
+      box.classList.remove("hidden");
+      const paxCount = v.pax || v.visitors || 1;
+      const rawDate = v.visitDate || v.date || "";
+      const rawTime = v.visitTime || v.time || "";
+      const proj = v.project || "Magadh Vatika - Ashiyana Digha";
+
+      const waMsg = encodeURIComponent(
+        `🔔 *NEW SITE VISIT BOOKING*
+` +
+        `Client: ${v.clientName || "—"} (${paxCount} Pax)
+` +
+        `Phone: ${v.clientPhone || "—"}
+` +
+        `Project: ${proj}
+` +
+        `Date & Time: ${formatDisplayDate(rawDate)} ${rawTime}
+` +
+        `Pickup: ${v.pickup || "—"}
+` +
+        `Associate: ${v.associateName || "—"} (${v.associateId || ""})
+` +
+        `Remarks: ${v.remarks || "—"}`
+      );
+      const rPhone = (portalData.config.receptionPhone || "").replace(/\D/g, "");
+      const waLink = rPhone ? `https://wa.me/${rPhone}?text=${waMsg}` : `https://wa.me/?text=${waMsg}`;
+
+      const cardId = "notif-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
+      const alertHtml = `
+        <div id="${cardId}" class="live-alert-pulse bg-emerald-950 text-white border-2 border-emerald-400 rounded-2xl p-4 shadow-xl space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-400 text-emerald-950 uppercase">🔔 New Booking Alert</span>
+              <span class="text-xs text-emerald-200 font-semibold">Associate: ${v.associateName || "—"} (${v.associateId || ""})</span>
+            </div>
+            <button onclick="document.getElementById('${cardId}').remove()" class="text-emerald-200 hover:text-white text-sm font-bold px-2">✕</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-white/10 p-3 rounded-xl">
+            <div>👤 <b>Client:</b> ${v.clientName || "—"} (${paxCount} Pax)</div>
+            <div>📞 <b>Phone:</b> ${v.clientPhone || "—"}</div>
+            <div>🏗️ <b>Project:</b> ${proj}</div>
+            <div>📅 <b>Date & Time:</b> ${formatDisplayDate(rawDate)} ${rawTime ? "• " + rawTime : ""}</div>
+            <div>📍 <b>Pickup:</b> ${v.pickup || "—"}</div>
+            <div>💬 <b>Remarks:</b> ${v.remarks || "—"}</div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="${waLink}" target="_blank" class="px-3.5 py-1.5 bg-green-500 hover:bg-green-400 text-slate-950 rounded-xl text-xs font-extrabold">📲 Forward on WhatsApp</a>
+          </div>
+        </div>
+      `;
+      box.insertAdjacentHTML("afterbegin", alertHtml);
+      playAlertChime();
+      sendBrowserNotif("New Site Visit Booking!", `${v.clientName} (${paxCount} Pax) • ${proj} • ${formatDisplayDate(rawDate)}`);
+    }
+
+    function triggerDaily10AMSummary(forceShow = false) {
+      if (!currentUser || (currentUser.role !== "reception" && currentUser.role !== "admin")) return;
+
+      const todayStr = getLocalDateISO(0);
+      const storageKey = "mv_10am_alert_" + todayStr;
+      if (!forceShow && localStorage.getItem(storageKey)) return;
+
+      const allVisits = Object.values(portalData.visits || {});
+      const todayVisits = allVisits.filter(v => (v.visitDate || v.date || "") === todayStr && v.status !== "Cancelled");
+      const totalPax = todayVisits.reduce((sum, v) => sum + (Number(v.pax || v.visitors || 1)), 0);
+
+      let lines = [
+        `🕙 *10:00 AM DAILY SITE VISIT REPORT*`,
+        `Date: ${formatDisplayDate(todayStr)}`,
+        `Total Bookings Today: *${todayVisits.length}* (${totalPax} Total Visitors)`,
+        `-----------------------------`
+      ];
+
+      if (todayVisits.length === 0) {
+        lines.push(`Aaj ke liye abhi tak koi site visit schedule nahi hai.`);
+      } else {
+        todayVisits.forEach((v, i) => {
+          lines.push(
+            `${i + 1}. *${v.clientName || "Client"}* (${v.pax || 1} Pax) - ${v.project || "Magadh Vatika"}
+` +
+            `   Time: ${v.visitTime || "—"} | Pickup: ${v.pickup || "—"}
+` +
+            `   Assoc: ${v.associateName || "—"} | Vehicle: ${v.vehicle || "Pending"}`
+          );
+        });
+      }
+
+      const summaryText = lines.join("
+");
+      const rPhone = (portalData.config.receptionPhone || "").replace(/\D/g, "");
+      const waLink = rPhone
+        ? `https://wa.me/${rPhone}?text=${encodeURIComponent(summaryText)}`
+        : `https://wa.me/?text=${encodeURIComponent(summaryText)}`;
+
+      const box = document.getElementById("receptionNotifCenter");
+      box.classList.remove("hidden");
+      const cardId = "daily10am-" + Date.now();
+
+      const listHtml = todayVisits.length === 0
+        ? `<p class="text-xs text-amber-100">Aaj (${formatDisplayDate(todayStr)}) ke liye abhi koi booking scheduled nahi hai.</p>`
+        : `<div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">` + todayVisits.map((v, i) => `
+            <div class="bg-white/10 rounded-xl p-2.5 text-xs flex flex-wrap justify-between gap-2">
+              <div><b>${i + 1}. ${v.clientName}</b> (${v.pax || 1} Pax) • <span class="text-amber-200">${v.project || ""}</span></div>
+              <div>⏰ ${v.visitTime || "—"} • 📍 ${v.pickup || "—"} • 🤝 ${v.associateName || "—"} • 🚗 <b>${v.vehicle || "Pending"}</b></div>
+            </div>
+          `).join("") + `</div>`;
+
+      box.insertAdjacentHTML("afterbegin", `
+        <div id="${cardId}" class="bg-gradient-to-r from-amber-900 to-orange-900 text-white border-2 border-amber-400 rounded-2xl p-4 shadow-xl space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400 text-slate-950 uppercase">🕙 10:00 AM Daily Booking Report</span>
+              <h4 class="font-extrabold text-sm sm:text-base mt-1">Today (${formatDisplayDate(todayStr)}): ${todayVisits.length} Booking(s) • ${totalPax} Visitors</h4>
+            </div>
+            <button onclick="document.getElementById('${cardId}').remove()" class="text-amber-200 hover:text-white text-sm font-bold px-2">✕</button>
+          </div>
+          ${listHtml}
+          <div class="pt-1">
+            <a href="${waLink}" target="_blank" class="inline-block px-4 py-2 bg-green-500 hover:bg-green-400 text-slate-950 rounded-xl text-xs font-extrabold">📲 Send 10 AM Report on WhatsApp</a>
+          </div>
+        </div>
+      `);
+
+      localStorage.setItem(storageKey, "1");
+      playAlertChime();
+      sendBrowserNotif("10:00 AM Daily Site Visit Report", `Today (${formatDisplayDate(todayStr)}): ${todayVisits.length} Booking(s), ${totalPax} Visitors`);
+    }
+
+    function check10AMClock() {
+      if (!currentUser || (currentUser.role !== "reception" && currentUser.role !== "admin")) return;
+      const now = new Date();
+      if (now.getHours() >= 10) {
+        triggerDaily10AMSummary(false);
+      }
+    }
+
     function applyIncomingData(val) {
       if (val && typeof val === "object") {
         portalData.config = Object.assign({
@@ -501,6 +765,7 @@
           adminPass: "999",
           receptionUser: "shalu",
           receptionPass: "111",
+          receptionPhone: "",
           managementUser: "mgmt",
           managementPass: "222"
         }, val.config || {});
@@ -508,10 +773,33 @@
         if (val.projects) {
           portalData.projects = Array.isArray(val.projects) ? val.projects.filter(Boolean) : Object.values(val.projects);
         }
+        if (val.vehicles) {
+          portalData.vehicles = Array.isArray(val.vehicles) ? val.vehicles.filter(Boolean) : Object.values(val.vehicles);
+        }
+        if (val.drivers) {
+          portalData.drivers = Array.isArray(val.drivers) ? val.drivers.filter(Boolean) : Object.values(val.drivers);
+        }
         if (val.associates) {
           portalData.associates = val.associates;
         }
-        portalData.visits = val.visits || {};
+
+        const incomingVisits = val.visits || {};
+        const incomingKeys = Object.keys(incomingVisits);
+
+        if (knownVisitIds === null) {
+          knownVisitIds = new Set(incomingKeys);
+        } else {
+          incomingKeys.forEach(k => {
+            if (!knownVisitIds.has(k)) {
+              knownVisitIds.add(k);
+              if (currentUser && (currentUser.role === "reception" || currentUser.role === "admin")) {
+                showReceptionNewBookingAlert(incomingVisits[k]);
+              }
+            }
+          });
+        }
+
+        portalData.visits = incomingVisits;
       }
       populateProjectDropdowns();
       refreshUI();
@@ -542,9 +830,7 @@
             setSyncStatus(false, `Permission Denied (HTTP ${res.status}) on <code>${baseUrl}</code> — Firebase Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> Publish karein.`);
             return false;
           }
-        } catch (err) {
-          // try next candidate URL
-        }
+        } catch (err) {}
       }
 
       setSyncStatus(false, `HTTP ${lastStatus || "404"}: Firebase Console → <b>Build → Realtime Database → Data</b> me jaakar upar dikhne wala exact <code>https://...</code> URL neeche paste karke <b>Connect URL</b> dabayein.`);
@@ -570,7 +856,9 @@
     function initSync() {
       fetchViaREST();
       if (syncTimer) clearInterval(syncTimer);
-      syncTimer = setInterval(fetchViaREST, 7000);
+      syncTimer = setInterval(fetchViaREST, 5000);
+      if (clockTimer) clearInterval(clockTimer);
+      clockTimer = setInterval(check10AMClock, 30000);
     }
 
     function manualSync() {
@@ -662,17 +950,21 @@
         }
       }
 
+      requestBrowserNotifPermission();
       document.getElementById("loginCard").classList.add("hidden");
       document.getElementById("roleTabsBar").classList.add("hidden");
       document.getElementById("dashboardSection").classList.remove("hidden");
       document.getElementById("vDate").valueAsDate = new Date();
       refreshUI();
+      check10AMClock();
     }
 
     function logout() {
       currentUser = null;
       document.getElementById("loginPass").value = "";
       document.getElementById("dashboardSection").classList.add("hidden");
+      document.getElementById("receptionNotifCenter").classList.add("hidden");
+      document.getElementById("receptionNotifCenter").innerHTML = "";
       document.getElementById("loginCard").classList.remove("hidden");
       document.getElementById("roleTabsBar").classList.remove("hidden");
     }
@@ -698,10 +990,12 @@
         currentUser.role === "admin" ? "🛡️ Main Admin Control Panel" : "Welcome, " + currentUser.name;
       document.getElementById("subHeading").textContent =
         currentUser.role === "admin"
-          ? "Full Control: Visits, Projects, All Panel Credentials & Backup"
+          ? "Full Control: Visits, Projects, Vehicles, Drivers & Credentials"
           : "Helping Human Infratech Pvt. Ltd. • Ashiyana Branch, Patna";
 
       const isAdmin = currentUser.role === "admin";
+      const isReceptionOrAdmin = currentUser.role === "reception" || isAdmin;
+      document.getElementById("dailyDigestBtn").classList.toggle("hidden", !isReceptionOrAdmin);
       document.getElementById("adminSubNav").classList.toggle("hidden", !isAdmin);
       document.getElementById("associatePanel").classList.toggle("hidden", currentUser.role !== "associate");
 
@@ -714,10 +1008,12 @@
         document.getElementById("cfgAdminPass").value = portalData.config.adminPass || "999";
         document.getElementById("cfgReceptionUser").value = portalData.config.receptionUser || "shalu";
         document.getElementById("cfgReceptionPass").value = portalData.config.receptionPass || "111";
+        document.getElementById("cfgReceptionPhone").value = portalData.config.receptionPhone || "";
         document.getElementById("cfgMgmtUser").value = portalData.config.managementUser || "mgmt";
         document.getElementById("cfgMgmtPass").value = portalData.config.managementPass || "222";
 
         renderProjects();
+        renderVehiclesAndDrivers();
         renderAssociates();
       } else {
         document.getElementById("visitsRegisterPanel").classList.remove("hidden");
@@ -772,6 +1068,62 @@
       });
     }
 
+    async function addVehicleOption(e) {
+      e.preventDefault();
+      const name = document.getElementById("newVehicleName").value.trim();
+      if (!name) return;
+      const updated = [...(portalData.vehicles || []), name];
+      await writePathREST("vehicles", updated, "PUT");
+      e.target.reset();
+    }
+
+    async function removeVehicleOption(idx) {
+      if (confirm("Is vehicle ko list se hatayein?")) {
+        const updated = (portalData.vehicles || []).filter((_, i) => i !== idx);
+        await writePathREST("vehicles", updated, "PUT");
+      }
+    }
+
+    async function addDriverOption(e) {
+      e.preventDefault();
+      const name = document.getElementById("newDriverName").value.trim();
+      if (!name) return;
+      const updated = [...(portalData.drivers || []), name];
+      await writePathREST("drivers", updated, "PUT");
+      e.target.reset();
+    }
+
+    async function removeDriverOption(idx) {
+      if (confirm("Is driver ko list se hatayein?")) {
+        const updated = (portalData.drivers || []).filter((_, i) => i !== idx);
+        await writePathREST("drivers", updated, "PUT");
+      }
+    }
+
+    function renderVehiclesAndDrivers() {
+      const vBox = document.getElementById("vehiclesList");
+      vBox.innerHTML = "";
+      (portalData.vehicles || []).forEach((v, idx) => {
+        vBox.innerHTML += `
+          <div class="flex items-center justify-between p-3 bg-white text-xs sm:text-sm">
+            <span class="font-semibold text-slate-800">🚗 ${v}</span>
+            <button onclick="removeVehicleOption(${idx})" class="px-2.5 py-1 bg-red-50 hover:bg-red-100 text-red-700 rounded-lg text-xs font-bold">Delete</button>
+          </div>
+        `;
+      });
+
+      const dBox = document.getElementById("driversList");
+      dBox.innerHTML = "";
+      (portalData.drivers || []).forEach((d, idx) => {
+        dBox.innerHTML += `
+          <div class="flex items-center justify-between p-3 bg-white text-xs sm:text-sm">
+            <span class="font-semibold text-slate-800">🧑‍✈️ ${d}</span>
+            <button onclick="removeDriverOption(${idx})" class="px-2.5 py-1 bg-red-50 hover:bg-red-100 text-red-700 rounded-lg text-xs font-bold">Delete</button>
+          </div>
+        `;
+      });
+    }
+
     async function createVisit(e) {
       e.preventDefault();
       const id = "SV" + Date.now();
@@ -797,19 +1149,22 @@
       if (ok) {
         e.target.reset();
         document.getElementById("vDate").valueAsDate = new Date();
-        alert("✅ Site Visit successfully scheduled!");
+        alert("✅ Site Visit scheduled! Receptionist ko live notification bhej diya gaya hai.");
       }
     }
 
     async function saveAssignment(visitId) {
-      const vehicle = document.getElementById("veh-" + visitId).value.trim();
+      const vehSel = document.getElementById("veh-" + visitId).value.trim();
+      const drvSel = document.getElementById("drv-" + visitId).value.trim();
+      const extraNote = document.getElementById("note-" + visitId).value.trim();
       const status = document.getElementById("sts-" + visitId).value;
-      const driverNote = document.getElementById("drv-" + visitId).value.trim();
+
+      const combinedDriverNote = [drvSel, extraNote].filter(Boolean).join(" • ");
 
       const ok = await writePathREST(`visits/${visitId}`, {
-        vehicle: vehicle,
+        vehicle: vehSel,
         status: status,
-        driverNote: driverNote
+        driverNote: combinedDriverNote
       }, "PATCH");
 
       if (ok) alert("✅ Assignment Saved & Synced!");
@@ -821,21 +1176,44 @@
       }
     }
 
-    function clearFilters() {
-      document.getElementById("filterFrom").value = "";
-      document.getElementById("filterTo").value = "";
-      document.getElementById("filterProject").value = "";
-      document.getElementById("filterStatus").value = "";
+    function applyQuickDate(mode) {
+      quickDateMode = mode;
+      ["all", "today", "tomorrow"].forEach(m => {
+        const btn = document.getElementById("qpill-" + m);
+        if (m === mode) {
+          btn.className = "quick-pill-active px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-800 transition";
+        } else {
+          btn.className = "px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-emerald-50 transition";
+        }
+      });
+
+      if (mode === "today") {
+        const t = getLocalDateISO(0);
+        document.getElementById("filterFrom").value = t;
+        document.getElementById("filterTo").value = t;
+      } else if (mode === "tomorrow") {
+        const tm = getLocalDateISO(1);
+        document.getElementById("filterFrom").value = tm;
+        document.getElementById("filterTo").value = tm;
+      } else {
+        document.getElementById("filterFrom").value = "";
+        document.getElementById("filterTo").value = "";
+      }
       renderVisits();
     }
 
-    function formatDisplayDate(dStr) {
-      if (!dStr) return "—";
-      const parts = dStr.split("-");
-      if (parts.length === 3 && parts[0].length === 4) {
-        return `${parts[2]}-${parts[1]}-${parts[0]}`;
-      }
-      return dStr;
+    function onManualDateChange() {
+      quickDateMode = "custom";
+      ["all", "today", "tomorrow"].forEach(m => {
+        document.getElementById("qpill-" + m).className = "px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-emerald-50 transition";
+      });
+      renderVisits();
+    }
+
+    function clearFilters() {
+      document.getElementById("filterProject").value = "";
+      document.getElementById("filterStatus").value = "";
+      applyQuickDate("all");
     }
 
     function renderVisits() {
@@ -854,6 +1232,11 @@
       let pendingCount = 0;
       let assignedCount = 0;
       let completedCount = 0;
+
+      const vehicleMaster = portalData.vehicles || [];
+      const driverMaster = portalData.drivers || [];
+      const todayISO = getLocalDateISO(0);
+      const tomorrowISO = getLocalDateISO(1);
 
       entries.forEach(v => {
         if (currentUser.role === "associate" && (v.associateId || "").toLowerCase() !== (currentUser.id || "").toLowerCase()) return;
@@ -885,16 +1268,64 @@
           : status === "Cancelled" ? "border-l-4 border-l-red-500"
           : "border-l-4 border-l-amber-500";
 
+        const dayTag = rawDate === todayISO
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-600 text-white uppercase">Today</span>`
+          : rawDate === tomorrowISO
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-600 text-white uppercase">Tomorrow</span>`
+          : "";
+
+        // Build Vehicle Dropdown options
+        const curVeh = v.vehicle || "";
+        let vehOptions = `<option value="">-- Select Vehicle --</option>`;
+        vehicleMaster.forEach(opt => {
+          vehOptions += `<option value="${opt.replace(/"/g, '&quot;')}" ${curVeh === opt ? "selected" : ""}>${opt}</option>`;
+        });
+        if (curVeh && !vehicleMaster.includes(curVeh)) {
+          vehOptions += `<option value="${curVeh.replace(/"/g, '&quot;')}" selected>${curVeh}</option>`;
+        }
+
+        // Split existing driverNote into matching driver dropdown + extra note
+        const fullDrvNote = v.driverNote || "";
+        let matchedDriver = "";
+        let extraNoteVal = fullDrvNote;
+        for (const dOpt of driverMaster) {
+          if (fullDrvNote === dOpt) {
+            matchedDriver = dOpt;
+            extraNoteVal = "";
+            break;
+          } else if (fullDrvNote.startsWith(dOpt + " • ")) {
+            matchedDriver = dOpt;
+            extraNoteVal = fullDrvNote.slice((dOpt + " • ").length);
+            break;
+          }
+        }
+
+        let drvOptions = `<option value="">-- Select Driver --</option>`;
+        driverMaster.forEach(opt => {
+          drvOptions += `<option value="${opt.replace(/"/g, '&quot;')}" ${matchedDriver === opt ? "selected" : ""}>${opt}</option>`;
+        });
+
         const slipText = encodeURIComponent(
-          `*Helping Human Infratech Pvt. Ltd.*\n` +
-          `*Site Visit Dispatch Slip*\n` +
-          `Client: ${v.clientName || "—"} (${paxCount} Pax)\n` +
-          `Project: ${proj}\n` +
-          `Date & Time: ${formatDisplayDate(rawDate)} ${rawTime}\n` +
-          `Pickup: ${v.pickup || "—"}\n` +
-          `Associate: ${v.associateName || "—"} (${v.associateId || ""})\n` +
-          `Vehicle: ${v.vehicle || "Pending"}\n` +
-          `Driver/Note: ${v.driverNote || "—"}\n` +
+          `*Helping Human Infratech Pvt. Ltd.*
+` +
+          `*Site Visit Dispatch Slip*
+` +
+          `Client: ${v.clientName || "—"} (${paxCount} Pax)
+` +
+          `Phone: ${v.clientPhone || "—"}
+` +
+          `Project: ${proj}
+` +
+          `Date & Time: ${formatDisplayDate(rawDate)} ${rawTime}
+` +
+          `Pickup: ${v.pickup || "—"}
+` +
+          `Associate: ${v.associateName || "—"} (${v.associateId || ""})
+` +
+          `Vehicle: ${curVeh || "Pending"}
+` +
+          `Driver/Note: ${fullDrvNote || "—"}
+` +
           `Status: ${status}`
         );
 
@@ -905,7 +1336,10 @@
           <div class="border border-slate-200 ${borderAccent} rounded-2xl p-4 sm:p-5 bg-white shadow-sm hover:shadow-md transition space-y-3.5">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <h4 class="font-extrabold text-slate-900 text-base sm:text-lg">${v.clientName || "Client"}</h4>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="font-extrabold text-slate-900 text-base sm:text-lg">${v.clientName || "Client"}</h4>
+                  ${dayTag}
+                </div>
                 <span class="inline-block mt-1 text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 rounded-lg">${proj}</span>
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${badgeStyle}">${status}</span>
@@ -921,10 +1355,22 @@
             </div>
 
             ${canEdit ? `
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">Vehicle Type / Number</label>
-                  <input type="text" id="veh-${v._key}" value="${(v.vehicle || "").replace(/"/g, '&quot;')}" placeholder="e.g. Bolero BR01XX1234 / Swift" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+                  <select id="veh-${v._key}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                    ${vehOptions}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Assign Driver</label>
+                  <select id="drv-${v._key}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                    ${drvOptions}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Extra Note (Optional)</label>
+                  <input type="text" id="note-${v._key}" value="${extraNoteVal.replace(/"/g, '&quot;')}" placeholder="Driver phone / note" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
                 </div>
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">Dispatch Status</label>
@@ -935,10 +1381,6 @@
                     <option value="Cancelled" ${status === "Cancelled" ? "selected" : ""}>Cancelled</option>
                   </select>
                 </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Driver Name / Phone / Note</label>
-                  <input type="text" id="drv-${v._key}" value="${(v.driverNote || "").replace(/"/g, '&quot;')}" placeholder="e.g. Driver Raju 98350XXXXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
-                </div>
               </div>
               <div class="flex flex-wrap items-center gap-2 pt-1">
                 <button onclick="saveAssignment('${v._key}')" class="px-4 py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition">✅ Save Assignment</button>
@@ -947,7 +1389,7 @@
               </div>
             ` : `
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-emerald-50/60 p-3 rounded-xl border border-emerald-200/80">
-                <div>🚗 <b>Vehicle:</b> ${v.vehicle || "Pending"} &nbsp;|&nbsp; <b>Driver/Note:</b> ${v.driverNote || "—"}</div>
+                <div>🚗 <b>Vehicle:</b> ${curVeh || "Pending"} &nbsp;|&nbsp; <b>Driver/Note:</b> ${fullDrvNote || "—"}</div>
                 <a href="https://wa.me/?text=${slipText}" target="_blank" class="px-3.5 py-1.5 bg-green-600 hover:bg-green-500 text-white rounded-lg font-bold shadow-sm">📲 WhatsApp Slip</a>
               </div>
             `}
@@ -976,8 +1418,9 @@
       } else if (type === "reception") {
         const u = document.getElementById("cfgReceptionUser").value.trim();
         const p = document.getElementById("cfgReceptionPass").value.trim();
+        const ph = document.getElementById("cfgReceptionPhone").value.trim();
         if (!u || !p) return alert("Username aur Password dono bharna zaroori hai!");
-        patch = { receptionUser: u, receptionPass: p };
+        patch = { receptionUser: u, receptionPass: p, receptionPhone: ph };
       } else if (type === "management") {
         const u = document.getElementById("cfgMgmtUser").value.trim();
         const p = document.getElementById("cfgMgmtPass").value.trim();
@@ -986,7 +1429,7 @@
       }
 
       const ok = await writePathREST("config", patch, "PATCH");
-      if (ok) alert("✅ Panel Username & Password updated!");
+      if (ok) alert("✅ Panel Credentials updated!");
     }
 
     async function addAssociate(e) {
@@ -1025,7 +1468,11 @@
       tbody.innerHTML = "";
       Object.entries(portalData.associates || {}).forEach(([key, a]) => {
         const uid = a.id || key;
-        const msg = encodeURIComponent(`Helping Human Infratech - Site Visit Portal\nLink: ${window.location.href}\nPanel: Associate\nUsername: ${uid}\nPassword: ${a.pass}`);
+        const msg = encodeURIComponent(`Helping Human Infratech - Site Visit Portal
+Link: ${window.location.href}
+Panel: Associate
+Username: ${uid}
+Password: ${a.pass}`);
         const waUrl = a.phone ? `https://wa.me/${a.phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
         tbody.innerHTML += `
           <tr class="hover:bg-slate-50">
@@ -1053,7 +1500,8 @@
           v.pickup || "", v.remarks || "", v.vehicle || "", v.driverNote || "", v.status || ""
         ]);
       });
-      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("
+");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
