@@ -602,8 +602,7 @@
         "high",
         "white_check_mark,car"
       );
-      alert(`✅ Test push notification bhej diya gaya hai!
-Agar Android phone me ntfy app par "${topic}" subscribed hai toh abhi lock-screen par notification aa gaya hoga.`);
+      alert(`✅ Test push notification bhej diya gaya hai!\nAgar Android phone me ntfy app par "${topic}" subscribed hai toh abhi lock-screen par notification aa gaya hoga.`);
     }
 
     function playAlertChime() {
@@ -678,23 +677,69 @@ Agar Android phone me ntfy app par "${topic}" subscribed hai toh abhi lock-scree
       manualSync();
     }
 
+    function getAssociateInfo(v) {
+      const assocObj = (portalData.associates || {})[v.associateId] ||
+        Object.values(portalData.associates || {}).find(a => (a.id || "").toLowerCase() === (v.associateId || "").toLowerCase()) || {};
+      return {
+        name: v.associateName || assocObj.name || "—",
+        id: v.associateId || assocObj.id || "—",
+        phone: v.associatePhone || assocObj.phone || "—"
+      };
+    }
+
+    function buildFullBookingDetailsText(v) {
+      const paxCount = v.pax || v.visitors || 1;
+      const rawDate = v.visitDate || v.date || "";
+      const rawTime = v.visitTime || v.time || "—";
+      const proj = v.project || "Magadh Vatika - Ashiyana Digha";
+      const assoc = getAssociateInfo(v);
+      const bookedAt = v.createdAt
+        ? new Date(v.createdAt).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
+        : "Just now";
+
+      return (
+        `Booking ID: ${v.id || "—"}\n` +
+        `Associate Name: ${assoc.name}\n` +
+        `Associate ID: ${assoc.id}\n` +
+        `Associate Phone: ${assoc.phone}\n` +
+        `Client Name: ${v.clientName || "—"} (${paxCount} Pax)\n` +
+        `Client Phone: ${v.clientPhone || "—"}\n` +
+        `Project: ${proj}\n` +
+        `Visit Date: ${formatDisplayDate(rawDate)}\n` +
+        `Pickup Time: ${rawTime}\n` +
+        `Pickup Location: ${v.pickup || "—"}\n` +
+        `Remarks: ${v.remarks || "—"}\n` +
+        `Status: ${v.status || "Pending"} • Booked: ${bookedAt}`
+      );
+    }
+
     function showReceptionNewBookingAlert(v) {
       const box = document.getElementById("receptionNotifCenter");
       box.classList.remove("hidden");
       const paxCount = v.pax || v.visitors || 1;
       const rawDate = v.visitDate || v.date || "";
-      const rawTime = v.visitTime || v.time || "";
+      const rawTime = v.visitTime || v.time || "—";
       const proj = v.project || "Magadh Vatika - Ashiyana Digha";
+      const assoc = getAssociateInfo(v);
+      const bookedAt = v.createdAt
+        ? new Date(v.createdAt).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
+        : "Just now";
+
+      const fullDetailsPlain = buildFullBookingDetailsText(v);
 
       const waMsg = encodeURIComponent(
         `🔔 *NEW SITE VISIT BOOKING*\n` +
-        `Client: ${v.clientName || "—"} (${paxCount} Pax)\n` +
-        `Phone: ${v.clientPhone || "—"}\n` +
+        `Booking ID: ${v.id || "—"}\n` +
+        `Associate: *${assoc.name}* (ID: ${assoc.id})\n` +
+        `Associate Phone: ${assoc.phone}\n` +
+        `Client: *${v.clientName || "—"}* (${paxCount} Pax)\n` +
+        `Client Phone: ${v.clientPhone || "—"}\n` +
         `Project: ${proj}\n` +
-        `Date & Time: ${formatDisplayDate(rawDate)} ${rawTime}\n` +
-        `Pickup: ${v.pickup || "—"}\n` +
-        `Associate: ${v.associateName || "—"} (${v.associateId || ""})\n` +
-        `Remarks: ${v.remarks || "—"}`
+        `Visit Date: ${formatDisplayDate(rawDate)}\n` +
+        `Pickup Time: ${rawTime}\n` +
+        `Pickup Location: ${v.pickup || "—"}\n` +
+        `Remarks: ${v.remarks || "—"}\n` +
+        `Status: ${v.status || "Pending"}`
       );
       const rPhone = (portalData.config.receptionPhone || "").replace(/\D/g, "");
       const waLink = rPhone ? `https://wa.me/${rPhone}?text=${waMsg}` : `https://wa.me/?text=${waMsg}`;
@@ -702,29 +747,36 @@ Agar Android phone me ntfy app par "${topic}" subscribed hai toh abhi lock-scree
       const cardId = "notif-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
       const alertHtml = `
         <div id="${cardId}" class="live-alert-pulse bg-emerald-950 text-white border-2 border-emerald-400 rounded-2xl p-4 shadow-xl space-y-2.5">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-400 text-emerald-950 uppercase">🔔 New Booking Alert</span>
-              <span class="text-xs text-emerald-200 font-semibold">Associate: ${v.associateName || "—"} (${v.associateId || ""})</span>
+              <span class="text-xs text-emerald-200 font-bold">Booked by: ${assoc.name} (${assoc.id})</span>
+              <span class="text-[11px] text-emerald-300/80 font-mono">• ${v.id || ""} • ${bookedAt}</span>
             </div>
             <button onclick="document.getElementById('${cardId}').remove()" class="text-emerald-200 hover:text-white text-sm font-bold px-2">✕</button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs bg-white/10 p-3 rounded-xl">
-            <div>👤 <b>Client:</b> ${v.clientName || "—"} (${paxCount} Pax)</div>
-            <div>📞 <b>Phone:</b> ${v.clientPhone || "—"}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs bg-white/10 p-3 rounded-xl">
+            <div>🤝 <b>Associate:</b> ${assoc.name} (${assoc.id})</div>
+            <div>📱 <b>Associate Phone:</b> ${assoc.phone}</div>
+            <div>👤 <b>Client Name:</b> ${v.clientName || "—"} (${paxCount} Pax)</div>
+            <div>📞 <b>Client Phone:</b> ${v.clientPhone || "—"}</div>
             <div>🏗️ <b>Project:</b> ${proj}</div>
-            <div>📅 <b>Date & Time:</b> ${formatDisplayDate(rawDate)} ${rawTime ? "• " + rawTime : ""}</div>
-            <div>📍 <b>Pickup:</b> ${v.pickup || "—"}</div>
+            <div>📅 <b>Visit Date:</b> ${formatDisplayDate(rawDate)}</div>
+            <div>⏰ <b>Pickup Time:</b> ${rawTime}</div>
+            <div>📍 <b>Pickup Location:</b> ${v.pickup || "—"}</div>
             <div>💬 <b>Remarks:</b> ${v.remarks || "—"}</div>
           </div>
           <div class="flex flex-wrap gap-2">
-            <a href="${waLink}" target="_blank" class="px-3.5 py-1.5 bg-green-500 hover:bg-green-400 text-slate-950 rounded-xl text-xs font-extrabold">📲 Forward on WhatsApp</a>
+            <a href="${waLink}" target="_blank" class="px-3.5 py-1.5 bg-green-500 hover:bg-green-400 text-slate-950 rounded-xl text-xs font-extrabold">📲 Forward Full Details on WhatsApp</a>
           </div>
         </div>
       `;
       box.insertAdjacentHTML("afterbegin", alertHtml);
       playAlertChime();
-      sendBrowserNotif("New Site Visit Booking!", `${v.clientName} (${paxCount} Pax) • ${proj} • ${formatDisplayDate(rawDate)}`);
+      sendBrowserNotif(
+        `New Booking: ${v.clientName} (${paxCount} Pax) — By ${assoc.name}`,
+        fullDetailsPlain
+      );
     }
 
     function triggerDaily10AMSummary(forceShow = false) {
@@ -749,10 +801,13 @@ Agar Android phone me ntfy app par "${topic}" subscribed hai toh abhi lock-scree
         lines.push(`Aaj ke liye abhi tak koi site visit schedule nahi hai.`);
       } else {
         todayVisits.forEach((v, i) => {
+          const assoc = getAssociateInfo(v);
           lines.push(
             `${i + 1}. *${v.clientName || "Client"}* (${v.pax || 1} Pax) - ${v.project || "Magadh Vatika"}\n` +
-            `   Time: ${v.visitTime || "—"} | Pickup: ${v.pickup || "—"}\n` +
-            `   Assoc: ${v.associateName || "—"} | Vehicle: ${v.vehicle || "Pending"}`
+            `   Client Phone: ${v.clientPhone || "—"} | Time: ${v.visitTime || "—"}\n` +
+            `   Pickup: ${v.pickup || "—"} | Remarks: ${v.remarks || "—"}\n` +
+            `   Associate: ${assoc.name} (${assoc.id}) • ${assoc.phone}\n` +
+            `   Vehicle: ${v.vehicle || "Pending"}`
           );
         });
       }
@@ -769,12 +824,15 @@ Agar Android phone me ntfy app par "${topic}" subscribed hai toh abhi lock-scree
 
       const listHtml = todayVisits.length === 0
         ? `<p class="text-xs text-amber-100">Aaj (${formatDisplayDate(todayStr)}) ke liye abhi koi booking scheduled nahi hai.</p>`
-        : `<div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">` + todayVisits.map((v, i) => `
+        : `<div class="space-y-1.5 max-h-56 overflow-y-auto pr-1">` + todayVisits.map((v, i) => {
+            const assoc = getAssociateInfo(v);
+            return `
             <div class="bg-white/10 rounded-xl p-2.5 text-xs flex flex-wrap justify-between gap-2">
-              <div><b>${i + 1}. ${v.clientName}</b> (${v.pax || 1} Pax) • <span class="text-amber-200">${v.project || ""}</span></div>
-              <div>⏰ ${v.visitTime || "—"} • 📍 ${v.pickup || "—"} • 🤝 ${v.associateName || "—"} • 🚗 <b>${v.vehicle || "Pending"}</b></div>
+              <div><b>${i + 1}. ${v.clientName}</b> (${v.pax || 1} Pax • ${v.clientPhone || "—"}) • <span class="text-amber-200">${v.project || ""}</span></div>
+              <div>⏰ ${v.visitTime || "—"} • 📍 ${v.pickup || "—"} • 🤝 ${assoc.name} (${assoc.id}) • 🚗 <b>${v.vehicle || "Pending"}</b></div>
             </div>
-          `).join("") + `</div>`;
+          `;
+          }).join("") + `</div>`;
 
       box.insertAdjacentHTML("afterbegin", `
         <div id="${cardId}" class="bg-gradient-to-r from-amber-900 to-orange-900 text-white border-2 border-amber-400 rounded-2xl p-4 shadow-xl space-y-2.5">
@@ -1202,10 +1260,14 @@ Agar Android phone me ntfy app par "${topic}" subscribed hai toh abhi lock-scree
       const pickup = document.getElementById("vPickup").value.trim();
       const remarks = document.getElementById("vRemarks").value.trim();
 
+      const assocObj = (portalData.associates || {})[currentUser.id] ||
+        Object.values(portalData.associates || {}).find(a => (a.id || "").toLowerCase() === (currentUser.id || "").toLowerCase()) || {};
+
       const visitObj = {
         id: id,
         associateId: currentUser.id,
         associateName: currentUser.name,
+        associatePhone: assocObj.phone || "",
         clientName: clientName,
         clientPhone: clientPhone,
         project: project,
@@ -1225,18 +1287,10 @@ Agar Android phone me ntfy app par "${topic}" subscribed hai toh abhi lock-scree
       btn.textContent = "Submit Site Visit & Notify Reception";
 
       if (ok) {
-        // Send instant Android lock-screen push notification to Receptionist via ntfy.sh
-        const pushMsg =
-          `Client: ${clientName} (${pax} Pax)\n` +
-          `Phone: ${clientPhone || "—"}\n` +
-          `Project: ${project}\n` +
-          `Date & Time: ${formatDisplayDate(visitDate)} ${visitTime}\n` +
-          `Pickup: ${pickup}\n` +
-          `Associate: ${currentUser.name} (${currentUser.id})` +
-          (remarks ? `\nRemarks: ${remarks}` : "");
+        const pushMsg = buildFullBookingDetailsText(visitObj);
 
         await sendAndroidNtfyPush(
-          `New Booking: ${clientName} (${pax} Pax)`,
+          `New Booking: ${clientName} (${pax} Pax) • By ${currentUser.name}`,
           pushMsg,
           "urgent",
           "car,bell"
@@ -1244,7 +1298,7 @@ Agar Android phone me ntfy app par "${topic}" subscribed hai toh abhi lock-scree
 
         e.target.reset();
         document.getElementById("vDate").valueAsDate = new Date();
-        alert("✅ Site Visit scheduled! Receptionist ke Android phone aur portal par live notification bhej diya gaya hai.");
+        alert("✅ Site Visit scheduled! Receptionist ke Android phone aur portal par poori details ke saath notification bhej diya gaya hai.");
       }
     }
 
