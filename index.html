@@ -5,17 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
   <title>Magadh Vatika — Site Visit & Vehicle Portal | Helping Human Infratech Pvt. Ltd.</title>
+
+  <!-- Official Google Firebase Realtime Database SDK (Compat v10 for Single-File HTML) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
   <style>
     :root {
       --bg: #f1f5f9;
       --surface: #ffffff;
-      --surface-2: #f8fafc;
       --border: #cbd5e1;
       --text: #0f172a;
       --muted: #475569;
       --primary: #1e3a8a;
       --primary-hover: #172554;
-      --accent: #0d9488;
       --success: #15803d;
       --success-bg: #dcfce7;
       --warn: #b45309;
@@ -30,7 +33,11 @@
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -44,7 +51,7 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    /* Top Header */
+    /* Sticky Top Header (No backdrop-filter to prevent mobile scroll freeze) */
     .topbar {
       position: sticky;
       top: 0;
@@ -52,8 +59,9 @@
       background: #0f172a;
       color: #ffffff;
       padding: 10px 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
+
     .topbar-inner {
       max-width: 1120px;
       margin: 0 auto;
@@ -63,25 +71,30 @@
       justify-content: space-between;
       gap: 8px;
     }
+
     .brand {
       display: flex;
       flex-direction: column;
     }
+
     .brand-title {
       font-weight: 800;
       font-size: 16px;
-      letter-spacing: 0.2px;
       color: #ffffff;
+      letter-spacing: 0.2px;
     }
+
     .brand-sub {
       font-size: 11.5px;
       color: #94a3b8;
     }
+
     .sync-bar {
       display: flex;
       align-items: center;
       gap: 6px;
     }
+
     .sync-pill {
       display: inline-flex;
       align-items: center;
@@ -91,13 +104,28 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.1);
-      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
     }
-    .sync-pill.live { background: #14532d; border-color: #22c55e; color: #bbf7d0; }
-    .sync-pill.syncing { background: #78350f; border-color: #f59e0b; color: #fef3c7; }
-    .sync-pill.error { background: #7f1d1d; border-color: #ef4444; color: #fecaca; }
+
+    .sync-pill.live {
+      background: #14532d;
+      border-color: #22c55e;
+      color: #bbf7d0;
+    }
+
+    .sync-pill.syncing {
+      background: #78350f;
+      border-color: #f59e0b;
+      color: #fef3c7;
+    }
+
+    .sync-pill.error {
+      background: #7f1d1d;
+      border-color: #ef4444;
+      color: #fecaca;
+    }
 
     .btn-sync-now {
       background: #1e293b;
@@ -109,14 +137,18 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-sync-now:active { transform: scale(0.96); }
 
-    /* Role Navigation Bar */
+    .btn-sync-now:active {
+      transform: scale(0.96);
+    }
+
+    /* Role Switcher Bar */
     .role-nav-wrap {
       background: #1e293b;
       padding: 8px 12px;
       border-bottom: 1px solid #334155;
     }
+
     .role-nav {
       max-width: 1120px;
       margin: 0 auto;
@@ -124,6 +156,7 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
+
     .role-tab {
       border: 1px solid #334155;
       background: #0f172a;
@@ -134,20 +167,30 @@
       font-weight: 700;
       cursor: pointer;
       text-align: center;
-      transition: all 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease;
     }
+
     .role-tab.active {
       background: #2563eb;
       border-color: #60a5fa;
       color: #ffffff;
-      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
     }
 
-    /* Main Container */
+    /* Main Content Container */
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 14px 92px;
+      padding: 14px 14px 96px;
+    }
+
+    .alert-banner {
+      background: #fef2f2;
+      border: 1px solid #ef4444;
+      color: #991b1b;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
     }
 
     .card {
@@ -158,6 +201,7 @@
       margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
+
     .card-header {
       display: flex;
       flex-wrap: wrap;
@@ -168,6 +212,7 @@
       padding-bottom: 10px;
       border-bottom: 1px solid #e2e8f0;
     }
+
     .card-title {
       margin: 0;
       font-size: 16.5px;
@@ -175,20 +220,26 @@
       color: var(--text);
     }
 
-    /* Form Elements */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
+
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
+
     @media (max-width: 720px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .role-tab { font-size: 11.5px; padding: 8px 4px; }
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .role-tab {
+        font-size: 11.5px;
+        padding: 8px 4px;
+      }
     }
 
     .form-group {
@@ -196,11 +247,13 @@
       flex-direction: column;
       gap: 5px;
     }
+
     label {
       font-size: 12.5px;
       font-weight: 700;
       color: #334155;
     }
+
     input, select, textarea {
       width: 100%;
       padding: 10px 12px;
@@ -211,6 +264,7 @@
       background: #ffffff;
       font-family: inherit;
     }
+
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: #2563eb;
@@ -222,9 +276,11 @@
       display: flex;
       align-items: center;
     }
+
     .pass-wrap input {
       padding-right: 44px;
     }
+
     .pass-toggle {
       position: absolute;
       right: 8px;
@@ -248,26 +304,60 @@
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.15s, transform 0.1s;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-success { background: #16a34a; color: #fff; }
-    .btn-wa { background: #15803d; color: #fff; }
-    .btn-warn { background: #d97706; color: #fff; }
-    .btn-danger { background: #dc2626; color: #fff; }
-    .btn-outline { background: #fff; color: #1e293b; border: 1px solid #94a3b8; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
-    .btn-block { width: 100%; }
 
-    /* Sub-tabs inside Admin */
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-wa {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #94a3b8;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Admin Sub-tabs */
     .sub-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 14px;
     }
+
     .sub-tab {
       padding: 8px 13px;
       border-radius: 8px;
@@ -278,13 +368,14 @@
       font-size: 13px;
       cursor: pointer;
     }
+
     .sub-tab.active {
       background: #0f172a;
       color: #ffffff;
       border-color: #0f172a;
     }
 
-    /* Logged-in User Banner */
+    /* User Banner */
     .user-banner {
       display: flex;
       flex-wrap: wrap;
@@ -297,13 +388,14 @@
       padding: 10px 14px;
       margin-bottom: 14px;
     }
+
     .user-banner-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
 
-    /* Filter Chips */
+    /* Filter Row & Chips */
     .filter-row {
       display: flex;
       flex-wrap: wrap;
@@ -315,25 +407,28 @@
       border: 1px solid #e2e8f0;
       margin-bottom: 12px;
     }
+
     .chip-group {
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
       margin-bottom: 10px;
     }
+
     .chip {
       padding: 6px 11px;
       border-radius: 999px;
       border: 1px solid #cbd5e1;
-      background: #fff;
+      background: #ffffff;
       font-size: 12px;
       font-weight: 700;
       color: #334155;
       cursor: pointer;
     }
+
     .chip.active {
       background: #1e3a8a;
-      color: #fff;
+      color: #ffffff;
       border-color: #1e3a8a;
     }
 
@@ -343,6 +438,7 @@
       flex-direction: column;
       gap: 12px;
     }
+
     .visit-card {
       border: 1px solid #cbd5e1;
       border-left: 5px solid #2563eb;
@@ -350,6 +446,7 @@
       padding: 13px;
       background: #ffffff;
     }
+
     .visit-card.status-Pending-Vehicle { border-left-color: #d97706; }
     .visit-card.status-Vehicle-Assigned { border-left-color: #2563eb; }
     .visit-card.status-Dispatched { border-left-color: #7c3aed; }
@@ -364,6 +461,7 @@
       gap: 8px;
       margin-bottom: 8px;
     }
+
     .badge {
       display: inline-block;
       padding: 3px 9px;
@@ -371,6 +469,7 @@
       font-size: 11.5px;
       font-weight: 800;
     }
+
     .badge-pending { background: var(--warn-bg); color: var(--warn); }
     .badge-assigned { background: var(--info-bg); color: var(--info); }
     .badge-dispatched { background: var(--purple-bg); color: var(--purple); }
@@ -398,13 +497,14 @@
       margin-top: 8px;
     }
 
-    /* KPI Grid */
+    /* Management KPI Cards */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 10px;
       margin-bottom: 14px;
     }
+
     .kpi-box {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -412,11 +512,13 @@
       padding: 11px;
       text-align: center;
     }
+
     .kpi-num {
       font-size: 22px;
       font-weight: 800;
       color: #0f172a;
     }
+
     .kpi-lbl {
       font-size: 11.5px;
       font-weight: 700;
@@ -428,27 +530,30 @@
       width: 100%;
       overflow-x: auto;
     }
+
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
     }
+
     th, td {
       text-align: left;
       padding: 9px 10px;
       border-bottom: 1px solid #e2e8f0;
       white-space: nowrap;
     }
+
     th {
       background: #f1f5f9;
       font-weight: 800;
       color: #1e293b;
     }
 
-    /* Toast */
+    /* Toast Notification */
     .toast {
       position: fixed;
-      bottom: 72px;
+      bottom: 74px;
       left: 50%;
       transform: translateX(-50%);
       background: #0f172a;
@@ -458,10 +563,22 @@
       font-size: 13px;
       font-weight: 700;
       z-index: 9999;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
       max-width: 92vw;
       text-align: center;
       display: none;
+    }
+
+    /* Custom Inline Confirmation Bar */
+    .confirm-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 12px;
     }
 
     /* Mobile Bottom Quick Switcher */
@@ -477,6 +594,7 @@
       padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
       z-index: 45;
     }
+
     .mob-btn {
       background: none;
       border: none;
@@ -490,16 +608,37 @@
       align-items: center;
       gap: 2px;
     }
-    .mob-btn.active { color: #60a5fa; }
 
-    .hidden { display: none !important; }
-    .login-box { max-width: 430px; margin: 16px auto; }
-    .muted { color: var(--muted); font-size: 12.5px; }
+    .mob-btn.active {
+      color: #60a5fa;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .login-box {
+      max-width: 430px;
+      margin: 16px auto;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
 
     @media print {
-      .topbar, .role-nav-wrap, .mobile-bottom-bar, .no-print { display: none !important; }
-      body { background: #fff; }
-      .card, .visit-card { box-shadow: none; border: 1px solid #999; break-inside: avoid; }
+      .topbar, .role-nav-wrap, .mobile-bottom-bar, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .card, .visit-card {
+        box-shadow: none;
+        border: 1px solid #999999;
+        break-inside: avoid;
+      }
     }
   </style>
 </head>
@@ -513,13 +652,13 @@
         <span class="brand-sub">Helping Human Infratech Pvt. Ltd. • Ashiyana Branch, Patna</span>
       </div>
       <div class="sync-bar">
-        <button type="button" id="syncPill" class="sync-pill syncing" onclick="manualSyncNow(true)">⏳ Connecting...</button>
-        <button type="button" class="btn-sync-now" onclick="manualSyncNow(true)">🔄 Sync</button>
+        <button type="button" id="syncPill" class="sync-pill syncing" onclick="forcePushAndVerify()">⏳ Connecting...</button>
+        <button type="button" class="btn-sync-now" onclick="forcePushAndVerify()">🔄 Sync Now</button>
       </div>
     </div>
   </header>
 
-  <!-- Role Switcher -->
+  <!-- Role Navigation Bar -->
   <nav class="role-nav-wrap">
     <div class="role-nav">
       <button type="button" class="role-tab active" data-role="associate" onclick="switchRole('associate')">👤 Associate</button>
@@ -531,9 +670,15 @@
 
   <main class="container">
 
+    <!-- Firebase Rules Locked Alert Banner -->
+    <div id="firebaseRulesAlert" class="alert-banner hidden">
+      <strong>⚠️ Firebase Database Rules Locked (PERMISSION_DENIED):</strong><br />
+      Aapke Firebase Realtime Database ke <strong>Rules</strong> abhi <code>false</code> hain, isliye cloud sync ruka hua hai.
+      Firebase Console → <strong>Realtime Database → Rules</strong> me jaakar <code>".read": true, ".write": true</code> karke <strong>Publish</strong> dabayein.
+    </div>
+
     <!-- ==================== 1. ASSOCIATE PANEL ==================== -->
     <section id="panel-associate">
-      <!-- Associate Login -->
       <div id="assoc-login-card" class="card login-box">
         <div class="card-header">
           <h2 class="card-title">👤 Associate Login</h2>
@@ -554,7 +699,6 @@
         </form>
       </div>
 
-      <!-- Associate Workspace -->
       <div id="assoc-workspace" class="hidden">
         <div class="user-banner">
           <div>
@@ -567,7 +711,7 @@
           </div>
         </div>
 
-        <!-- Associate Self Password Change -->
+        <!-- Associate Free-Text Self Password Change -->
         <div id="assocPassBox" class="card hidden" style="border-color:#2563eb;">
           <div class="card-header">
             <h3 class="card-title">🔑 Change My Password (Any Characters Allowed)</h3>
@@ -583,9 +727,7 @@
             </div>
             <div class="form-group">
               <label>New Password (Any Text / Numbers / Symbols)</label>
-              <div class="pass-wrap">
-                <input type="text" id="assocNewPass" placeholder="Type new password" required />
-              </div>
+              <input type="text" id="assocNewPass" placeholder="Type any password" required />
             </div>
             <div class="form-group" style="justify-content:flex-end;">
               <button type="submit" class="btn btn-success">Update Password</button>
@@ -632,7 +774,7 @@
             <div class="grid-2" style="margin-bottom:14px;">
               <div class="form-group">
                 <label>Pickup Location / Landmark *</label>
-                <input type="text" id="visitPickup" placeholder="e.g. Ashiyana More / Saguna More / Home Pickup" required />
+                <input type="text" id="visitPickup" placeholder="e.g. Ashiyana More / Saguna More" required />
               </div>
               <div class="form-group">
                 <label>Client Requirement / Remarks</label>
@@ -644,11 +786,11 @@
           </form>
         </div>
 
-        <!-- Associate My Booked Visits (Default Today + Range Filter) -->
+        <!-- My Booked Visits (Default Today + Custom Range) -->
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">📋 My Booked Visits</h2>
-            <span class="muted" id="assocVisitCountLabel">Showing Today's Visits</span>
+            <span class="muted" id="assocVisitCountLabel">0 Visits</span>
           </div>
 
           <div class="chip-group">
@@ -678,7 +820,7 @@
       </div>
     </section>
 
-    <!-- ==================== 2. RECEPTIONIST PANEL (SHALU) ==================== -->
+    <!-- ==================== 2. RECEPTIONIST PANEL ==================== -->
     <section id="panel-reception" class="hidden">
       <div id="recep-login-card" class="card login-box">
         <div class="card-header">
@@ -713,7 +855,7 @@
           </div>
         </div>
 
-        <!-- Receptionist Self Password Change -->
+        <!-- Receptionist Free-Text Self Password Change -->
         <div id="recepPassBox" class="card hidden" style="border-color:#2563eb;">
           <div class="card-header">
             <h3 class="card-title">🔑 Change Receptionist Password</h3>
@@ -729,7 +871,7 @@
             </div>
             <div class="form-group">
               <label>New Password (Any Text / Numbers / Symbols)</label>
-              <input type="text" id="recepNewPass" placeholder="Type new password" required />
+              <input type="text" id="recepNewPass" placeholder="Type any password" required />
             </div>
             <div class="form-group" style="justify-content:flex-end;">
               <button type="submit" class="btn btn-success">Update Password</button>
@@ -817,7 +959,7 @@
           </div>
         </div>
 
-        <!-- Management Self Password Change -->
+        <!-- Management Free-Text Self Password Change -->
         <div id="mgmtPassBox" class="card hidden" style="border-color:#2563eb;">
           <div class="card-header">
             <h3 class="card-title">🔑 Change Management Password</h3>
@@ -833,7 +975,7 @@
             </div>
             <div class="form-group">
               <label>New Password (Any Text / Numbers / Symbols)</label>
-              <input type="text" id="mgmtNewPass" placeholder="Type new password" required />
+              <input type="text" id="mgmtNewPass" placeholder="Type any password" required />
             </div>
             <div class="form-group" style="justify-content:flex-end;">
               <button type="submit" class="btn btn-success">Update Password</button>
@@ -1006,13 +1148,13 @@
           </div>
         </div>
 
-        <!-- Admin Tab 3: Manage Team & All Passwords -->
+        <!-- Admin Tab 3: Manage Team & Passwords -->
         <div id="admin-sec-team" class="hidden">
           <!-- Main Admin Self Password Card -->
           <div class="card" style="border-color:#1e3a8a;">
             <div class="card-header">
               <h2 class="card-title">🔐 Main Admin Master Password</h2>
-              <span class="muted">Current Admin Password: <strong id="displayAdminCurrentPass">9999</strong></span>
+              <span class="muted">Current Admin Password: <strong id="displayAdminCurrentPass">999</strong></span>
             </div>
             <form onsubmit="updateAdminPassword(event)" class="grid-2">
               <div class="form-group">
@@ -1025,7 +1167,7 @@
             </form>
           </div>
 
-          <!-- Create Associate or Management User -->
+          <!-- Create Associate or Management Login -->
           <div class="card">
             <div class="card-header">
               <h2 class="card-title">➕ Create New Associate / Management Login</h2>
@@ -1059,6 +1201,23 @@
                 </div>
               </div>
               <button type="submit" class="btn btn-success">✅ Create ID & Sync to Cloud</button>
+            </form>
+          </div>
+
+          <!-- Inline Password Editor Modal/Card for Team Members -->
+          <div id="adminEditPassModal" class="card hidden" style="border-color:#2563eb; background:#eff6ff;">
+            <div class="card-header">
+              <h3 class="card-title" id="adminEditPassTitle">✏️ Set New Password</h3>
+              <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminEditPassBox()">✕</button>
+            </div>
+            <form onsubmit="submitAdminEditTeamPass(event)" class="grid-2">
+              <div class="form-group">
+                <label>New Password (Any Text / Numbers / Symbols)</label>
+                <input type="text" id="adminEditPassInput" placeholder="Type new password" required />
+              </div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary">Save Password</button>
+              </div>
             </form>
           </div>
 
@@ -1101,10 +1260,16 @@
 
   <script>
     // ==================== FIREBASE REALTIME DATABASE CONFIG ====================
-    const FIREBASE_DB_URL = "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app/magadh_vatika_portal.json";
-    const LOCAL_STORAGE_KEY = "magadh_vatika_portal_v3_cache";
+    const firebaseConfig = {
+      databaseURL: "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app"
+    };
 
-    // Default Clean Production State (Zero Dummy Visits)
+    let firebaseDbRef = null;
+    let firebaseConnected = false;
+    let initialRemoteLoaded = false;
+
+    const LOCAL_STORAGE_KEY = "magadh_vatika_portal_sdk_v1";
+
     function getDefaultState() {
       return {
         adminPassword: "999",
@@ -1134,17 +1299,18 @@
     let loggedInMgmt = null;
     let loggedInAdmin = false;
 
-    // Dirty protection map so 5-sec sync never overwrites active edits
+    // 10-second dirty lock per visit so incoming WebSocket snapshots never overwrite active edits
     const localVisitEditTimestamps = {};
-    let isPushingToCloud = false;
-    let lastCloudSyncTime = null;
+    let pendingDeleteVisitId = null;
+    let pendingDeleteProjectId = null;
+    let pendingDeleteUserId = null;
+    let editingPassTarget = null;
 
-    // Date presets
     let assocPreset = "today";
     let recepPreset = "today";
     let mgmtPreset = "today";
 
-    // ==================== DATE HELPERS (IST / LOCAL) ====================
+    // ==================== DATE & UI HELPERS ====================
     function getLocalDateStr(offsetDays = 0) {
       const d = new Date();
       d.setDate(d.getDate() + offsetDays);
@@ -1166,7 +1332,9 @@
       t.textContent = msg;
       t.style.display = "block";
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 3400);
+      window._toastTimer = setTimeout(() => {
+        t.style.display = "none";
+      }, 3400);
     }
 
     function togglePassVis(inputId) {
@@ -1180,16 +1348,22 @@
       if (el) el.classList.toggle("hidden");
     }
 
-    // ==================== STORAGE & FIREBASE LIVE SYNC ====================
+    function setSyncStatus(mode, label) {
+      const pill = document.getElementById("syncPill");
+      if (!pill) return;
+      pill.className = "sync-pill " + mode;
+      pill.textContent = label;
+    }
+
+    // ==================== LOCAL CACHE & NORMALIZATION ====================
     function loadFromLocalCache() {
       try {
         const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          appState = normalizeState(parsed);
+          appState = normalizeState(JSON.parse(raw));
         }
       } catch (e) {
-        console.warn("Cache read error:", e);
+        console.warn("Local cache read error:", e);
       }
     }
 
@@ -1197,7 +1371,7 @@
       try {
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {
-        console.warn("Cache write error:", e);
+        console.warn("Local cache write error:", e);
       }
     }
 
@@ -1216,117 +1390,126 @@
       };
     }
 
-    function setSyncStatus(mode, label) {
-      const pill = document.getElementById("syncPill");
-      if (!pill) return;
-      pill.className = "sync-pill " + mode;
-      pill.textContent = label;
-    }
-
-    async function fetchWithTimeout(url, options = {}, timeoutMs = 9000) {
-      const controller = new AbortController();
-      const id = setTimeout(() => controller.abort(), timeoutMs);
+    // ==================== OFFICIAL FIREBASE WEBSOCKET REALTIME SYNC ====================
+    function initFirebaseRealtime() {
       try {
-        const res = await fetch(url, { ...options, signal: controller.signal, cache: "no-store" });
-        clearTimeout(id);
-        return res;
-      } catch (err) {
-        clearTimeout(id);
-        throw err;
-      }
-    }
-
-    async function pushStateToCloud(showFeedback = false) {
-      appState.updatedAt = Date.now();
-      saveToLocalCache();
-      isPushingToCloud = true;
-      setSyncStatus("syncing", "⏳ Saving...");
-
-      try {
-        const url = `${FIREBASE_DB_URL}?t=${Date.now()}`;
-        const res = await fetchWithTimeout(url, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(appState)
-        });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-        lastCloudSyncTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        setSyncStatus("live", "☁️ Live Sync");
-        if (showFeedback) showToast("☁️ Synced with Firebase Cloud!");
-      } catch (err) {
-        console.error("Firebase PUT error:", err);
-        setSyncStatus("error", "⚠️ Sync Retry");
-        if (showFeedback) showToast("⚠️ Cloud save failed (" + err.message + "). Saved locally, will auto-retry.");
-      } finally {
-        isPushingToCloud = false;
-      }
-    }
-
-    async function pullStateFromCloud(manual = false) {
-      if (isPushingToCloud) return;
-      if (manual) setSyncStatus("syncing", "⏳ Syncing...");
-
-      try {
-        const url = `${FIREBASE_DB_URL}?t=${Date.now()}`;
-        const res = await fetchWithTimeout(url, { method: "GET" });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-        const remoteData = await res.json();
-
-        // If Firebase node is brand new (null), seed initial structure
-        if (!remoteData) {
-          await pushStateToCloud(manual);
+        if (typeof firebase === "undefined") {
+          setSyncStatus("error", "⚠️ Offline Mode");
           return;
         }
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        const db = firebase.database();
+        firebaseDbRef = db.ref("magadh_vatika_portal");
 
-        const normalizedRemote = normalizeState(remoteData);
-
-        // Preserve any visit edited locally in the last 12 seconds
-        const now = Date.now();
-        const localVisitMap = new Map(appState.visits.map(v => [v.id, v]));
-        normalizedRemote.visits = normalizedRemote.visits.map(rv => {
-          const editedAt = localVisitEditTimestamps[rv.id];
-          if (editedAt && (now - editedAt < 12000) && localVisitMap.has(rv.id)) {
-            return localVisitMap.get(rv.id);
+        // Monitor live WebSocket connection status
+        db.ref(".info/connected").on("value", (snap) => {
+          firebaseConnected = snap.val() === true;
+          if (firebaseConnected) {
+            setSyncStatus("live", "☁️ Live Sync");
+          } else {
+            setSyncStatus("syncing", "⏳ Connecting...");
           }
-          return rv;
         });
 
-        appState = normalizedRemote;
-        saveToLocalCache();
-        lastCloudSyncTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        setSyncStatus("live", "☁️ Live Sync");
+        // Real-time push listener (fires ONLY when database changes — never freezes UI)
+        firebaseDbRef.on(
+          "value",
+          (snapshot) => {
+            document.getElementById("firebaseRulesAlert").classList.add("hidden");
+            setSyncStatus("live", "☁️ Live Sync");
+            const val = snapshot.val();
 
-        refreshAllDropdowns();
-        refreshActiveView(false);
+            if (!val) {
+              // Empty database node -> initialize with clean production defaults
+              initialRemoteLoaded = true;
+              pushStateToFirebase(false);
+              return;
+            }
 
-        if (manual) {
-          showToast(`☁️ Connected to Firebase • Synced at ${lastCloudSyncTime}`);
-        }
+            const normalizedRemote = normalizeState(val);
+            const now = Date.now();
+            const localVisitMap = new Map(appState.visits.map((v) => [v.id, v]));
+
+            // Protect any visit edited locally within the last 10 seconds
+            normalizedRemote.visits = normalizedRemote.visits.map((rv) => {
+              const editedAt = localVisitEditTimestamps[rv.id];
+              if (editedAt && now - editedAt < 10000 && localVisitMap.has(rv.id)) {
+                return localVisitMap.get(rv.id);
+              }
+              return rv;
+            });
+
+            appState = normalizedRemote;
+            initialRemoteLoaded = true;
+            saveToLocalCache();
+            refreshAllDropdowns();
+            refreshActiveView(false);
+          },
+          (error) => {
+            console.error("Firebase Realtime Sync Error:", error);
+            if (error && (error.code === "PERMISSION_DENIED" || String(error.message).includes("permission_denied"))) {
+              setSyncStatus("error", "🔒 Rules Locked");
+              document.getElementById("firebaseRulesAlert").classList.remove("hidden");
+              showToast("🔒 Firebase Rules locked! Set .read & .write to true in Firebase Console.");
+            } else {
+              setSyncStatus("error", "⚠️ Sync Error");
+              showToast("⚠️ Firebase sync error: " + (error.message || "Check connection"));
+            }
+          }
+        );
       } catch (err) {
-        console.error("Firebase GET error:", err);
-        setSyncStatus("error", "⚠️ Sync Retry");
-        if (manual) {
-          showToast(`⚠️ Connection issue: ${err.message}. Check internet or Firebase Rules.`);
-        }
+        console.error("Firebase init failed:", err);
+        setSyncStatus("error", "⚠️ Sync Error");
       }
     }
 
-    function manualSyncNow(showFeedback) {
-      pullStateFromCloud(showFeedback);
+    function pushStateToFirebase(showFeedback = false) {
+      appState.updatedAt = Date.now();
+      saveToLocalCache();
+
+      if (!firebaseDbRef) {
+        if (showFeedback) showToast("⚠️ Saved locally (Firebase SDK not ready).");
+        return;
+      }
+
+      firebaseDbRef
+        .set(appState)
+        .then(() => {
+          document.getElementById("firebaseRulesAlert").classList.add("hidden");
+          setSyncStatus("live", "☁️ Live Sync");
+          if (showFeedback) {
+            const tStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+            showToast(`☁️ Live Synced with Firebase at ${tStr}`);
+          }
+        })
+        .catch((err) => {
+          console.error("Firebase write error:", err);
+          if (err && (err.code === "PERMISSION_DENIED" || String(err.message).includes("permission_denied"))) {
+            setSyncStatus("error", "🔒 Rules Locked");
+            document.getElementById("firebaseRulesAlert").classList.remove("hidden");
+            showToast("🔒 Permission Denied: Publish .read: true & .write: true in Firebase Rules.");
+          } else {
+            setSyncStatus("error", "⚠️ Sync Retry");
+            if (showFeedback) showToast("⚠️ Cloud write error: " + err.message);
+          }
+        });
+    }
+
+    function forcePushAndVerify() {
+      setSyncStatus("syncing", "⏳ Syncing...");
+      pushStateToFirebase(true);
     }
 
     // ==================== ROLE SWITCHING ====================
     function switchRole(role) {
       currentRole = role;
-      ["associate", "reception", "management", "admin"].forEach(r => {
+      ["associate", "reception", "management", "admin"].forEach((r) => {
         const sec = document.getElementById("panel-" + r);
         if (sec) sec.classList.toggle("hidden", r !== role);
       });
-      document.querySelectorAll(".role-tab, .mob-btn").forEach(btn => {
+      document.querySelectorAll(".role-tab, .mob-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.getAttribute("data-role") === role);
       });
       refreshActiveView(true);
@@ -1346,52 +1529,49 @@
       }
     }
 
-    // ==================== POPULATE PROJECT & ASSOCIATE DROPDOWNS ====================
+    // ==================== POPULATE DROPDOWNS ====================
     function refreshAllDropdowns() {
-      const activeProjects = appState.projects.filter(p => p.active !== false);
+      const activeProjects = appState.projects.filter((p) => p.active !== false);
       const allProjects = appState.projects;
 
-      // Booking form project dropdown (Active projects only)
       const visitProjSel = document.getElementById("visitProject");
       if (visitProjSel) {
         const prev = visitProjSel.value;
-        visitProjSel.innerHTML = activeProjects.map(p =>
-          `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}${p.location ? " (" + escapeHtml(p.location) + ")" : ""}</option>`
-        ).join("");
-        if (prev && activeProjects.some(p => p.name === prev)) visitProjSel.value = prev;
+        visitProjSel.innerHTML = activeProjects
+          .map((p) => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}${p.location ? " (" + escapeHtml(p.location) + ")" : ""}</option>`)
+          .join("");
+        if (prev && activeProjects.some((p) => p.name === prev)) visitProjSel.value = prev;
       }
 
-      // Filter project dropdowns (All projects)
-      ["assocProjectFilter", "recepProjectFilter", "mgmtProjectFilter", "adminProjectFilter"].forEach(id => {
+      ["assocProjectFilter", "recepProjectFilter", "mgmtProjectFilter", "adminProjectFilter"].forEach((id) => {
         const sel = document.getElementById(id);
         if (!sel) return;
         const prev = sel.value || "ALL";
-        sel.innerHTML = `<option value="ALL">All Projects</option>` + allProjects.map(p =>
-          `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`
-        ).join("");
+        sel.innerHTML =
+          `<option value="ALL">All Projects</option>` +
+          allProjects.map((p) => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`).join("");
         sel.value = prev;
       });
 
-      // Management Associate Filter
       const mgmtAssocSel = document.getElementById("mgmtAssocFilter");
       if (mgmtAssocSel) {
         const prev = mgmtAssocSel.value || "ALL";
-        const associates = appState.users.filter(u => u.role === "associate");
-        mgmtAssocSel.innerHTML = `<option value="ALL">All Associates</option>` + associates.map(a =>
-          `<option value="${escapeHtml(a.username)}">${escapeHtml(a.name)} (${escapeHtml(a.username)})</option>`
-        ).join("");
+        const associates = appState.users.filter((u) => u.role === "associate");
+        mgmtAssocSel.innerHTML =
+          `<option value="ALL">All Associates</option>` +
+          associates.map((a) => `<option value="${escapeHtml(a.username)}">${escapeHtml(a.name)} (${escapeHtml(a.username)})</option>`).join("");
         mgmtAssocSel.value = prev;
       }
     }
 
-    // ==================== 1. ASSOCIATE LOGIN & BOOKING ====================
+    // ==================== 1. ASSOCIATE PANEL ====================
     function handleAssociateLogin(e) {
       e.preventDefault();
       const uname = document.getElementById("assocLoginUser").value.trim().toLowerCase();
       const pass = document.getElementById("assocLoginPass").value;
 
       const found = appState.users.find(
-        u => u.role === "associate" && u.username.toLowerCase() === uname && u.password === pass
+        (u) => u.role === "associate" && u.username.toLowerCase() === uname && u.password === pass
       );
       if (!found) {
         showToast("❌ Invalid Associate Username or Password!");
@@ -1433,7 +1613,7 @@
 
       appState.visits.unshift(newVisit);
       localVisitEditTimestamps[newVisit.id] = Date.now();
-      pushStateToCloud(false);
+      pushStateToFirebase(false);
 
       document.getElementById("visitClientName").value = "";
       document.getElementById("visitClientPhone").value = "";
@@ -1447,7 +1627,7 @@
 
     function setAssocDatePreset(preset) {
       assocPreset = preset;
-      ["today", "tomorrow", "week", "all"].forEach(p => {
+      ["today", "tomorrow", "week", "all"].forEach((p) => {
         const el = document.getElementById("assocChip-" + p);
         if (el) el.classList.toggle("active", p === preset);
       });
@@ -1473,7 +1653,7 @@
 
     function onAssocCustomRange() {
       assocPreset = "custom";
-      ["today", "tomorrow", "week", "all"].forEach(p => {
+      ["today", "tomorrow", "week", "all"].forEach((p) => {
         const el = document.getElementById("assocChip-" + p);
         if (el) el.classList.remove("active");
       });
@@ -1481,11 +1661,11 @@
     }
 
     function updateAssociateLeadOutcome(visitId, outcome) {
-      const idx = appState.visits.findIndex(v => v.id === visitId);
+      const idx = appState.visits.findIndex((v) => v.id === visitId);
       if (idx === -1) return;
       appState.visits[idx].leadOutcome = outcome;
       localVisitEditTimestamps[visitId] = Date.now();
-      pushStateToCloud(false);
+      pushStateToFirebase(false);
       showToast(`✅ Lead status updated to "${outcome}"`);
     }
 
@@ -1495,7 +1675,7 @@
       const toD = document.getElementById("assocToDate").value;
       const projF = document.getElementById("assocProjectFilter").value || "ALL";
 
-      const myVisits = appState.visits.filter(v => {
+      const myVisits = appState.visits.filter((v) => {
         if (v.associateUsername.toLowerCase() !== loggedInAssoc.username.toLowerCase()) return false;
         if (fromD && v.visitDate < fromD) return false;
         if (toD && v.visitDate > toD) return false;
@@ -1511,7 +1691,9 @@
         return;
       }
 
-      container.innerHTML = myVisits.map(v => `
+      container.innerHTML = myVisits
+        .map(
+          (v) => `
         <div class="visit-card status-${v.dispatchStatus.replace(/\s+/g, "-")}">
           <div class="visit-top">
             <div>
@@ -1528,21 +1710,21 @@
             <div><strong>🚘 Vehicle Assigned:</strong> ${v.vehicleAssigned ? escapeHtml(v.vehicleAssigned) : "<span style='color:#b45309;'>Awaiting Reception</span>"}</div>
             <div><strong>📝 Driver / Desk Note:</strong> ${v.receptionNote ? escapeHtml(v.receptionNote) : "—"}</div>
           </div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-            <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:210px;">
-              <label style="white-space:nowrap;">Lead Update:</label>
-              <select onchange="updateAssociateLeadOutcome('${v.id}', this.value)" style="padding:6px 9px; font-size:13px;">
-                ${["Scheduled", "Site Visited - Follow Up", "Hot Lead", "Token / Plot Booked", "Not Interested"].map(opt =>
-                  `<option value="${opt}" ${v.leadOutcome === opt ? "selected" : ""}>${opt}</option>`
-                ).join("")}
-              </select>
-            </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+            <label style="white-space:nowrap;">Lead Update:</label>
+            <select onchange="updateAssociateLeadOutcome('${v.id}', this.value)" style="padding:6px 9px; font-size:13px; max-width:260px;">
+              ${["Scheduled", "Site Visited - Follow Up", "Hot Lead", "Token / Plot Booked", "Not Interested"]
+                .map((opt) => `<option value="${opt}" ${v.leadOutcome === opt ? "selected" : ""}>${opt}</option>`)
+                .join("")}
+            </select>
           </div>
         </div>
-      `).join("");
+      `
+        )
+        .join("");
     }
 
-    // ==================== 2. RECEPTIONIST PANEL (BUG-FREE DISPATCH) ====================
+    // ==================== 2. RECEPTIONIST PANEL ====================
     function handleReceptionLogin(e) {
       e.preventDefault();
       const uname = document.getElementById("recepLoginUser").value.trim().toLowerCase();
@@ -1563,7 +1745,7 @@
 
     function setRecepDatePreset(preset) {
       recepPreset = preset;
-      ["today", "tomorrow", "pending", "all"].forEach(p => {
+      ["today", "tomorrow", "pending", "all"].forEach((p) => {
         const el = document.getElementById("recepChip-" + p);
         if (el) el.classList.toggle("active", p === preset);
       });
@@ -1592,16 +1774,15 @@
 
     function onRecepCustomRange() {
       recepPreset = "custom";
-      ["today", "tomorrow", "pending", "all"].forEach(p => {
+      ["today", "tomorrow", "pending", "all"].forEach((p) => {
         const el = document.getElementById("recepChip-" + p);
         if (el) el.classList.remove("active");
       });
       renderReceptionVisits(true);
     }
 
-    // Immediate non-resetting dispatch save (for both Receptionist and Admin cards)
     function saveVisitDispatch(visitId, prefix, autoPromoteVehicle = false) {
-      const idx = appState.visits.findIndex(v => v.id === visitId);
+      const idx = appState.visits.findIndex((v) => v.id === visitId);
       if (idx === -1) return;
 
       const vehEl = document.getElementById(`${prefix}_veh_${visitId}`);
@@ -1622,11 +1803,10 @@
       appState.visits[idx].receptionNote = noteVal;
       appState.visits[idx].updatedBy = prefix === "admin" ? "Main Admin" : appState.receptionist.name;
 
-      // Mark visit dirty for 12s so background sync never reverts it
       localVisitEditTimestamps[visitId] = Date.now();
-      pushStateToCloud(false);
+      pushStateToFirebase(false);
 
-      // Update card border & badge in place without destroying user focus
+      // In-place visual update so active focus is never interrupted
       const cardEl = document.getElementById(`${prefix}_card_${visitId}`);
       if (cardEl) {
         cardEl.className = `visit-card status-${statusVal.replace(/\s+/g, "-")}`;
@@ -1641,7 +1821,7 @@
     }
 
     function shareWhatsAppSlip(visitId) {
-      const v = appState.visits.find(item => item.id === visitId);
+      const v = appState.visits.find((item) => item.id === visitId);
       if (!v) return;
       const text =
 `🚗 *MAGADH VATIKA — SITE VISIT DISPATCH SLIP*
@@ -1662,7 +1842,6 @@
 
     function renderReceptionVisits(forceRebuild = true) {
       if (!loggedInRecep) return;
-      // Avoid rebuilding DOM if user is currently typing/selecting inside a reception card unless forced
       if (!forceRebuild && document.activeElement && document.activeElement.closest("#recepVisitsContainer")) {
         return;
       }
@@ -1672,7 +1851,7 @@
       const projF = document.getElementById("recepProjectFilter").value || "ALL";
       const statF = document.getElementById("recepStatusFilter").value || "ALL";
 
-      const list = appState.visits.filter(v => {
+      const list = appState.visits.filter((v) => {
         if (fromD && v.visitDate < fromD) return false;
         if (toD && v.visitDate > toD) return false;
         if (projF !== "ALL" && v.projectName !== projF) return false;
@@ -1688,11 +1867,13 @@
         return;
       }
 
-      container.innerHTML = list.map(v => buildDispatchCardHtml(v, "recep", false)).join("");
+      container.innerHTML = list.map((v) => buildDispatchCardHtml(v, "recep", false)).join("");
     }
 
     function buildDispatchCardHtml(v, prefix, allowDelete) {
       const statuses = ["Pending Vehicle", "Vehicle Assigned", "Dispatched", "Completed", "Cancelled"];
+      const isConfirmingDel = pendingDeleteVisitId === v.id;
+
       return `
         <div id="${prefix}_card_${v.id}" class="visit-card status-${v.dispatchStatus.replace(/\s+/g, "-")}">
           <div class="visit-top">
@@ -1723,7 +1904,7 @@
               <div class="form-group">
                 <label>Dispatch Status</label>
                 <select id="${prefix}_stat_${v.id}" onchange="saveVisitDispatch('${v.id}', '${prefix}', false)">
-                  ${statuses.map(st => `<option value="${st}" ${v.dispatchStatus === st ? "selected" : ""}>${st}</option>`).join("")}
+                  ${statuses.map((st) => `<option value="${st}" ${v.dispatchStatus === st ? "selected" : ""}>${st}</option>`).join("")}
                 </select>
               </div>
               <div class="form-group">
@@ -1733,12 +1914,22 @@
                   onchange="saveVisitDispatch('${v.id}', '${prefix}', false)" />
               </div>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between;">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between; align-items:center;">
               <div style="display:flex; flex-wrap:wrap; gap:6px;">
                 <button type="button" class="btn btn-primary btn-sm" onclick="saveVisitDispatch('${v.id}', '${prefix}', false)">✅ Save Assignment</button>
                 <button type="button" class="btn btn-wa btn-sm" onclick="shareWhatsAppSlip('${v.id}')">📲 WhatsApp Slip</button>
               </div>
-              ${allowDelete ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteVisit('${v.id}')">🗑️ Delete</button>` : ""}
+              ${
+                allowDelete
+                  ? isConfirmingDel
+                    ? `<span class="confirm-bar">
+                        <span>Delete?</span>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="confirmDeleteVisit('${v.id}')">Yes</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="cancelDeleteVisit()">No</button>
+                      </span>`
+                    : `<button type="button" class="btn btn-danger btn-sm" onclick="askDeleteVisit('${v.id}')">🗑️ Delete</button>`
+                  : ""
+              }
             </div>
           </div>
         </div>
@@ -1752,7 +1943,7 @@
       const pass = document.getElementById("mgmtLoginPass").value;
 
       const found = appState.users.find(
-        u => u.role === "management" && u.username.toLowerCase() === uname && u.password === pass
+        (u) => u.role === "management" && u.username.toLowerCase() === uname && u.password === pass
       );
       if (!found) {
         showToast("❌ Invalid Management Username or Password!");
@@ -1769,7 +1960,7 @@
 
     function setMgmtDatePreset(preset) {
       mgmtPreset = preset;
-      ["today", "yesterday", "week", "month", "all"].forEach(p => {
+      ["today", "yesterday", "week", "month", "all"].forEach((p) => {
         const el = document.getElementById("mgmtChip-" + p);
         if (el) el.classList.toggle("active", p === preset);
       });
@@ -1800,7 +1991,7 @@
 
     function onMgmtCustomRange() {
       mgmtPreset = "custom";
-      ["today", "yesterday", "week", "month", "all"].forEach(p => {
+      ["today", "yesterday", "week", "month", "all"].forEach((p) => {
         const el = document.getElementById("mgmtChip-" + p);
         if (el) el.classList.remove("active");
       });
@@ -1813,7 +2004,7 @@
       const projF = document.getElementById("mgmtProjectFilter").value || "ALL";
       const assocF = document.getElementById("mgmtAssocFilter").value || "ALL";
 
-      return appState.visits.filter(v => {
+      return appState.visits.filter((v) => {
         if (fromD && v.visitDate < fromD) return false;
         if (toD && v.visitDate > toD) return false;
         if (projF !== "ALL" && v.projectName !== projF) return false;
@@ -1827,10 +2018,10 @@
       const list = getMgmtFilteredVisits();
 
       const total = list.length;
-      const completed = list.filter(v => v.dispatchStatus === "Completed").length;
-      const activeDisp = list.filter(v => v.dispatchStatus === "Dispatched" || v.dispatchStatus === "Vehicle Assigned").length;
-      const pending = list.filter(v => v.dispatchStatus === "Pending Vehicle").length;
-      const hotLeads = list.filter(v => v.leadOutcome === "Hot Lead" || v.leadOutcome === "Token / Plot Booked").length;
+      const completed = list.filter((v) => v.dispatchStatus === "Completed").length;
+      const activeDisp = list.filter((v) => v.dispatchStatus === "Dispatched" || v.dispatchStatus === "Vehicle Assigned").length;
+      const pending = list.filter((v) => v.dispatchStatus === "Pending Vehicle").length;
+      const hotLeads = list.filter((v) => v.leadOutcome === "Hot Lead" || v.leadOutcome === "Token / Plot Booked").length;
 
       document.getElementById("mgmtKpiGrid").innerHTML = `
         <div class="kpi-box"><div class="kpi-num">${total}</div><div class="kpi-lbl">Total Visits</div></div>
@@ -1840,9 +2031,8 @@
         <div class="kpi-box"><div class="kpi-num" style="color:#6d28d9;">${hotLeads}</div><div class="kpi-lbl">Hot / Token Leads</div></div>
       `;
 
-      // Associate-wise breakdown
       const byAssoc = {};
-      list.forEach(v => {
+      list.forEach((v) => {
         const key = v.associateName || v.associateUsername;
         if (!byAssoc[key]) {
           byAssoc[key] = { total: 0, completed: 0, active: 0, pending: 0, hot: 0 };
@@ -1859,24 +2049,28 @@
       if (keys.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b;">No data for selected range.</td></tr>`;
       } else {
-        tbody.innerHTML = keys.map(name => {
-          const r = byAssoc[name];
-          return `<tr>
-            <td><strong>${escapeHtml(name)}</strong></td>
-            <td>${r.total}</td>
-            <td>${r.completed}</td>
-            <td>${r.active}</td>
-            <td>${r.pending}</td>
-            <td><strong>${r.hot}</strong></td>
-          </tr>`;
-        }).join("");
+        tbody.innerHTML = keys
+          .map((name) => {
+            const r = byAssoc[name];
+            return `<tr>
+              <td><strong>${escapeHtml(name)}</strong></td>
+              <td>${r.total}</td>
+              <td>${r.completed}</td>
+              <td>${r.active}</td>
+              <td>${r.pending}</td>
+              <td><strong>${r.hot}</strong></td>
+            </tr>`;
+          })
+          .join("");
       }
 
       const vContainer = document.getElementById("mgmtVisitsContainer");
       if (list.length === 0) {
         vContainer.innerHTML = `<div class="muted" style="text-align:center; padding:12px;">No site visits in this date range.</div>`;
       } else {
-        vContainer.innerHTML = list.map(v => `
+        vContainer.innerHTML = list
+          .map(
+            (v) => `
           <div class="visit-card status-${v.dispatchStatus.replace(/\s+/g, "-")}">
             <div class="visit-top">
               <div>
@@ -1894,7 +2088,9 @@
               <div><strong>🎯 Lead Outcome:</strong> ${escapeHtml(v.leadOutcome || "Scheduled")}</div>
             </div>
           </div>
-        `).join("");
+        `
+          )
+          .join("");
       }
     }
 
@@ -1915,7 +2111,7 @@
     }
 
     function switchAdminTab(tab) {
-      ["visits", "projects", "team"].forEach(t => {
+      ["visits", "projects", "team"].forEach((t) => {
         document.getElementById("adminTab-" + t).classList.toggle("active", t === tab);
         document.getElementById("admin-sec-" + t).classList.toggle("hidden", t !== tab);
       });
@@ -1946,7 +2142,7 @@
       const projF = document.getElementById("adminProjectFilter").value || "ALL";
       const statF = document.getElementById("adminStatusFilter").value || "ALL";
 
-      const list = appState.visits.filter(v => {
+      const list = appState.visits.filter((v) => {
         if (fromD && v.visitDate < fromD) return false;
         if (toD && v.visitDate > toD) return false;
         if (projF !== "ALL" && v.projectName !== projF) return false;
@@ -1960,13 +2156,23 @@
         container.innerHTML = `<div class="muted" style="text-align:center; padding:14px;">No site visits recorded yet.</div>`;
         return;
       }
-      container.innerHTML = list.map(v => buildDispatchCardHtml(v, "admin", true)).join("");
+      container.innerHTML = list.map((v) => buildDispatchCardHtml(v, "admin", true)).join("");
     }
 
-    function deleteVisit(visitId) {
-      if (!confirm("Are you sure you want to permanently delete this site visit entry?")) return;
-      appState.visits = appState.visits.filter(v => v.id !== visitId);
-      pushStateToCloud(false);
+    function askDeleteVisit(visitId) {
+      pendingDeleteVisitId = visitId;
+      renderAdminVisits(true);
+    }
+
+    function cancelDeleteVisit() {
+      pendingDeleteVisitId = null;
+      renderAdminVisits(true);
+    }
+
+    function confirmDeleteVisit(visitId) {
+      pendingDeleteVisitId = null;
+      appState.visits = appState.visits.filter((v) => v.id !== visitId);
+      pushStateToFirebase(false);
       renderAdminVisits(true);
       showToast("🗑️ Site visit deleted.");
     }
@@ -1978,7 +2184,7 @@
       const location = document.getElementById("newProjectLoc").value.trim();
       if (!name) return;
 
-      if (appState.projects.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+      if (appState.projects.some((p) => p.name.toLowerCase() === name.toLowerCase())) {
         showToast("⚠️ Project already exists!");
         return;
       }
@@ -1991,28 +2197,36 @@
       });
       document.getElementById("newProjectName").value = "";
       document.getElementById("newProjectLoc").value = "";
-      pushStateToCloud(false);
+      pushStateToFirebase(false);
       refreshAllDropdowns();
       renderAdminProjectsTable();
       showToast(`✅ Project "${name}" added & live!`);
     }
 
     function toggleProjectActive(projId) {
-      const p = appState.projects.find(item => item.id === projId);
+      const p = appState.projects.find((item) => item.id === projId);
       if (!p) return;
       p.active = !p.active;
-      pushStateToCloud(false);
+      pushStateToFirebase(false);
       refreshAllDropdowns();
       renderAdminProjectsTable();
       showToast(`✅ Project "${p.name}" is now ${p.active ? "Active" : "Inactive"}`);
     }
 
-    function deleteProject(projId) {
-      const p = appState.projects.find(item => item.id === projId);
-      if (!p) return;
-      if (!confirm(`Delete project "${p.name}" from dropdowns?`)) return;
-      appState.projects = appState.projects.filter(item => item.id !== projId);
-      pushStateToCloud(false);
+    function askDeleteProject(projId) {
+      pendingDeleteProjectId = projId;
+      renderAdminProjectsTable();
+    }
+
+    function cancelDeleteProject() {
+      pendingDeleteProjectId = null;
+      renderAdminProjectsTable();
+    }
+
+    function confirmDeleteProject(projId) {
+      pendingDeleteProjectId = null;
+      appState.projects = appState.projects.filter((item) => item.id !== projId);
+      pushStateToFirebase(false);
       refreshAllDropdowns();
       renderAdminProjectsTable();
       showToast("🗑️ Project removed.");
@@ -2021,23 +2235,36 @@
     function renderAdminProjectsTable() {
       const tbody = document.getElementById("adminProjectsTableBody");
       if (!tbody) return;
-      tbody.innerHTML = appState.projects.map(p => `
-        <tr>
-          <td><strong>${escapeHtml(p.name)}</strong></td>
-          <td>${escapeHtml(p.location || "—")}</td>
-          <td>
-            <span class="badge ${p.active !== false ? "badge-completed" : "badge-cancelled"}">
-              ${p.active !== false ? "Active" : "Inactive"}
-            </span>
-          </td>
-          <td>
-            <button type="button" class="btn btn-outline btn-sm" onclick="toggleProjectActive('${p.id}')">
-              ${p.active !== false ? "Disable" : "Enable"}
-            </button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteProject('${p.id}')">Delete</button>
-          </td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = appState.projects
+        .map((p) => {
+          const isDel = pendingDeleteProjectId === p.id;
+          return `
+          <tr>
+            <td><strong>${escapeHtml(p.name)}</strong></td>
+            <td>${escapeHtml(p.location || "—")}</td>
+            <td>
+              <span class="badge ${p.active !== false ? "badge-completed" : "badge-cancelled"}">
+                ${p.active !== false ? "Active" : "Inactive"}
+              </span>
+            </td>
+            <td>
+              <button type="button" class="btn btn-outline btn-sm" onclick="toggleProjectActive('${p.id}')">
+                ${p.active !== false ? "Disable" : "Enable"}
+              </button>
+              ${
+                isDel
+                  ? `<span class="confirm-bar">
+                      <span>Delete?</span>
+                      <button type="button" class="btn btn-danger btn-sm" onclick="confirmDeleteProject('${p.id}')">Yes</button>
+                      <button type="button" class="btn btn-outline btn-sm" onclick="cancelDeleteProject()">No</button>
+                    </span>`
+                  : `<button type="button" class="btn btn-danger btn-sm" onclick="askDeleteProject('${p.id}')">Delete</button>`
+              }
+            </td>
+          </tr>
+        `;
+        })
+        .join("");
     }
 
     // Admin Manage Team & All Passwords
@@ -2048,7 +2275,7 @@
       appState.adminPassword = newP;
       document.getElementById("displayAdminCurrentPass").textContent = newP;
       document.getElementById("newAdminMasterPass").value = "";
-      pushStateToCloud(false);
+      pushStateToFirebase(false);
       showToast("✅ Main Admin password updated & synced!");
     }
 
@@ -2062,8 +2289,9 @@
 
       if (!name || !username || !password) return;
 
-      const exists = appState.users.some(u => u.username.toLowerCase() === username.toLowerCase()) ||
-                     appState.receptionist.username.toLowerCase() === username.toLowerCase();
+      const exists =
+        appState.users.some((u) => u.username.toLowerCase() === username.toLowerCase()) ||
+        appState.receptionist.username.toLowerCase() === username.toLowerCase();
       if (exists) {
         showToast("⚠️ Username already exists! Choose a different ID.");
         return;
@@ -2083,39 +2311,69 @@
       document.getElementById("newUserPassword").value = "";
       document.getElementById("newUserPhone").value = "";
 
-      pushStateToCloud(false);
+      pushStateToFirebase(false);
       refreshAllDropdowns();
       renderAdminTeamTable();
       showToast(`✅ ${role === "management" ? "Management" : "Associate"} ID "${username}" created!`);
     }
 
-    function editAnyTeamPassword(targetType, userId) {
-      if (targetType === "receptionist") {
-        const nextPass = prompt(`Enter new password for ${appState.receptionist.name} (any characters):`, appState.receptionist.password);
-        if (nextPass === null || nextPass === "") return;
-        appState.receptionist.password = nextPass;
-        pushStateToCloud(false);
-        renderAdminTeamTable();
-        showToast("✅ Receptionist password updated!");
-        return;
-      }
+    function openAdminEditPassBox(targetType, userId) {
+      editingPassTarget = { targetType, userId };
+      const box = document.getElementById("adminEditPassModal");
+      const title = document.getElementById("adminEditPassTitle");
+      const inp = document.getElementById("adminEditPassInput");
 
-      const u = appState.users.find(item => item.id === userId);
-      if (!u) return;
-      const nextPass = prompt(`Enter new password for ${u.name} (${u.username}) — any characters:`, u.password);
-      if (nextPass === null || nextPass === "") return;
-      u.password = nextPass;
-      pushStateToCloud(false);
-      renderAdminTeamTable();
-      showToast(`✅ Password updated for ${u.name}!`);
+      if (targetType === "receptionist") {
+        title.textContent = `✏️ Change Password for ${appState.receptionist.name} (${appState.receptionist.username})`;
+        inp.value = appState.receptionist.password;
+      } else {
+        const u = appState.users.find((item) => item.id === userId);
+        if (!u) return;
+        title.textContent = `✏️ Change Password for ${u.name} (${u.username})`;
+        inp.value = u.password;
+      }
+      box.classList.remove("hidden");
+      inp.focus();
     }
 
-    function deleteTeamUser(userId) {
-      const u = appState.users.find(item => item.id === userId);
-      if (!u) return;
-      if (!confirm(`Delete login ID "${u.username}" (${u.name})?`)) return;
-      appState.users = appState.users.filter(item => item.id !== userId);
-      pushStateToCloud(false);
+    function closeAdminEditPassBox() {
+      editingPassTarget = null;
+      document.getElementById("adminEditPassModal").classList.add("hidden");
+    }
+
+    function submitAdminEditTeamPass(e) {
+      e.preventDefault();
+      if (!editingPassTarget) return;
+      const nextPass = document.getElementById("adminEditPassInput").value;
+      if (!nextPass) return;
+
+      if (editingPassTarget.targetType === "receptionist") {
+        appState.receptionist.password = nextPass;
+      } else {
+        const u = appState.users.find((item) => item.id === editingPassTarget.userId);
+        if (u) u.password = nextPass;
+      }
+
+      closeAdminEditPassBox();
+      pushStateToFirebase(false);
+      renderAdminTeamTable();
+      showToast("✅ Password updated & synced!");
+    }
+
+    function askDeleteTeamUser(userId) {
+      pendingDeleteUserId = userId;
+      renderAdminTeamTable();
+    }
+
+    function cancelDeleteTeamUser() {
+      pendingDeleteUserId = null;
+      renderAdminTeamTable();
+    }
+
+    function confirmDeleteTeamUser(userId) {
+      pendingDeleteUserId = null;
+      appState.users = appState.users.filter((item) => item.id !== userId);
+      pushStateToFirebase(false);
       refreshAllDropdowns();
       renderAdminTeamTable();
       showToast("🗑️ User deleted.");
@@ -2135,7 +2393,7 @@
         password = appState.receptionist.password;
         phone = appState.receptionist.phone || "";
       } else {
-        const u = appState.users.find(item => item.id === userId);
+        const u = appState.users.find((item) => item.id === userId);
         if (!u) return;
         roleLabel = u.role === "management" ? "Management" : "Associate";
         name = u.name;
@@ -2179,15 +2437,16 @@ _(Login karne ke baad aap apne panel me "Change Password" se apni marji ka passw
           <td><strong style="color:#b91c1c;">${escapeHtml(r.password)}</strong></td>
           <td>${escapeHtml(r.phone || "—")}</td>
           <td>
-            <button type="button" class="btn btn-outline btn-sm" onclick="editAnyTeamPassword('receptionist', '')">✏️ Change Pass</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openAdminEditPassBox('receptionist', '')">✏️ Change Pass</button>
             <button type="button" class="btn btn-wa btn-sm" onclick="shareTeamCredentialsWA('receptionist', '')">📲 WhatsApp ID</button>
           </td>
         </tr>
       `;
 
-      appState.users.forEach(u => {
+      appState.users.forEach((u) => {
         const badgeCls = u.role === "management" ? "badge-dispatched" : "badge-completed";
         const roleTxt = u.role === "management" ? "Management" : "Associate";
+        const isDel = pendingDeleteUserId === u.id;
         rowsHtml += `
           <tr>
             <td><span class="badge ${badgeCls}">${roleTxt}</span></td>
@@ -2196,9 +2455,17 @@ _(Login karne ke baad aap apne panel me "Change Password" se apni marji ka passw
             <td><strong style="color:#1e3a8a;">${escapeHtml(u.password)}</strong></td>
             <td>${escapeHtml(u.phone || "—")}</td>
             <td>
-              <button type="button" class="btn btn-outline btn-sm" onclick="editAnyTeamPassword('user', '${u.id}')">✏️ Change Pass</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openAdminEditPassBox('user', '${u.id}')">✏️ Change Pass</button>
               <button type="button" class="btn btn-wa btn-sm" onclick="shareTeamCredentialsWA('user', '${u.id}')">📲 WhatsApp ID</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteTeamUser('${u.id}')">🗑️</button>
+              ${
+                isDel
+                  ? `<span class="confirm-bar">
+                      <span>Delete?</span>
+                      <button type="button" class="btn btn-danger btn-sm" onclick="confirmDeleteTeamUser('${u.id}')">Yes</button>
+                      <button type="button" class="btn btn-outline btn-sm" onclick="cancelDeleteTeamUser()">No</button>
+                    </span>`
+                  : `<button type="button" class="btn btn-danger btn-sm" onclick="askDeleteTeamUser('${u.id}')">🗑️</button>`
+              }
             </td>
           </tr>
         `;
@@ -2207,7 +2474,7 @@ _(Login karne ke baad aap apne panel me "Change Password" se apni marji ka passw
       tbody.innerHTML = rowsHtml;
     }
 
-    // ==================== SELF-SERVICE PASSWORD CHANGE (ALL PANELS) ====================
+    // ==================== SELF-SERVICE FREE-TEXT PASSWORD CHANGE ====================
     function changeOwnPassword(e, role) {
       e.preventDefault();
       if (role === "associate" && loggedInAssoc) {
@@ -2218,13 +2485,13 @@ _(Login karne ke baad aap apne panel me "Change Password" se apni marji ka passw
           return;
         }
         if (!newP) return;
-        const idx = appState.users.findIndex(u => u.id === loggedInAssoc.id);
+        const idx = appState.users.findIndex((u) => u.id === loggedInAssoc.id);
         if (idx !== -1) appState.users[idx].password = newP;
         loggedInAssoc.password = newP;
         document.getElementById("assocOldPass").value = "";
         document.getElementById("assocNewPass").value = "";
         toggleSelfPassBox("assocPassBox");
-        pushStateToCloud(false);
+        pushStateToFirebase(false);
         showToast("✅ Your Associate password has been updated!");
       } else if (role === "reception" && loggedInRecep) {
         const oldP = document.getElementById("recepOldPass").value;
@@ -2238,7 +2505,7 @@ _(Login karne ke baad aap apne panel me "Change Password" se apni marji ka passw
         document.getElementById("recepOldPass").value = "";
         document.getElementById("recepNewPass").value = "";
         toggleSelfPassBox("recepPassBox");
-        pushStateToCloud(false);
+        pushStateToFirebase(false);
         showToast("✅ Receptionist password updated!");
       } else if (role === "management" && loggedInMgmt) {
         const oldP = document.getElementById("mgmtOldPass").value;
@@ -2248,13 +2515,13 @@ _(Login karne ke baad aap apne panel me "Change Password" se apni marji ka passw
           return;
         }
         if (!newP) return;
-        const idx = appState.users.findIndex(u => u.id === loggedInMgmt.id);
+        const idx = appState.users.findIndex((u) => u.id === loggedInMgmt.id);
         if (idx !== -1) appState.users[idx].password = newP;
         loggedInMgmt.password = newP;
         document.getElementById("mgmtOldPass").value = "";
         document.getElementById("mgmtNewPass").value = "";
         toggleSelfPassBox("mgmtPassBox");
-        pushStateToCloud(false);
+        pushStateToFirebase(false);
         showToast("✅ Management password updated!");
       }
     }
@@ -2292,12 +2559,38 @@ _(Login karne ke baad aap apne panel me "Change Password" se apni marji ka passw
         showToast("⚠️ No visits to export.");
         return;
       }
-      const headers = ["Project", "Client Name", "Client Phone", "Visit Date", "Time", "Visitors", "Pickup Location", "Associate", "Vehicle Assigned", "Dispatch Status", "Driver/Desk Note", "Lead Outcome"];
-      const rows = list.map(v => [
-        v.projectName, v.clientName, v.clientPhone, v.visitDate, v.visitTime,
-        v.pax, v.pickupLocation, v.associateName, v.vehicleAssigned || "",
-        v.dispatchStatus, v.receptionNote || "", v.leadOutcome || ""
-      ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(","));
+      const headers = [
+        "Project",
+        "Client Name",
+        "Client Phone",
+        "Visit Date",
+        "Time",
+        "Visitors",
+        "Pickup Location",
+        "Associate",
+        "Vehicle Assigned",
+        "Dispatch Status",
+        "Driver/Desk Note",
+        "Lead Outcome"
+      ];
+      const rows = list.map((v) =>
+        [
+          v.projectName,
+          v.clientName,
+          v.clientPhone,
+          v.visitDate,
+          v.visitTime,
+          v.pax,
+          v.pickupLocation,
+          v.associateName,
+          v.vehicleAssigned || "",
+          v.dispatchStatus,
+          v.receptionNote || "",
+          v.leadOutcome || ""
+        ]
+          .map((val) => `"${String(val).replace(/"/g, '""')}"`)
+          .join(",")
+      );
 
       const csv = [headers.join(","), ...rows].join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -2313,34 +2606,34 @@ _(Login karne ke baad aap apne panel me "Change Password" se apni marji ka passw
     // ==================== HELPERS ====================
     function getStatusBadgeClass(status) {
       switch (status) {
-        case "Vehicle Assigned": return "badge-assigned";
-        case "Dispatched": return "badge-dispatched";
-        case "Completed": return "badge-completed";
-        case "Cancelled": return "badge-cancelled";
-        default: return "badge-pending";
+        case "Vehicle Assigned":
+          return "badge-assigned";
+        case "Dispatched":
+          return "badge-dispatched";
+        case "Completed":
+          return "badge-completed";
+        case "Cancelled":
+          return "badge-cancelled";
+        default:
+          return "badge-pending";
       }
     }
 
     function escapeHtml(str) {
       if (str === null || str === undefined) return "";
       return String(str)
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """)
-        .replace(/'/g, "'");
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    // ==================== INITIALIZATION ====================
-    document.addEventListener("DOMContentLoaded", () => {
+    // ==================== BOOTSTRAP ON DOM READY ====================
+    window.addEventListener("DOMContentLoaded", () => {
       loadFromLocalCache();
       refreshAllDropdowns();
-      pullStateFromCloud(false);
-
-      // Auto-sync with Firebase every 5 seconds
-      setInterval(() => {
-        pullStateFromCloud(false);
-      }, 5000);
+      initFirebaseRealtime();
     });
   </script>
 </body>
