@@ -43,7 +43,6 @@
   <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white shadow-xl sticky top-0 z-40 border-b border-emerald-800/60">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3.5">
-        <!-- Prominent Company Logo Container -->
         <div class="logo-frame w-12 h-12 sm:w-14 sm:h-14 rounded-2xl p-1.5 flex items-center justify-center overflow-hidden shrink-0">
           <img
             src="./logo.png"
@@ -110,22 +109,16 @@
       </button>
     </div>
 
-    <!-- LOGIN CARD WITH SHOWCASE LOGO -->
+    <!-- LOGIN CARD: FULL LOGO COVER TOP BANNER (NO TEXT) -->
     <section id="loginCard" class="max-w-md mx-auto glass-card rounded-3xl shadow-2xl shadow-slate-300/60 border border-slate-200/90 overflow-hidden">
-      <!-- Brand Top Showcase -->
-      <div class="bg-gradient-to-b from-emerald-950 via-emerald-900 to-slate-900 text-white px-6 pt-7 pb-6 text-center relative">
-        <div class="logo-frame w-24 h-24 mx-auto rounded-3xl p-2.5 flex items-center justify-center mb-3.5 ring-4 ring-emerald-400/25">
-          <img
-            src="./logo.png"
-            alt="Helping Human Infratech Pvt. Ltd."
-            class="w-full h-full object-contain"
-            onerror="if(!this.dataset.s){this.dataset.s='1';this.src='./Logo.png';}else if(this.dataset.s==='1'){this.dataset.s='2';this.src='./LOGO.PNG';}else if(this.dataset.s==='2'){this.dataset.s='3';this.src='logo.png';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
-          />
-          <span style="display:none" class="w-full h-full items-center justify-center font-extrabold text-2xl text-emerald-900">HH</span>
-        </div>
-        <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-300">Helping Human Infratech Pvt. Ltd.</p>
-        <h2 id="loginTitle" class="text-xl font-extrabold mt-1 tracking-tight">👤 Associate Login</h2>
-        <p id="loginSubtitle" class="text-xs text-slate-300 mt-1 max-w-xs mx-auto leading-relaxed">Apna Username aur Password daal kar site visit schedule karein.</p>
+      <div class="w-full h-44 sm:h-48 bg-white border-b border-slate-100 flex items-center justify-center p-4 overflow-hidden">
+        <img
+          src="./logo.png"
+          alt="Helping Human Infratech Pvt. Ltd."
+          class="w-full h-full object-contain"
+          onerror="if(!this.dataset.s){this.dataset.s='1';this.src='./Logo.png';}else if(this.dataset.s==='1'){this.dataset.s='2';this.src='./LOGO.PNG';}else if(this.dataset.s==='2'){this.dataset.s='3';this.src='logo.png';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+        />
+        <span style="display:none" class="w-full h-full items-center justify-center font-extrabold text-3xl text-emerald-900">HH</span>
       </div>
 
       <form onsubmit="handleLogin(event)" class="p-6 sm:p-7 space-y-4">
@@ -597,30 +590,20 @@
       activeBtn.classList.add("role-pill-active");
       activeBtn.classList.remove("text-slate-700", "border-slate-200", "bg-white");
 
-      const title = document.getElementById("loginTitle");
-      const subtitle = document.getElementById("loginSubtitle");
       const loginBtn = document.getElementById("loginBtn");
       const userInp = document.getElementById("loginUser");
       document.getElementById("loginError").classList.add("hidden");
 
       if (role === "associate") {
-        title.textContent = "👤 Associate Login";
-        subtitle.textContent = "Apna Associate Username aur Password daal kar site visit schedule karein.";
         userInp.placeholder = "e.g. amit01";
         loginBtn.textContent = "Login to Associate Panel";
       } else if (role === "reception") {
-        title.textContent = "🚗 Receptionist Login";
-        subtitle.textContent = "Site visit vehicles assign karne ke liye Receptionist credentials daalein.";
         userInp.placeholder = "Enter Receptionist Username";
         loginBtn.textContent = "Login to Reception Panel";
       } else if (role === "management") {
-        title.textContent = "📊 Management Login";
-        subtitle.textContent = "Live site visit register aur vehicle status dekhne ke liye login karein.";
         userInp.placeholder = "Enter Management Username";
         loginBtn.textContent = "Login to Management Panel";
       } else {
-        title.textContent = "🛡️ Main Admin Login";
-        subtitle.textContent = "Full Control: Visits, Projects, All Panel Credentials & Backup.";
         userInp.placeholder = "Enter Admin Username";
         loginBtn.textContent = "Login to Main Admin Panel";
       }
