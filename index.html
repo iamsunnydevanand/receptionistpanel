@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a" />
   <title>Magadh Vatika — Site Visit & Vehicle Portal | Helping Human Infratech Pvt. Ltd.</title>
 
-  <!-- Official Google Firebase Realtime Database SDK (Compat v10 for Single-File HTML) -->
+  <!-- Official Google Firebase SDK (Compat v10 for Single-File HTML) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
@@ -33,11 +33,7 @@
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0;
       padding: 0;
@@ -51,7 +47,6 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    /* Sticky Top Header (No backdrop-filter to prevent mobile scroll freeze) */
     .topbar {
       position: sticky;
       top: 0;
@@ -59,9 +54,8 @@
       background: #0f172a;
       color: #ffffff;
       padding: 10px 14px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
     }
-
     .topbar-inner {
       max-width: 1120px;
       margin: 0 auto;
@@ -71,30 +65,25 @@
       justify-content: space-between;
       gap: 8px;
     }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title {
-      font-weight: 800;
-      font-size: 16px;
-      color: #ffffff;
-      letter-spacing: 0.2px;
-    }
-
-    .brand-sub {
-      font-size: 11.5px;
-      color: #94a3b8;
-    }
-
-    .sync-bar {
+    .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
     }
+    .brand-logo {
+      height: 38px;
+      width: auto;
+      max-width: 120px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 3px 6px;
+      border-radius: 7px;
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand-title { font-weight: 800; font-size: 16px; color: #ffffff; }
+    .brand-sub { font-size: 11.5px; color: #94a3b8; }
 
+    .sync-bar { display: flex; align-items: center; gap: 6px; }
     .sync-pill {
       display: inline-flex;
       align-items: center;
@@ -104,28 +93,13 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
     }
-
-    .sync-pill.live {
-      background: #14532d;
-      border-color: #22c55e;
-      color: #bbf7d0;
-    }
-
-    .sync-pill.syncing {
-      background: #78350f;
-      border-color: #f59e0b;
-      color: #fef3c7;
-    }
-
-    .sync-pill.error {
-      background: #7f1d1d;
-      border-color: #ef4444;
-      color: #fecaca;
-    }
+    .sync-pill.live { background: #14532d; border-color: #22c55e; color: #bbf7d0; }
+    .sync-pill.syncing { background: #78350f; border-color: #f59e0b; color: #fef3c7; }
+    .sync-pill.error { background: #7f1d1d; border-color: #ef4444; color: #fecaca; }
 
     .btn-sync-now {
       background: #1e293b;
@@ -138,17 +112,11 @@
       cursor: pointer;
     }
 
-    .btn-sync-now:active {
-      transform: scale(0.96);
-    }
-
-    /* Role Switcher Bar */
     .role-nav-wrap {
       background: #1e293b;
       padding: 8px 12px;
       border-bottom: 1px solid #334155;
     }
-
     .role-nav {
       max-width: 1120px;
       margin: 0 auto;
@@ -156,7 +124,6 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
-
     .role-tab {
       border: 1px solid #334155;
       background: #0f172a;
@@ -167,16 +134,13 @@
       font-weight: 700;
       cursor: pointer;
       text-align: center;
-      transition: background 0.15s ease, color 0.15s ease;
     }
-
     .role-tab.active {
       background: #2563eb;
       border-color: #60a5fa;
       color: #ffffff;
     }
 
-    /* Main Content Container */
     .container {
       max-width: 1120px;
       margin: 0 auto;
@@ -201,7 +165,6 @@
       margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
-
     .card-header {
       display: flex;
       flex-wrap: wrap;
@@ -212,48 +175,27 @@
       padding-bottom: 10px;
       border-bottom: 1px solid #e2e8f0;
     }
+    .card-title { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--text); }
 
-    .card-title {
-      margin: 0;
-      font-size: 16.5px;
-      font-weight: 800;
-      color: var(--text);
+    .login-logo-box {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .login-logo-box img {
+      max-height: 54px;
+      width: auto;
+      object-fit: contain;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     @media (max-width: 720px) {
-      .grid-2, .grid-3 {
-        grid-template-columns: 1fr;
-      }
-      .role-tab {
-        font-size: 11.5px;
-        padding: 8px 4px;
-      }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .role-tab { font-size: 11.5px; padding: 8px 4px; }
     }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    label {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #334155;
-    }
-
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 12.5px; font-weight: 700; color: #334155; }
     input, select, textarea {
       width: 100%;
       padding: 10px 12px;
@@ -264,23 +206,14 @@
       background: #ffffff;
       font-family: inherit;
     }
-
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: #2563eb;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
 
-    .pass-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .pass-wrap input {
-      padding-right: 44px;
-    }
-
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-wrap input { padding-right: 44px; }
     .pass-toggle {
       position: absolute;
       right: 8px;
@@ -292,7 +225,6 @@
       color: #475569;
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -305,59 +237,16 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-wa { background: #15803d; color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-outline { background: #fff; color: #1e293b; border: 1px solid #94a3b8; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
+    .btn-block { width: 100%; }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-success {
-      background: #16a34a;
-      color: #ffffff;
-    }
-
-    .btn-wa {
-      background: #15803d;
-      color: #ffffff;
-    }
-
-    .btn-danger {
-      background: #dc2626;
-      color: #ffffff;
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: #1e293b;
-      border: 1px solid #94a3b8;
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 7px;
-    }
-
-    .btn-block {
-      width: 100%;
-    }
-
-    /* Admin Sub-tabs */
-    .sub-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
     .sub-tab {
       padding: 8px 13px;
       border-radius: 8px;
@@ -368,14 +257,8 @@
       font-size: 13px;
       cursor: pointer;
     }
+    .sub-tab.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
 
-    .sub-tab.active {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
-    }
-
-    /* User Banner */
     .user-banner {
       display: flex;
       flex-wrap: wrap;
@@ -388,14 +271,8 @@
       padding: 10px 14px;
       margin-bottom: 14px;
     }
+    .user-banner-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 
-    .user-banner-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    /* Filter Row & Chips */
     .filter-row {
       display: flex;
       flex-wrap: wrap;
@@ -407,38 +284,20 @@
       border: 1px solid #e2e8f0;
       margin-bottom: 12px;
     }
-
-    .chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 10px;
-    }
-
+    .chip-group { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
     .chip {
       padding: 6px 11px;
       border-radius: 999px;
       border: 1px solid #cbd5e1;
-      background: #ffffff;
+      background: #fff;
       font-size: 12px;
       font-weight: 700;
       color: #334155;
       cursor: pointer;
     }
+    .chip.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
 
-    .chip.active {
-      background: #1e3a8a;
-      color: #ffffff;
-      border-color: #1e3a8a;
-    }
-
-    /* Visit Cards */
-    .visit-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    .visit-list { display: flex; flex-direction: column; gap: 12px; }
     .visit-card {
       border: 1px solid #cbd5e1;
       border-left: 5px solid #2563eb;
@@ -446,7 +305,6 @@
       padding: 13px;
       background: #ffffff;
     }
-
     .visit-card.status-Pending-Vehicle { border-left-color: #d97706; }
     .visit-card.status-Vehicle-Assigned { border-left-color: #2563eb; }
     .visit-card.status-Dispatched { border-left-color: #7c3aed; }
@@ -461,7 +319,6 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-
     .badge {
       display: inline-block;
       padding: 3px 9px;
@@ -469,7 +326,6 @@
       font-size: 11.5px;
       font-weight: 800;
     }
-
     .badge-pending { background: var(--warn-bg); color: var(--warn); }
     .badge-assigned { background: var(--info-bg); color: var(--info); }
     .badge-dispatched { background: var(--purple-bg); color: var(--purple); }
@@ -497,14 +353,12 @@
       margin-top: 8px;
     }
 
-    /* Management KPI Cards */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 10px;
       margin-bottom: 14px;
     }
-
     .kpi-box {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -512,45 +366,14 @@
       padding: 11px;
       text-align: center;
     }
+    .kpi-num { font-size: 22px; font-weight: 800; color: #0f172a; }
+    .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #475569; }
 
-    .kpi-num {
-      font-size: 22px;
-      font-weight: 800;
-      color: #0f172a;
-    }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+    th { background: #f1f5f9; font-weight: 800; color: #1e293b; }
 
-    .kpi-lbl {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #475569;
-    }
-
-    /* Tables */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 9px 10px;
-      border-bottom: 1px solid #e2e8f0;
-      white-space: nowrap;
-    }
-
-    th {
-      background: #f1f5f9;
-      font-weight: 800;
-      color: #1e293b;
-    }
-
-    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 74px;
@@ -563,25 +386,12 @@
       font-size: 13px;
       font-weight: 700;
       z-index: 9999;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
       max-width: 92vw;
       text-align: center;
       display: none;
     }
 
-    /* Custom Inline Confirmation Bar */
-    .confirm-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #fef2f2;
-      border: 1px solid #fca5a5;
-      padding: 4px 8px;
-      border-radius: 7px;
-      font-size: 12px;
-    }
-
-    /* Mobile Bottom Quick Switcher */
     .mobile-bottom-bar {
       position: fixed;
       bottom: 0;
@@ -594,7 +404,6 @@
       padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
       z-index: 45;
     }
-
     .mob-btn {
       background: none;
       border: none;
@@ -608,48 +417,49 @@
       align-items: center;
       gap: 2px;
     }
+    .mob-btn.active { color: #60a5fa; }
 
-    .mob-btn.active {
-      color: #60a5fa;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .login-box {
-      max-width: 430px;
-      margin: 16px auto;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 12.5px;
-    }
+    .print-header { display: none; }
+    .hidden { display: none !important; }
+    .login-box { max-width: 430px; margin: 16px auto; }
+    .muted { color: var(--muted); font-size: 12.5px; }
 
     @media print {
-      .topbar, .role-nav-wrap, .mobile-bottom-bar, .no-print {
-        display: none !important;
+      .topbar, .role-nav-wrap, .mobile-bottom-bar, .no-print, .user-banner { display: none !important; }
+      body { background: #fff; }
+      .print-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
       }
-      body {
-        background: #ffffff;
-      }
-      .card, .visit-card {
-        box-shadow: none;
-        border: 1px solid #999999;
-        break-inside: avoid;
-      }
+      .print-header img { max-height: 52px; width: auto; }
+      .card, .visit-card { box-shadow: none; border: 1px solid #999; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Printable Letterhead -->
+  <div class="print-header">
+    <div>
+      <div style="font-size:18px; font-weight:800;">HELPING HUMAN INFRATECH PVT. LTD.</div>
+      <div style="font-size:13px; color:#334155;">Magadh Vatika Project • Ashiyana Branch, Patna — Site Visit & Dispatch Sheet</div>
+    </div>
+    <img src="logo.png" alt="Helping Human Infratech Logo" onerror="this.style.display='none'" />
+  </div>
+
   <!-- Top Header -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-title">🏢 MAGADH VATIKA — Site Visit Portal</span>
-        <span class="brand-sub">Helping Human Infratech Pvt. Ltd. • Ashiyana Branch, Patna</span>
+      <div class="brand-wrap">
+        <img src="logo.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <div class="brand">
+          <span class="brand-title">MAGADH VATIKA — Site Visit Portal</span>
+          <span class="brand-sub">Helping Human Infratech Pvt. Ltd. • Ashiyana Branch, Patna</span>
+        </div>
       </div>
       <div class="sync-bar">
         <button type="button" id="syncPill" class="sync-pill syncing" onclick="forcePushAndVerify()">⏳ Connecting...</button>
@@ -658,7 +468,6 @@
     </div>
   </header>
 
-  <!-- Role Navigation Bar -->
   <nav class="role-nav-wrap">
     <div class="role-nav">
       <button type="button" class="role-tab active" data-role="associate" onclick="switchRole('associate')">👤 Associate</button>
@@ -670,9 +479,8 @@
 
   <main class="container">
 
-    <!-- Firebase Rules Locked Alert Banner -->
     <div id="firebaseRulesAlert" class="alert-banner hidden">
-      <strong>⚠️ Firebase Database Rules Locked (PERMISSION_DENIED):</strong><br />
+      <strong>⚠️ Firebase Database Rules Locked (Permission Denied):</strong><br/>
       Aapke Firebase Realtime Database ke <strong>Rules</strong> abhi <code>false</code> hain, isliye cloud sync ruka hua hai.
       Firebase Console → <strong>Realtime Database → Rules</strong> me jaakar <code>".read": true, ".write": true</code> karke <strong>Publish</strong> dabayein.
     </div>
@@ -680,9 +488,8 @@
     <!-- ==================== 1. ASSOCIATE PANEL ==================== -->
     <section id="panel-associate">
       <div id="assoc-login-card" class="card login-box">
-        <div class="card-header">
-          <h2 class="card-title">👤 Associate Login</h2>
-        </div>
+        <div class="login-logo-box"><img src="logo.png" alt="Helping Human Logo" onerror="this.style.display='none'" /></div>
+        <div class="card-header"><h2 class="card-title">👤 Associate Login</h2></div>
         <form onsubmit="handleAssociateLogin(event)">
           <div class="form-group" style="margin-bottom:12px;">
             <label>Associate Username / ID</label>
@@ -711,7 +518,6 @@
           </div>
         </div>
 
-        <!-- Associate Free-Text Self Password Change -->
         <div id="assocPassBox" class="card hidden" style="border-color:#2563eb;">
           <div class="card-header">
             <h3 class="card-title">🔑 Change My Password (Any Characters Allowed)</h3>
@@ -727,7 +533,7 @@
             </div>
             <div class="form-group">
               <label>New Password (Any Text / Numbers / Symbols)</label>
-              <input type="text" id="assocNewPass" placeholder="Type any password" required />
+              <input type="text" id="assocNewPass" placeholder="Type new password" required />
             </div>
             <div class="form-group" style="justify-content:flex-end;">
               <button type="submit" class="btn btn-success">Update Password</button>
@@ -735,11 +541,8 @@
           </form>
         </div>
 
-        <!-- Book New Site Visit -->
         <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">📅 Book New Client Site Visit</h2>
-          </div>
+          <div class="card-header"><h2 class="card-title">📅 Book New Client Site Visit</h2></div>
           <form onsubmit="submitSiteVisit(event)">
             <div class="grid-3" style="margin-bottom:12px;">
               <div class="form-group">
@@ -778,7 +581,7 @@
               </div>
               <div class="form-group">
                 <label>Client Requirement / Remarks</label>
-                <input type="text" id="visitRemarks" placeholder="e.g. 1200 sqft residential plot, family visit" />
+                <input type="text" id="visitRemarks" placeholder="e.g. 1200 sqft plot, family visit" />
               </div>
             </div>
 
@@ -786,7 +589,6 @@
           </form>
         </div>
 
-        <!-- My Booked Visits (Default Today + Custom Range) -->
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">📋 My Booked Visits</h2>
@@ -823,9 +625,8 @@
     <!-- ==================== 2. RECEPTIONIST PANEL ==================== -->
     <section id="panel-reception" class="hidden">
       <div id="recep-login-card" class="card login-box">
-        <div class="card-header">
-          <h2 class="card-title">🚗 Receptionist Login (Vehicle & Dispatch)</h2>
-        </div>
+        <div class="login-logo-box"><img src="logo.png" alt="Helping Human Logo" onerror="this.style.display='none'" /></div>
+        <div class="card-header"><h2 class="card-title">🚗 Receptionist Login (Vehicle & Dispatch)</h2></div>
         <form onsubmit="handleReceptionLogin(event)">
           <div class="form-group" style="margin-bottom:12px;">
             <label>Receptionist ID</label>
@@ -855,7 +656,6 @@
           </div>
         </div>
 
-        <!-- Receptionist Free-Text Self Password Change -->
         <div id="recepPassBox" class="card hidden" style="border-color:#2563eb;">
           <div class="card-header">
             <h3 class="card-title">🔑 Change Receptionist Password</h3>
@@ -871,7 +671,7 @@
             </div>
             <div class="form-group">
               <label>New Password (Any Text / Numbers / Symbols)</label>
-              <input type="text" id="recepNewPass" placeholder="Type any password" required />
+              <input type="text" id="recepNewPass" placeholder="Type new password" required />
             </div>
             <div class="form-group" style="justify-content:flex-end;">
               <button type="submit" class="btn btn-success">Update Password</button>
@@ -926,9 +726,8 @@
     <!-- ==================== 3. MANAGEMENT PANEL ==================== -->
     <section id="panel-management" class="hidden">
       <div id="mgmt-login-card" class="card login-box">
-        <div class="card-header">
-          <h2 class="card-title">📊 Management Login</h2>
-        </div>
+        <div class="login-logo-box"><img src="logo.png" alt="Helping Human Logo" onerror="this.style.display='none'" /></div>
+        <div class="card-header"><h2 class="card-title">📊 Management Login</h2></div>
         <form onsubmit="handleMgmtLogin(event)">
           <div class="form-group" style="margin-bottom:12px;">
             <label>Management Username / ID</label>
@@ -959,7 +758,6 @@
           </div>
         </div>
 
-        <!-- Management Free-Text Self Password Change -->
         <div id="mgmtPassBox" class="card hidden" style="border-color:#2563eb;">
           <div class="card-header">
             <h3 class="card-title">🔑 Change Management Password</h3>
@@ -975,7 +773,7 @@
             </div>
             <div class="form-group">
               <label>New Password (Any Text / Numbers / Symbols)</label>
-              <input type="text" id="mgmtNewPass" placeholder="Type any password" required />
+              <input type="text" id="mgmtNewPass" placeholder="Type new password" required />
             </div>
             <div class="form-group" style="justify-content:flex-end;">
               <button type="submit" class="btn btn-success">Update Password</button>
@@ -1043,9 +841,8 @@
     <!-- ==================== 4. MAIN ADMIN PANEL ==================== -->
     <section id="panel-admin" class="hidden">
       <div id="admin-login-card" class="card login-box">
-        <div class="card-header">
-          <h2 class="card-title">🛡️ Main Admin Login</h2>
-        </div>
+        <div class="login-logo-box"><img src="logo.png" alt="Helping Human Logo" onerror="this.style.display='none'" /></div>
+        <div class="card-header"><h2 class="card-title">🛡️ Main Admin Login</h2></div>
         <form onsubmit="handleAdminLogin(event)">
           <div class="form-group" style="margin-bottom:14px;">
             <label>Admin Master Password</label>
@@ -1076,7 +873,6 @@
           <button type="button" class="sub-tab" id="adminTab-team" onclick="switchAdminTab('team')">3. Manage Team & Passwords</button>
         </div>
 
-        <!-- Admin Tab 1: All Visits -->
         <div id="admin-sec-visits" class="card">
           <div class="card-header">
             <h2 class="card-title">📋 Master Site Visit Register</h2>
@@ -1113,7 +909,6 @@
           <div id="adminVisitsContainer" class="visit-list"></div>
         </div>
 
-        <!-- Admin Tab 2: Manage Projects -->
         <div id="admin-sec-projects" class="card hidden">
           <div class="card-header">
             <h2 class="card-title">🏗️ Manage Projects (Live Dropdown for Team)</h2>
@@ -1148,9 +943,7 @@
           </div>
         </div>
 
-        <!-- Admin Tab 3: Manage Team & Passwords -->
         <div id="admin-sec-team" class="hidden">
-          <!-- Main Admin Self Password Card -->
           <div class="card" style="border-color:#1e3a8a;">
             <div class="card-header">
               <h2 class="card-title">🔐 Main Admin Master Password</h2>
@@ -1167,7 +960,6 @@
             </form>
           </div>
 
-          <!-- Create Associate or Management Login -->
           <div class="card">
             <div class="card-header">
               <h2 class="card-title">➕ Create New Associate / Management Login</h2>
@@ -1204,24 +996,6 @@
             </form>
           </div>
 
-          <!-- Inline Password Editor Modal/Card for Team Members -->
-          <div id="adminEditPassModal" class="card hidden" style="border-color:#2563eb; background:#eff6ff;">
-            <div class="card-header">
-              <h3 class="card-title" id="adminEditPassTitle">✏️ Set New Password</h3>
-              <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminEditPassBox()">✕</button>
-            </div>
-            <form onsubmit="submitAdminEditTeamPass(event)" class="grid-2">
-              <div class="form-group">
-                <label>New Password (Any Text / Numbers / Symbols)</label>
-                <input type="text" id="adminEditPassInput" placeholder="Type new password" required />
-              </div>
-              <div class="form-group" style="justify-content:flex-end;">
-                <button type="submit" class="btn btn-primary">Save Password</button>
-              </div>
-            </form>
-          </div>
-
-          <!-- All Team Credentials & Visible Passwords Table -->
           <div class="card">
             <div class="card-header">
               <h2 class="card-title">🔑 All Team IDs & Live Passwords (Visible to Admin)</h2>
@@ -1248,7 +1022,6 @@
 
   </main>
 
-  <!-- Mobile Bottom Quick Switcher -->
   <div class="mobile-bottom-bar">
     <button type="button" class="mob-btn active" data-role="associate" onclick="switchRole('associate')"><span>👤</span><span>Associate</span></button>
     <button type="button" class="mob-btn" data-role="reception" onclick="switchRole('reception')"><span>🚗</span><span>Reception</span></button>
@@ -1259,16 +1032,24 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // ==================== FIREBASE REALTIME DATABASE CONFIG ====================
+    // ==================== OFFICIAL FIREBASE SDK INITIALIZATION ====================
     const firebaseConfig = {
       databaseURL: "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app"
     };
 
-    let firebaseDbRef = null;
-    let firebaseConnected = false;
-    let initialRemoteLoaded = false;
+    let dbRef = null;
+    try {
+      if (window.firebase && !firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      if (window.firebase) {
+        dbRef = firebase.database().ref("magadh_vatika_portal");
+      }
+    } catch (initErr) {
+      console.error("Firebase init error:", initErr);
+    }
 
-    const LOCAL_STORAGE_KEY = "magadh_vatika_portal_sdk_v1";
+    const LOCAL_STORAGE_KEY = "magadh_vatika_portal_v4_cache";
 
     function getDefaultState() {
       return {
@@ -1299,13 +1080,8 @@
     let loggedInMgmt = null;
     let loggedInAdmin = false;
 
-    // 10-second dirty lock per visit so incoming WebSocket snapshots never overwrite active edits
     const localVisitEditTimestamps = {};
-    let pendingDeleteVisitId = null;
-    let pendingDeleteProjectId = null;
-    let pendingDeleteUserId = null;
-    let editingPassTarget = null;
-
+    let isWritingToFirebase = false;
     let assocPreset = "today";
     let recepPreset = "today";
     let mgmtPreset = "today";
@@ -1323,24 +1099,21 @@
     function formatDisplayDate(iso) {
       if (!iso) return "—";
       const parts = iso.split("-");
-      if (parts.length !== 3) return iso;
-      return `${parts[2]}-${parts[1]}-${parts[0]}`;
+      return parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : iso;
     }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
+      if (!t) return;
       t.textContent = msg;
       t.style.display = "block";
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        t.style.display = "none";
-      }, 3400);
+      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 3400);
     }
 
     function togglePassVis(inputId) {
       const inp = document.getElementById(inputId);
-      if (!inp) return;
-      inp.type = inp.type === "password" ? "text" : "password";
+      if (inp) inp.type = inp.type === "password" ? "text" : "password";
     }
 
     function toggleSelfPassBox(boxId) {
@@ -1353,26 +1126,6 @@
       if (!pill) return;
       pill.className = "sync-pill " + mode;
       pill.textContent = label;
-    }
-
-    // ==================== LOCAL CACHE & NORMALIZATION ====================
-    function loadFromLocalCache() {
-      try {
-        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-        if (raw) {
-          appState = normalizeState(JSON.parse(raw));
-        }
-      } catch (e) {
-        console.warn("Local cache read error:", e);
-      }
-    }
-
-    function saveToLocalCache() {
-      try {
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        console.warn("Local cache write error:", e);
-      }
     }
 
     function normalizeState(data) {
@@ -1390,188 +1143,205 @@
       };
     }
 
-    // ==================== OFFICIAL FIREBASE WEBSOCKET REALTIME SYNC ====================
-    function initFirebaseRealtime() {
+    function loadFromLocalCache() {
       try {
-        if (typeof firebase === "undefined") {
-          setSyncStatus("error", "⚠️ Offline Mode");
-          return;
-        }
-        if (!firebase.apps.length) {
-          firebase.initializeApp(firebaseConfig);
-        }
-        const db = firebase.database();
-        firebaseDbRef = db.ref("magadh_vatika_portal");
-
-        // Monitor live WebSocket connection status
-        db.ref(".info/connected").on("value", (snap) => {
-          firebaseConnected = snap.val() === true;
-          if (firebaseConnected) {
-            setSyncStatus("live", "☁️ Live Sync");
-          } else {
-            setSyncStatus("syncing", "⏳ Connecting...");
-          }
-        });
-
-        // Real-time push listener (fires ONLY when database changes — never freezes UI)
-        firebaseDbRef.on(
-          "value",
-          (snapshot) => {
-            document.getElementById("firebaseRulesAlert").classList.add("hidden");
-            setSyncStatus("live", "☁️ Live Sync");
-            const val = snapshot.val();
-
-            if (!val) {
-              // Empty database node -> initialize with clean production defaults
-              initialRemoteLoaded = true;
-              pushStateToFirebase(false);
-              return;
-            }
-
-            const normalizedRemote = normalizeState(val);
-            const now = Date.now();
-            const localVisitMap = new Map(appState.visits.map((v) => [v.id, v]));
-
-            // Protect any visit edited locally within the last 10 seconds
-            normalizedRemote.visits = normalizedRemote.visits.map((rv) => {
-              const editedAt = localVisitEditTimestamps[rv.id];
-              if (editedAt && now - editedAt < 10000 && localVisitMap.has(rv.id)) {
-                return localVisitMap.get(rv.id);
-              }
-              return rv;
-            });
-
-            appState = normalizedRemote;
-            initialRemoteLoaded = true;
-            saveToLocalCache();
-            refreshAllDropdowns();
-            refreshActiveView(false);
-          },
-          (error) => {
-            console.error("Firebase Realtime Sync Error:", error);
-            if (error && (error.code === "PERMISSION_DENIED" || String(error.message).includes("permission_denied"))) {
-              setSyncStatus("error", "🔒 Rules Locked");
-              document.getElementById("firebaseRulesAlert").classList.remove("hidden");
-              showToast("🔒 Firebase Rules locked! Set .read & .write to true in Firebase Console.");
-            } else {
-              setSyncStatus("error", "⚠️ Sync Error");
-              showToast("⚠️ Firebase sync error: " + (error.message || "Check connection"));
-            }
-          }
-        );
-      } catch (err) {
-        console.error("Firebase init failed:", err);
-        setSyncStatus("error", "⚠️ Sync Error");
-      }
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (raw) appState = normalizeState(JSON.parse(raw));
+      } catch (e) {}
     }
 
-    function pushStateToFirebase(showFeedback = false) {
-      appState.updatedAt = Date.now();
-      saveToLocalCache();
+    function saveToLocalCache() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
 
-      if (!firebaseDbRef) {
-        if (showFeedback) showToast("⚠️ Saved locally (Firebase SDK not ready).");
+    // ==================== REAL-TIME FIREBASE WEBSOCKET LISTENER ====================
+    function startFirebaseRealtimeListener() {
+      if (!dbRef) {
+        setSyncStatus("error", "⚠️ SDK Offline");
         return;
       }
 
-      firebaseDbRef
-        .set(appState)
+      // Monitor connection status
+      firebase.database().ref(".info/connected").on("value", (snap) => {
+        if (snap.val() === true) {
+          setSyncStatus("live", "☁️ Live Sync");
+        } else {
+          setSyncStatus("syncing", "⏳ Reconnecting...");
+        }
+      });
+
+      // Real-time data listener (fires ONLY when database changes — zero polling freeze)
+      dbRef.on("value", (snapshot) => {
+        document.getElementById("firebaseRulesAlert").classList.add("hidden");
+        setSyncStatus("live", "☁️ Live Sync");
+
+        const val = snapshot.val();
+        if (!val) {
+          // Initialize empty Firebase node cleanly
+          saveStateToFirebase(false);
+          return;
+        }
+
+        const incoming = normalizeState(val);
+        const now = Date.now();
+        const localMap = new Map(appState.visits.map(v => [v.id, v]));
+
+        incoming.visits = incoming.visits.map(rv => {
+          const editedAt = localVisitEditTimestamps[rv.id];
+          if (editedAt && (now - editedAt < 10000) && localMap.has(rv.id)) {
+            return localMap.get(rv.id);
+          }
+          return rv;
+        });
+
+        appState = incoming;
+        saveToLocalCache();
+        refreshAllDropdowns();
+        refreshActiveView(false);
+      }, (error) => {
+        console.error("Firebase onValue error:", error);
+        if (error && String(error.message).toLowerCase().includes("permission")) {
+          document.getElementById("firebaseRulesAlert").classList.remove("hidden");
+          setSyncStatus("error", "🔒 Rules Locked");
+        } else {
+          setSyncStatus("error", "⚠️ Sync Error");
+        }
+      });
+    }
+
+    function saveStateToFirebase(showConfirmToast = false) {
+      appState.updatedAt = Date.now();
+      saveToLocalCache();
+
+      if (!dbRef) {
+        if (showConfirmToast) showToast("⚠️ Saved locally (Firebase SDK not loaded).");
+        return;
+      }
+
+      isWritingToFirebase = true;
+      setSyncStatus("syncing", "⏳ Saving...");
+
+      dbRef.set(appState)
         .then(() => {
+          isWritingToFirebase = false;
           document.getElementById("firebaseRulesAlert").classList.add("hidden");
           setSyncStatus("live", "☁️ Live Sync");
-          if (showFeedback) {
-            const tStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-            showToast(`☁️ Live Synced with Firebase at ${tStr}`);
-          }
+          if (showConfirmToast) showToast("☁️ Synced with Firebase Cloud!");
         })
         .catch((err) => {
-          console.error("Firebase write error:", err);
-          if (err && (err.code === "PERMISSION_DENIED" || String(err.message).includes("permission_denied"))) {
-            setSyncStatus("error", "🔒 Rules Locked");
+          isWritingToFirebase = false;
+          console.error("Firebase set error:", err);
+          if (err && String(err.message).toLowerCase().includes("permission")) {
             document.getElementById("firebaseRulesAlert").classList.remove("hidden");
-            showToast("🔒 Permission Denied: Publish .read: true & .write: true in Firebase Rules.");
+            setSyncStatus("error", "🔒 Rules Locked");
+            showToast("🔒 Firebase Rules Locked! Enable .read & .write = true in Firebase Console.");
           } else {
-            setSyncStatus("error", "⚠️ Sync Retry");
-            if (showFeedback) showToast("⚠️ Cloud write error: " + err.message);
+            setSyncStatus("error", "⚠️ Retry Sync");
+            if (showConfirmToast) showToast("⚠️ Sync failed: " + err.message);
           }
         });
     }
 
     function forcePushAndVerify() {
+      if (!dbRef) {
+        showToast("⚠️ Firebase not connected. Check internet connection.");
+        return;
+      }
       setSyncStatus("syncing", "⏳ Syncing...");
-      pushStateToFirebase(true);
+      dbRef.once("value")
+        .then((snap) => {
+          document.getElementById("firebaseRulesAlert").classList.add("hidden");
+          if (!snap.exists()) {
+            saveStateToFirebase(true);
+          } else {
+            const incoming = normalizeState(snap.val());
+            appState = incoming;
+            saveToLocalCache();
+            refreshAllDropdowns();
+            refreshActiveView(true);
+            setSyncStatus("live", "☁️ Live Sync");
+            showToast("☁️ Connected & Synced with Firebase!");
+          }
+        })
+        .catch((err) => {
+          if (err && String(err.message).toLowerCase().includes("permission")) {
+            document.getElementById("firebaseRulesAlert").classList.remove("hidden");
+            setSyncStatus("error", "🔒 Rules Locked");
+            showToast("🔒 Firebase Rules are false! Set .read & .write to true.");
+          } else {
+            setSyncStatus("error", "⚠️ Offline");
+            showToast("⚠️ Connection failed: " + err.message);
+          }
+        });
     }
 
-    // ==================== ROLE SWITCHING ====================
+    // ==================== ROLE NAVIGATION ====================
     function switchRole(role) {
       currentRole = role;
-      ["associate", "reception", "management", "admin"].forEach((r) => {
+      ["associate", "reception", "management", "admin"].forEach(r => {
         const sec = document.getElementById("panel-" + r);
         if (sec) sec.classList.toggle("hidden", r !== role);
       });
-      document.querySelectorAll(".role-tab, .mob-btn").forEach((btn) => {
+      document.querySelectorAll(".role-tab, .mob-btn").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-role") === role);
       });
       refreshActiveView(true);
     }
 
     function refreshActiveView(forceFullRender = false) {
-      if (currentRole === "associate" && loggedInAssoc) {
-        renderAssociateVisits();
-      } else if (currentRole === "reception" && loggedInRecep) {
-        renderReceptionVisits(forceFullRender);
-      } else if (currentRole === "management" && loggedInMgmt) {
-        renderManagementDashboard();
-      } else if (currentRole === "admin" && loggedInAdmin) {
+      if (currentRole === "associate" && loggedInAssoc) renderAssociateVisits();
+      else if (currentRole === "reception" && loggedInRecep) renderReceptionVisits(forceFullRender);
+      else if (currentRole === "management" && loggedInMgmt) renderManagementDashboard();
+      else if (currentRole === "admin" && loggedInAdmin) {
         renderAdminVisits(forceFullRender);
         renderAdminProjectsTable();
         renderAdminTeamTable();
       }
     }
 
-    // ==================== POPULATE DROPDOWNS ====================
     function refreshAllDropdowns() {
-      const activeProjects = appState.projects.filter((p) => p.active !== false);
+      const activeProjects = appState.projects.filter(p => p.active !== false);
       const allProjects = appState.projects;
 
       const visitProjSel = document.getElementById("visitProject");
       if (visitProjSel) {
         const prev = visitProjSel.value;
-        visitProjSel.innerHTML = activeProjects
-          .map((p) => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}${p.location ? " (" + escapeHtml(p.location) + ")" : ""}</option>`)
-          .join("");
-        if (prev && activeProjects.some((p) => p.name === prev)) visitProjSel.value = prev;
+        visitProjSel.innerHTML = activeProjects.map(p =>
+          `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}${p.location ? " (" + escapeHtml(p.location) + ")" : ""}</option>`
+        ).join("");
+        if (prev && activeProjects.some(p => p.name === prev)) visitProjSel.value = prev;
       }
 
-      ["assocProjectFilter", "recepProjectFilter", "mgmtProjectFilter", "adminProjectFilter"].forEach((id) => {
+      ["assocProjectFilter", "recepProjectFilter", "mgmtProjectFilter", "adminProjectFilter"].forEach(id => {
         const sel = document.getElementById(id);
         if (!sel) return;
         const prev = sel.value || "ALL";
-        sel.innerHTML =
-          `<option value="ALL">All Projects</option>` +
-          allProjects.map((p) => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`).join("");
+        sel.innerHTML = `<option value="ALL">All Projects</option>` + allProjects.map(p =>
+          `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`
+        ).join("");
         sel.value = prev;
       });
 
       const mgmtAssocSel = document.getElementById("mgmtAssocFilter");
       if (mgmtAssocSel) {
         const prev = mgmtAssocSel.value || "ALL";
-        const associates = appState.users.filter((u) => u.role === "associate");
-        mgmtAssocSel.innerHTML =
-          `<option value="ALL">All Associates</option>` +
-          associates.map((a) => `<option value="${escapeHtml(a.username)}">${escapeHtml(a.name)} (${escapeHtml(a.username)})</option>`).join("");
+        const associates = appState.users.filter(u => u.role === "associate");
+        mgmtAssocSel.innerHTML = `<option value="ALL">All Associates</option>` + associates.map(a =>
+          `<option value="${escapeHtml(a.username)}">${escapeHtml(a.name)} (${escapeHtml(a.username)})</option>`
+        ).join("");
         mgmtAssocSel.value = prev;
       }
     }
 
-    // ==================== 1. ASSOCIATE PANEL ====================
+    // ==================== 1. ASSOCIATE ====================
     function handleAssociateLogin(e) {
       e.preventDefault();
       const uname = document.getElementById("assocLoginUser").value.trim().toLowerCase();
       const pass = document.getElementById("assocLoginPass").value;
-
       const found = appState.users.find(
-        (u) => u.role === "associate" && u.username.toLowerCase() === uname && u.password === pass
+        u => u.role === "associate" && u.username.toLowerCase() === uname && u.password === pass
       );
       if (!found) {
         showToast("❌ Invalid Associate Username or Password!");
@@ -1613,7 +1383,7 @@
 
       appState.visits.unshift(newVisit);
       localVisitEditTimestamps[newVisit.id] = Date.now();
-      pushStateToFirebase(false);
+      saveStateToFirebase(false);
 
       document.getElementById("visitClientName").value = "";
       document.getElementById("visitClientPhone").value = "";
@@ -1627,7 +1397,7 @@
 
     function setAssocDatePreset(preset) {
       assocPreset = preset;
-      ["today", "tomorrow", "week", "all"].forEach((p) => {
+      ["today", "tomorrow", "week", "all"].forEach(p => {
         const el = document.getElementById("assocChip-" + p);
         if (el) el.classList.toggle("active", p === preset);
       });
@@ -1644,7 +1414,7 @@
       } else if (preset === "week") {
         document.getElementById("assocFromDate").value = today;
         document.getElementById("assocToDate").value = weekEnd;
-      } else if (preset === "all") {
+      } else {
         document.getElementById("assocFromDate").value = "";
         document.getElementById("assocToDate").value = "";
       }
@@ -1653,7 +1423,7 @@
 
     function onAssocCustomRange() {
       assocPreset = "custom";
-      ["today", "tomorrow", "week", "all"].forEach((p) => {
+      ["today", "tomorrow", "week", "all"].forEach(p => {
         const el = document.getElementById("assocChip-" + p);
         if (el) el.classList.remove("active");
       });
@@ -1661,11 +1431,11 @@
     }
 
     function updateAssociateLeadOutcome(visitId, outcome) {
-      const idx = appState.visits.findIndex((v) => v.id === visitId);
+      const idx = appState.visits.findIndex(v => v.id === visitId);
       if (idx === -1) return;
       appState.visits[idx].leadOutcome = outcome;
       localVisitEditTimestamps[visitId] = Date.now();
-      pushStateToFirebase(false);
+      saveStateToFirebase(false);
       showToast(`✅ Lead status updated to "${outcome}"`);
     }
 
@@ -1675,7 +1445,7 @@
       const toD = document.getElementById("assocToDate").value;
       const projF = document.getElementById("assocProjectFilter").value || "ALL";
 
-      const myVisits = appState.visits.filter((v) => {
+      const myVisits = appState.visits.filter(v => {
         if (v.associateUsername.toLowerCase() !== loggedInAssoc.username.toLowerCase()) return false;
         if (fromD && v.visitDate < fromD) return false;
         if (toD && v.visitDate > toD) return false;
@@ -1691,9 +1461,7 @@
         return;
       }
 
-      container.innerHTML = myVisits
-        .map(
-          (v) => `
+      container.innerHTML = myVisits.map(v => `
         <div class="visit-card status-${v.dispatchStatus.replace(/\s+/g, "-")}">
           <div class="visit-top">
             <div>
@@ -1710,18 +1478,16 @@
             <div><strong>🚘 Vehicle Assigned:</strong> ${v.vehicleAssigned ? escapeHtml(v.vehicleAssigned) : "<span style='color:#b45309;'>Awaiting Reception</span>"}</div>
             <div><strong>📝 Driver / Desk Note:</strong> ${v.receptionNote ? escapeHtml(v.receptionNote) : "—"}</div>
           </div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+          <div style="display:flex; align-items:center; gap:6px;">
             <label style="white-space:nowrap;">Lead Update:</label>
-            <select onchange="updateAssociateLeadOutcome('${v.id}', this.value)" style="padding:6px 9px; font-size:13px; max-width:260px;">
-              ${["Scheduled", "Site Visited - Follow Up", "Hot Lead", "Token / Plot Booked", "Not Interested"]
-                .map((opt) => `<option value="${opt}" ${v.leadOutcome === opt ? "selected" : ""}>${opt}</option>`)
-                .join("")}
+            <select onchange="updateAssociateLeadOutcome('${v.id}', this.value)" style="padding:6px 9px; font-size:13px;">
+              ${["Scheduled", "Site Visited - Follow Up", "Hot Lead", "Token / Plot Booked", "Not Interested"].map(opt =>
+                `<option value="${opt}" ${v.leadOutcome === opt ? "selected" : ""}>${opt}</option>`
+              ).join("")}
             </select>
           </div>
         </div>
-      `
-        )
-        .join("");
+      `).join("");
     }
 
     // ==================== 2. RECEPTIONIST PANEL ====================
@@ -1745,7 +1511,7 @@
 
     function setRecepDatePreset(preset) {
       recepPreset = preset;
-      ["today", "tomorrow", "pending", "all"].forEach((p) => {
+      ["today", "tomorrow", "pending", "all"].forEach(p => {
         const el = document.getElementById("recepChip-" + p);
         if (el) el.classList.toggle("active", p === preset);
       });
@@ -1774,7 +1540,7 @@
 
     function onRecepCustomRange() {
       recepPreset = "custom";
-      ["today", "tomorrow", "pending", "all"].forEach((p) => {
+      ["today", "tomorrow", "pending", "all"].forEach(p => {
         const el = document.getElementById("recepChip-" + p);
         if (el) el.classList.remove("active");
       });
@@ -1782,7 +1548,7 @@
     }
 
     function saveVisitDispatch(visitId, prefix, autoPromoteVehicle = false) {
-      const idx = appState.visits.findIndex((v) => v.id === visitId);
+      const idx = appState.visits.findIndex(v => v.id === visitId);
       if (idx === -1) return;
 
       const vehEl = document.getElementById(`${prefix}_veh_${visitId}`);
@@ -1804,13 +1570,10 @@
       appState.visits[idx].updatedBy = prefix === "admin" ? "Main Admin" : appState.receptionist.name;
 
       localVisitEditTimestamps[visitId] = Date.now();
-      pushStateToFirebase(false);
+      saveStateToFirebase(false);
 
-      // In-place visual update so active focus is never interrupted
       const cardEl = document.getElementById(`${prefix}_card_${visitId}`);
-      if (cardEl) {
-        cardEl.className = `visit-card status-${statusVal.replace(/\s+/g, "-")}`;
-      }
+      if (cardEl) cardEl.className = `visit-card status-${statusVal.replace(/\s+/g, "-")}`;
       const badgeEl = document.getElementById(`${prefix}_badge_${visitId}`);
       if (badgeEl) {
         badgeEl.className = `badge ${getStatusBadgeClass(statusVal)}`;
@@ -1821,7 +1584,7 @@
     }
 
     function shareWhatsAppSlip(visitId) {
-      const v = appState.visits.find((item) => item.id === visitId);
+      const v = appState.visits.find(item => item.id === visitId);
       if (!v) return;
       const text =
 `🚗 *MAGADH VATIKA — SITE VISIT DISPATCH SLIP*
@@ -1851,7 +1614,7 @@
       const projF = document.getElementById("recepProjectFilter").value || "ALL";
       const statF = document.getElementById("recepStatusFilter").value || "ALL";
 
-      const list = appState.visits.filter((v) => {
+      const list = appState.visits.filter(v => {
         if (fromD && v.visitDate < fromD) return false;
         if (toD && v.visitDate > toD) return false;
         if (projF !== "ALL" && v.projectName !== projF) return false;
@@ -1867,13 +1630,11 @@
         return;
       }
 
-      container.innerHTML = list.map((v) => buildDispatchCardHtml(v, "recep", false)).join("");
+      container.innerHTML = list.map(v => buildDispatchCardHtml(v, "recep", false)).join("");
     }
 
     function buildDispatchCardHtml(v, prefix, allowDelete) {
       const statuses = ["Pending Vehicle", "Vehicle Assigned", "Dispatched", "Completed", "Cancelled"];
-      const isConfirmingDel = pendingDeleteVisitId === v.id;
-
       return `
         <div id="${prefix}_card_${v.id}" class="visit-card status-${v.dispatchStatus.replace(/\s+/g, "-")}">
           <div class="visit-top">
@@ -1904,7 +1665,7 @@
               <div class="form-group">
                 <label>Dispatch Status</label>
                 <select id="${prefix}_stat_${v.id}" onchange="saveVisitDispatch('${v.id}', '${prefix}', false)">
-                  ${statuses.map((st) => `<option value="${st}" ${v.dispatchStatus === st ? "selected" : ""}>${st}</option>`).join("")}
+                  ${statuses.map(st => `<option value="${st}" ${v.dispatchStatus === st ? "selected" : ""}>${st}</option>`).join("")}
                 </select>
               </div>
               <div class="form-group">
@@ -1914,22 +1675,12 @@
                   onchange="saveVisitDispatch('${v.id}', '${prefix}', false)" />
               </div>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between; align-items:center;">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between;">
               <div style="display:flex; flex-wrap:wrap; gap:6px;">
                 <button type="button" class="btn btn-primary btn-sm" onclick="saveVisitDispatch('${v.id}', '${prefix}', false)">✅ Save Assignment</button>
                 <button type="button" class="btn btn-wa btn-sm" onclick="shareWhatsAppSlip('${v.id}')">📲 WhatsApp Slip</button>
               </div>
-              ${
-                allowDelete
-                  ? isConfirmingDel
-                    ? `<span class="confirm-bar">
-                        <span>Delete?</span>
-                        <button type="button" class="btn btn-danger btn-sm" onclick="confirmDeleteVisit('${v.id}')">Yes</button>
-                        <button type="button" class="btn btn-outline btn-sm" onclick="cancelDeleteVisit()">No</button>
-                      </span>`
-                    : `<button type="button" class="btn btn-danger btn-sm" onclick="askDeleteVisit('${v.id}')">🗑️ Delete</button>`
-                  : ""
-              }
+              ${allowDelete ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteVisit('${v.id}')">🗑️ Delete</button>` : ""}
             </div>
           </div>
         </div>
@@ -1941,9 +1692,8 @@
       e.preventDefault();
       const uname = document.getElementById("mgmtLoginUser").value.trim().toLowerCase();
       const pass = document.getElementById("mgmtLoginPass").value;
-
       const found = appState.users.find(
-        (u) => u.role === "management" && u.username.toLowerCase() === uname && u.password === pass
+        u => u.role === "management" && u.username.toLowerCase() === uname && u.password === pass
       );
       if (!found) {
         showToast("❌ Invalid Management Username or Password!");
@@ -1960,7 +1710,7 @@
 
     function setMgmtDatePreset(preset) {
       mgmtPreset = preset;
-      ["today", "yesterday", "week", "month", "all"].forEach((p) => {
+      ["today", "yesterday", "week", "month", "all"].forEach(p => {
         const el = document.getElementById("mgmtChip-" + p);
         if (el) el.classList.toggle("active", p === preset);
       });
@@ -1991,7 +1741,7 @@
 
     function onMgmtCustomRange() {
       mgmtPreset = "custom";
-      ["today", "yesterday", "week", "month", "all"].forEach((p) => {
+      ["today", "yesterday", "week", "month", "all"].forEach(p => {
         const el = document.getElementById("mgmtChip-" + p);
         if (el) el.classList.remove("active");
       });
@@ -2004,7 +1754,7 @@
       const projF = document.getElementById("mgmtProjectFilter").value || "ALL";
       const assocF = document.getElementById("mgmtAssocFilter").value || "ALL";
 
-      return appState.visits.filter((v) => {
+      return appState.visits.filter(v => {
         if (fromD && v.visitDate < fromD) return false;
         if (toD && v.visitDate > toD) return false;
         if (projF !== "ALL" && v.projectName !== projF) return false;
@@ -2018,10 +1768,10 @@
       const list = getMgmtFilteredVisits();
 
       const total = list.length;
-      const completed = list.filter((v) => v.dispatchStatus === "Completed").length;
-      const activeDisp = list.filter((v) => v.dispatchStatus === "Dispatched" || v.dispatchStatus === "Vehicle Assigned").length;
-      const pending = list.filter((v) => v.dispatchStatus === "Pending Vehicle").length;
-      const hotLeads = list.filter((v) => v.leadOutcome === "Hot Lead" || v.leadOutcome === "Token / Plot Booked").length;
+      const completed = list.filter(v => v.dispatchStatus === "Completed").length;
+      const activeDisp = list.filter(v => v.dispatchStatus === "Dispatched" || v.dispatchStatus === "Vehicle Assigned").length;
+      const pending = list.filter(v => v.dispatchStatus === "Pending Vehicle").length;
+      const hotLeads = list.filter(v => v.leadOutcome === "Hot Lead" || v.leadOutcome === "Token / Plot Booked").length;
 
       document.getElementById("mgmtKpiGrid").innerHTML = `
         <div class="kpi-box"><div class="kpi-num">${total}</div><div class="kpi-lbl">Total Visits</div></div>
@@ -2032,11 +1782,9 @@
       `;
 
       const byAssoc = {};
-      list.forEach((v) => {
+      list.forEach(v => {
         const key = v.associateName || v.associateUsername;
-        if (!byAssoc[key]) {
-          byAssoc[key] = { total: 0, completed: 0, active: 0, pending: 0, hot: 0 };
-        }
+        if (!byAssoc[key]) byAssoc[key] = { total: 0, completed: 0, active: 0, pending: 0, hot: 0 };
         byAssoc[key].total++;
         if (v.dispatchStatus === "Completed") byAssoc[key].completed++;
         if (v.dispatchStatus === "Dispatched" || v.dispatchStatus === "Vehicle Assigned") byAssoc[key].active++;
@@ -2046,11 +1794,9 @@
 
       const tbody = document.getElementById("mgmtAssocTableBody");
       const keys = Object.keys(byAssoc);
-      if (keys.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b;">No data for selected range.</td></tr>`;
-      } else {
-        tbody.innerHTML = keys
-          .map((name) => {
+      tbody.innerHTML = keys.length === 0
+        ? `<tr><td colspan="6" style="text-align:center; color:#64748b;">No data for selected range.</td></tr>`
+        : keys.map(name => {
             const r = byAssoc[name];
             return `<tr>
               <td><strong>${escapeHtml(name)}</strong></td>
@@ -2060,17 +1806,12 @@
               <td>${r.pending}</td>
               <td><strong>${r.hot}</strong></td>
             </tr>`;
-          })
-          .join("");
-      }
+          }).join("");
 
       const vContainer = document.getElementById("mgmtVisitsContainer");
-      if (list.length === 0) {
-        vContainer.innerHTML = `<div class="muted" style="text-align:center; padding:12px;">No site visits in this date range.</div>`;
-      } else {
-        vContainer.innerHTML = list
-          .map(
-            (v) => `
+      vContainer.innerHTML = list.length === 0
+        ? `<div class="muted" style="text-align:center; padding:12px;">No site visits in this date range.</div>`
+        : list.map(v => `
           <div class="visit-card status-${v.dispatchStatus.replace(/\s+/g, "-")}">
             <div class="visit-top">
               <div>
@@ -2088,10 +1829,7 @@
               <div><strong>🎯 Lead Outcome:</strong> ${escapeHtml(v.leadOutcome || "Scheduled")}</div>
             </div>
           </div>
-        `
-          )
-          .join("");
-      }
+        `).join("");
     }
 
     // ==================== 4. MAIN ADMIN PANEL ====================
@@ -2111,7 +1849,7 @@
     }
 
     function switchAdminTab(tab) {
-      ["visits", "projects", "team"].forEach((t) => {
+      ["visits", "projects", "team"].forEach(t => {
         document.getElementById("adminTab-" + t).classList.toggle("active", t === tab);
         document.getElementById("admin-sec-" + t).classList.toggle("hidden", t !== tab);
       });
@@ -2142,7 +1880,7 @@
       const projF = document.getElementById("adminProjectFilter").value || "ALL";
       const statF = document.getElementById("adminStatusFilter").value || "ALL";
 
-      const list = appState.visits.filter((v) => {
+      const list = appState.visits.filter(v => {
         if (fromD && v.visitDate < fromD) return false;
         if (toD && v.visitDate > toD) return false;
         if (projF !== "ALL" && v.projectName !== projF) return false;
@@ -2152,81 +1890,55 @@
 
       document.getElementById("adminVisitsCount").textContent = `${list.length} Total Visit(s)`;
       const container = document.getElementById("adminVisitsContainer");
-      if (list.length === 0) {
-        container.innerHTML = `<div class="muted" style="text-align:center; padding:14px;">No site visits recorded yet.</div>`;
-        return;
-      }
-      container.innerHTML = list.map((v) => buildDispatchCardHtml(v, "admin", true)).join("");
+      container.innerHTML = list.length === 0
+        ? `<div class="muted" style="text-align:center; padding:14px;">No site visits recorded yet.</div>`
+        : list.map(v => buildDispatchCardHtml(v, "admin", true)).join("");
     }
 
-    function askDeleteVisit(visitId) {
-      pendingDeleteVisitId = visitId;
-      renderAdminVisits(true);
-    }
-
-    function cancelDeleteVisit() {
-      pendingDeleteVisitId = null;
-      renderAdminVisits(true);
-    }
-
-    function confirmDeleteVisit(visitId) {
-      pendingDeleteVisitId = null;
-      appState.visits = appState.visits.filter((v) => v.id !== visitId);
-      pushStateToFirebase(false);
+    function deleteVisit(visitId) {
+      if (!confirm("Are you sure you want to permanently delete this site visit entry?")) return;
+      appState.visits = appState.visits.filter(v => v.id !== visitId);
+      saveStateToFirebase(false);
       renderAdminVisits(true);
       showToast("🗑️ Site visit deleted.");
     }
 
-    // Admin Manage Projects
     function addProject(e) {
       e.preventDefault();
       const name = document.getElementById("newProjectName").value.trim();
       const location = document.getElementById("newProjectLoc").value.trim();
       if (!name) return;
 
-      if (appState.projects.some((p) => p.name.toLowerCase() === name.toLowerCase())) {
+      if (appState.projects.some(p => p.name.toLowerCase() === name.toLowerCase())) {
         showToast("⚠️ Project already exists!");
         return;
       }
 
-      appState.projects.push({
-        id: "proj_" + Date.now(),
-        name,
-        location,
-        active: true
-      });
+      appState.projects.push({ id: "proj_" + Date.now(), name, location, active: true });
       document.getElementById("newProjectName").value = "";
       document.getElementById("newProjectLoc").value = "";
-      pushStateToFirebase(false);
+      saveStateToFirebase(false);
       refreshAllDropdowns();
       renderAdminProjectsTable();
       showToast(`✅ Project "${name}" added & live!`);
     }
 
     function toggleProjectActive(projId) {
-      const p = appState.projects.find((item) => item.id === projId);
+      const p = appState.projects.find(item => item.id === projId);
       if (!p) return;
       p.active = !p.active;
-      pushStateToFirebase(false);
+      saveStateToFirebase(false);
       refreshAllDropdowns();
       renderAdminProjectsTable();
       showToast(`✅ Project "${p.name}" is now ${p.active ? "Active" : "Inactive"}`);
     }
 
-    function askDeleteProject(projId) {
-      pendingDeleteProjectId = projId;
-      renderAdminProjectsTable();
-    }
-
-    function cancelDeleteProject() {
-      pendingDeleteProjectId = null;
-      renderAdminProjectsTable();
-    }
-
-    function confirmDeleteProject(projId) {
-      pendingDeleteProjectId = null;
-      appState.projects = appState.projects.filter((item) => item.id !== projId);
-      pushStateToFirebase(false);
+    function deleteProject(projId) {
+      const p = appState.projects.find(item => item.id === projId);
+      if (!p) return;
+      if (!confirm(`Delete project "${p.name}" from dropdowns?`)) return;
+      appState.projects = appState.projects.filter(item => item.id !== projId);
+      saveStateToFirebase(false);
       refreshAllDropdowns();
       renderAdminProjectsTable();
       showToast("🗑️ Project removed.");
@@ -2235,39 +1947,25 @@
     function renderAdminProjectsTable() {
       const tbody = document.getElementById("adminProjectsTableBody");
       if (!tbody) return;
-      tbody.innerHTML = appState.projects
-        .map((p) => {
-          const isDel = pendingDeleteProjectId === p.id;
-          return `
-          <tr>
-            <td><strong>${escapeHtml(p.name)}</strong></td>
-            <td>${escapeHtml(p.location || "—")}</td>
-            <td>
-              <span class="badge ${p.active !== false ? "badge-completed" : "badge-cancelled"}">
-                ${p.active !== false ? "Active" : "Inactive"}
-              </span>
-            </td>
-            <td>
-              <button type="button" class="btn btn-outline btn-sm" onclick="toggleProjectActive('${p.id}')">
-                ${p.active !== false ? "Disable" : "Enable"}
-              </button>
-              ${
-                isDel
-                  ? `<span class="confirm-bar">
-                      <span>Delete?</span>
-                      <button type="button" class="btn btn-danger btn-sm" onclick="confirmDeleteProject('${p.id}')">Yes</button>
-                      <button type="button" class="btn btn-outline btn-sm" onclick="cancelDeleteProject()">No</button>
-                    </span>`
-                  : `<button type="button" class="btn btn-danger btn-sm" onclick="askDeleteProject('${p.id}')">Delete</button>`
-              }
-            </td>
-          </tr>
-        `;
-        })
-        .join("");
+      tbody.innerHTML = appState.projects.map(p => `
+        <tr>
+          <td><strong>${escapeHtml(p.name)}</strong></td>
+          <td>${escapeHtml(p.location || "—")}</td>
+          <td>
+            <span class="badge ${p.active !== false ? "badge-completed" : "badge-cancelled"}">
+              ${p.active !== false ? "Active" : "Inactive"}
+            </span>
+          </td>
+          <td>
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleProjectActive('${p.id}')">
+              ${p.active !== false ? "Disable" : "Enable"}
+            </button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteProject('${p.id}')">Delete</button>
+          </td>
+        </tr>
+      `).join("");
     }
 
-    // Admin Manage Team & All Passwords
     function updateAdminPassword(e) {
       e.preventDefault();
       const newP = document.getElementById("newAdminMasterPass").value;
@@ -2275,7 +1973,7 @@
       appState.adminPassword = newP;
       document.getElementById("displayAdminCurrentPass").textContent = newP;
       document.getElementById("newAdminMasterPass").value = "";
-      pushStateToFirebase(false);
+      saveStateToFirebase(false);
       showToast("✅ Main Admin password updated & synced!");
     }
 
@@ -2289,103 +1987,58 @@
 
       if (!name || !username || !password) return;
 
-      const exists =
-        appState.users.some((u) => u.username.toLowerCase() === username.toLowerCase()) ||
-        appState.receptionist.username.toLowerCase() === username.toLowerCase();
+      const exists = appState.users.some(u => u.username.toLowerCase() === username.toLowerCase()) ||
+                     appState.receptionist.username.toLowerCase() === username.toLowerCase();
       if (exists) {
         showToast("⚠️ Username already exists! Choose a different ID.");
         return;
       }
 
-      appState.users.push({
-        id: "usr_" + Date.now(),
-        role,
-        name,
-        username,
-        password,
-        phone
-      });
-
+      appState.users.push({ id: "usr_" + Date.now(), role, name, username, password, phone });
       document.getElementById("newUserName").value = "";
       document.getElementById("newUserUsername").value = "";
       document.getElementById("newUserPassword").value = "";
       document.getElementById("newUserPhone").value = "";
 
-      pushStateToFirebase(false);
+      saveStateToFirebase(false);
       refreshAllDropdowns();
       renderAdminTeamTable();
       showToast(`✅ ${role === "management" ? "Management" : "Associate"} ID "${username}" created!`);
     }
 
-    function openAdminEditPassBox(targetType, userId) {
-      editingPassTarget = { targetType, userId };
-      const box = document.getElementById("adminEditPassModal");
-      const title = document.getElementById("adminEditPassTitle");
-      const inp = document.getElementById("adminEditPassInput");
-
+    function editAnyTeamPassword(targetType, userId) {
       if (targetType === "receptionist") {
-        title.textContent = `✏️ Change Password for ${appState.receptionist.name} (${appState.receptionist.username})`;
-        inp.value = appState.receptionist.password;
-      } else {
-        const u = appState.users.find((item) => item.id === userId);
-        if (!u) return;
-        title.textContent = `✏️ Change Password for ${u.name} (${u.username})`;
-        inp.value = u.password;
-      }
-      box.classList.remove("hidden");
-      inp.focus();
-    }
-
-    function closeAdminEditPassBox() {
-      editingPassTarget = null;
-      document.getElementById("adminEditPassModal").classList.add("hidden");
-    }
-
-    function submitAdminEditTeamPass(e) {
-      e.preventDefault();
-      if (!editingPassTarget) return;
-      const nextPass = document.getElementById("adminEditPassInput").value;
-      if (!nextPass) return;
-
-      if (editingPassTarget.targetType === "receptionist") {
+        const nextPass = prompt(`Enter new password for ${appState.receptionist.name} (any characters):`, appState.receptionist.password);
+        if (nextPass === null || nextPass === "") return;
         appState.receptionist.password = nextPass;
-      } else {
-        const u = appState.users.find((item) => item.id === editingPassTarget.userId);
-        if (u) u.password = nextPass;
+        saveStateToFirebase(false);
+        renderAdminTeamTable();
+        showToast("✅ Receptionist password updated!");
+        return;
       }
-
-      closeAdminEditPassBox();
-      pushStateToFirebase(false);
+      const u = appState.users.find(item => item.id === userId);
+      if (!u) return;
+      const nextPass = prompt(`Enter new password for ${u.name} (${u.username}) — any characters:`, u.password);
+      if (nextPass === null || nextPass === "") return;
+      u.password = nextPass;
+      saveStateToFirebase(false);
       renderAdminTeamTable();
-      showToast("✅ Password updated & synced!");
+      showToast(`✅ Password updated for ${u.name}!`);
     }
 
-    function askDeleteTeamUser(userId) {
-      pendingDeleteUserId = userId;
-      renderAdminTeamTable();
-    }
-
-    function cancelDeleteTeamUser() {
-      pendingDeleteUserId = null;
-      renderAdminTeamTable();
-    }
-
-    function confirmDeleteTeamUser(userId) {
-      pendingDeleteUserId = null;
-      appState.users = appState.users.filter((item) => item.id !== userId);
-      pushStateToFirebase(false);
+    function deleteTeamUser(userId) {
+      const u = appState.users.find(item => item.id === userId);
+      if (!u) return;
+      if (!confirm(`Delete login ID "${u.username}" (${u.name})?`)) return;
+      appState.users = appState.users.filter(item => item.id !== userId);
+      saveStateToFirebase(false);
       refreshAllDropdowns();
       renderAdminTeamTable();
       showToast("🗑️ User deleted.");
     }
 
     function shareTeamCredentialsWA(targetType, userId) {
-      let roleLabel = "Associate";
-      let name = "";
-      let username = "";
-      let password = "";
-      let phone = "";
-
+      let roleLabel = "Associate", name = "", username = "", password = "", phone = "";
       if (targetType === "receptionist") {
         roleLabel = "Receptionist";
         name = appState.receptionist.name;
@@ -2393,7 +2046,7 @@
         password = appState.receptionist.password;
         phone = appState.receptionist.phone || "";
       } else {
-        const u = appState.users.find((item) => item.id === userId);
+        const u = appState.users.find(item => item.id === userId);
         if (!u) return;
         roleLabel = u.role === "management" ? "Management" : "Associate";
         name = u.name;
@@ -2427,7 +2080,6 @@ _(Login karne ke baad aap apne panel me "Change Password" se apni marji ka passw
     function renderAdminTeamTable() {
       const tbody = document.getElementById("adminTeamTableBody");
       if (!tbody) return;
-
       const r = appState.receptionist;
       let rowsHtml = `
         <tr style="background:#fefce8;">
@@ -2437,16 +2089,14 @@ _(Login karne ke baad aap apne panel me "Change Password" se apni marji ka passw
           <td><strong style="color:#b91c1c;">${escapeHtml(r.password)}</strong></td>
           <td>${escapeHtml(r.phone || "—")}</td>
           <td>
-            <button type="button" class="btn btn-outline btn-sm" onclick="openAdminEditPassBox('receptionist', '')">✏️ Change Pass</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="editAnyTeamPassword('receptionist', '')">✏️ Change Pass</button>
             <button type="button" class="btn btn-wa btn-sm" onclick="shareTeamCredentialsWA('receptionist', '')">📲 WhatsApp ID</button>
           </td>
         </tr>
       `;
-
-      appState.users.forEach((u) => {
+      appState.users.forEach(u => {
         const badgeCls = u.role === "management" ? "badge-dispatched" : "badge-completed";
         const roleTxt = u.role === "management" ? "Management" : "Associate";
-        const isDel = pendingDeleteUserId === u.id;
         rowsHtml += `
           <tr>
             <td><span class="badge ${badgeCls}">${roleTxt}</span></td>
@@ -2455,78 +2105,60 @@ _(Login karne ke baad aap apne panel me "Change Password" se apni marji ka passw
             <td><strong style="color:#1e3a8a;">${escapeHtml(u.password)}</strong></td>
             <td>${escapeHtml(u.phone || "—")}</td>
             <td>
-              <button type="button" class="btn btn-outline btn-sm" onclick="openAdminEditPassBox('user', '${u.id}')">✏️ Change Pass</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="editAnyTeamPassword('user', '${u.id}')">✏️ Change Pass</button>
               <button type="button" class="btn btn-wa btn-sm" onclick="shareTeamCredentialsWA('user', '${u.id}')">📲 WhatsApp ID</button>
-              ${
-                isDel
-                  ? `<span class="confirm-bar">
-                      <span>Delete?</span>
-                      <button type="button" class="btn btn-danger btn-sm" onclick="confirmDeleteTeamUser('${u.id}')">Yes</button>
-                      <button type="button" class="btn btn-outline btn-sm" onclick="cancelDeleteTeamUser()">No</button>
-                    </span>`
-                  : `<button type="button" class="btn btn-danger btn-sm" onclick="askDeleteTeamUser('${u.id}')">🗑️</button>`
-              }
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteTeamUser('${u.id}')">🗑️</button>
             </td>
           </tr>
         `;
       });
-
       tbody.innerHTML = rowsHtml;
     }
 
-    // ==================== SELF-SERVICE FREE-TEXT PASSWORD CHANGE ====================
+    // ==================== SELF-SERVICE PASSWORD CHANGE ====================
     function changeOwnPassword(e, role) {
       e.preventDefault();
       if (role === "associate" && loggedInAssoc) {
         const oldP = document.getElementById("assocOldPass").value;
         const newP = document.getElementById("assocNewPass").value;
-        if (oldP !== loggedInAssoc.password) {
-          showToast("❌ Current password does not match!");
-          return;
-        }
+        if (oldP !== loggedInAssoc.password) { showToast("❌ Current password does not match!"); return; }
         if (!newP) return;
-        const idx = appState.users.findIndex((u) => u.id === loggedInAssoc.id);
+        const idx = appState.users.findIndex(u => u.id === loggedInAssoc.id);
         if (idx !== -1) appState.users[idx].password = newP;
         loggedInAssoc.password = newP;
         document.getElementById("assocOldPass").value = "";
         document.getElementById("assocNewPass").value = "";
         toggleSelfPassBox("assocPassBox");
-        pushStateToFirebase(false);
+        saveStateToFirebase(false);
         showToast("✅ Your Associate password has been updated!");
       } else if (role === "reception" && loggedInRecep) {
         const oldP = document.getElementById("recepOldPass").value;
         const newP = document.getElementById("recepNewPass").value;
-        if (oldP !== appState.receptionist.password) {
-          showToast("❌ Current password does not match!");
-          return;
-        }
+        if (oldP !== appState.receptionist.password) { showToast("❌ Current password does not match!"); return; }
         if (!newP) return;
         appState.receptionist.password = newP;
         document.getElementById("recepOldPass").value = "";
         document.getElementById("recepNewPass").value = "";
         toggleSelfPassBox("recepPassBox");
-        pushStateToFirebase(false);
+        saveStateToFirebase(false);
         showToast("✅ Receptionist password updated!");
       } else if (role === "management" && loggedInMgmt) {
         const oldP = document.getElementById("mgmtOldPass").value;
         const newP = document.getElementById("mgmtNewPass").value;
-        if (oldP !== loggedInMgmt.password) {
-          showToast("❌ Current password does not match!");
-          return;
-        }
+        if (oldP !== loggedInMgmt.password) { showToast("❌ Current password does not match!"); return; }
         if (!newP) return;
-        const idx = appState.users.findIndex((u) => u.id === loggedInMgmt.id);
+        const idx = appState.users.findIndex(u => u.id === loggedInMgmt.id);
         if (idx !== -1) appState.users[idx].password = newP;
         loggedInMgmt.password = newP;
         document.getElementById("mgmtOldPass").value = "";
         document.getElementById("mgmtNewPass").value = "";
         toggleSelfPassBox("mgmtPassBox");
-        pushStateToFirebase(false);
+        saveStateToFirebase(false);
         showToast("✅ Management password updated!");
       }
     }
 
-    // ==================== LOGOUT ====================
+    // ==================== LOGOUT & EXPORT ====================
     function logoutRole(role) {
       if (role === "associate") {
         loggedInAssoc = null;
@@ -2552,45 +2184,15 @@ _(Login karne ke baad aap apne panel me "Change Password" se apni marji ka passw
       showToast("Logged out.");
     }
 
-    // ==================== CSV EXPORT ====================
     function exportVisitsCSV(source) {
       const list = source === "mgmt" ? getMgmtFilteredVisits() : appState.visits;
-      if (!list.length) {
-        showToast("⚠️ No visits to export.");
-        return;
-      }
-      const headers = [
-        "Project",
-        "Client Name",
-        "Client Phone",
-        "Visit Date",
-        "Time",
-        "Visitors",
-        "Pickup Location",
-        "Associate",
-        "Vehicle Assigned",
-        "Dispatch Status",
-        "Driver/Desk Note",
-        "Lead Outcome"
-      ];
-      const rows = list.map((v) =>
-        [
-          v.projectName,
-          v.clientName,
-          v.clientPhone,
-          v.visitDate,
-          v.visitTime,
-          v.pax,
-          v.pickupLocation,
-          v.associateName,
-          v.vehicleAssigned || "",
-          v.dispatchStatus,
-          v.receptionNote || "",
-          v.leadOutcome || ""
-        ]
-          .map((val) => `"${String(val).replace(/"/g, '""')}"`)
-          .join(",")
-      );
+      if (!list.length) { showToast("⚠️ No visits to export."); return; }
+      const headers = ["Project", "Client Name", "Client Phone", "Visit Date", "Time", "Visitors", "Pickup Location", "Associate", "Vehicle Assigned", "Dispatch Status", "Driver/Desk Note", "Lead Outcome"];
+      const rows = list.map(v => [
+        v.projectName, v.clientName, v.clientPhone, v.visitDate, v.visitTime,
+        v.pax, v.pickupLocation, v.associateName, v.vehicleAssigned || "",
+        v.dispatchStatus, v.receptionNote || "", v.leadOutcome || ""
+      ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(","));
 
       const csv = [headers.join(","), ...rows].join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -2603,19 +2205,13 @@ _(Login karne ke baad aap apne panel me "Change Password" se apni marji ka passw
       showToast("📥 CSV Report Downloaded!");
     }
 
-    // ==================== HELPERS ====================
     function getStatusBadgeClass(status) {
       switch (status) {
-        case "Vehicle Assigned":
-          return "badge-assigned";
-        case "Dispatched":
-          return "badge-dispatched";
-        case "Completed":
-          return "badge-completed";
-        case "Cancelled":
-          return "badge-cancelled";
-        default:
-          return "badge-pending";
+        case "Vehicle Assigned": return "badge-assigned";
+        case "Dispatched": return "badge-dispatched";
+        case "Completed": return "badge-completed";
+        case "Cancelled": return "badge-cancelled";
+        default: return "badge-pending";
       }
     }
 
@@ -2629,11 +2225,10 @@ _(Login karne ke baad aap apne panel me "Change Password" se apni marji ka passw
         .replace(/'/g, "&#39;");
     }
 
-    // ==================== BOOTSTRAP ON DOM READY ====================
-    window.addEventListener("DOMContentLoaded", () => {
+    document.addEventListener("DOMContentLoaded", () => {
       loadFromLocalCache();
       refreshAllDropdowns();
-      initFirebaseRealtime();
+      startFirebaseRealtimeListener();
     });
   </script>
 </body>
