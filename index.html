@@ -6,21 +6,20 @@
   <title>Magadh Vatika Site Visits — Helping Human Infratech Pvt. Ltd.</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
   <style>
     body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     .tab-active { background-color: #065f46; color: #ffffff; border-color: #065f46; }
   </style>
 </head>
-<body class="bg-slate-100 min-h-screen text-slate-800">
+<body class="bg-slate-100 min-h-screen text-slate-800 pb-16">
 
   <!-- Top Header -->
-  <header class="bg-emerald-900 text-white shadow-md">
+  <header class="bg-emerald-900 text-white shadow-md sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1 class="text-lg sm:text-xl font-bold tracking-tight">Helping Human Infratech Pvt. Ltd.</h1>
-        <p class="text-xs text-emerald-200">Magadh Vatika Direct Selling Division • Ashiyana Branch, Patna</p>
+        <h1 class="text-base sm:text-xl font-bold tracking-tight">Helping Human Infratech Pvt. Ltd.</h1>
+        <p class="text-[11px] sm:text-xs text-emerald-200">Made by Sunny Dev Anand • 7667765215</p>
       </div>
       <div class="flex items-center gap-2">
         <span id="syncBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500 text-white">
@@ -33,18 +32,18 @@
     </div>
   </header>
 
-  <!-- Alert Banner for Rules Locked -->
+  <!-- Rules Alert Banner -->
   <div id="rulesAlert" class="hidden max-w-6xl mx-auto mt-4 px-4">
-    <div class="bg-red-50 border-l-4 border-red-600 text-red-800 p-4 rounded-r-lg shadow-sm text-sm">
-      <p class="font-bold">🔒 Firebase Database Rules Locked (Permission Denied):</p>
-      <p class="mt-1">Firebase Console → <b>Authentication → Sign-in method → Anonymous</b> ko <b>Enable</b> karein aur Realtime Database Rules me <code>"magadh_vatika_portal": { ".read": "auth != null", ".write": "auth != null" }</code> publish karein.</p>
+    <div class="bg-red-50 border-l-4 border-red-600 text-red-800 p-4 rounded-r-lg shadow-sm text-xs sm:text-sm">
+      <p class="font-bold">🔒 Firebase Rules are false! Set .read & .write to true.</p>
+      <p class="mt-1">Firebase Console → Realtime Database → Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> paste karke Publish dabayein.</p>
     </div>
   </div>
 
   <!-- Main Container -->
-  <main class="max-w-6xl mx-auto px-4 py-6">
+  <main class="max-w-6xl mx-auto px-4 py-5">
     <!-- Role Selector Tabs -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5">
       <button id="tab-associate" onclick="switchRole('associate')" class="tab-btn tab-active py-2.5 px-3 rounded-xl font-semibold text-sm border bg-white shadow-sm transition">
         👤 Associate
       </button>
@@ -66,30 +65,31 @@
 
       <form onsubmit="handleLogin(event)" class="space-y-4">
         <div id="usernameGroup">
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Username / ID</label>
-          <input type="text" id="loginUser" placeholder="e.g. AS101" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm" />
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Associate Username / ID</label>
+          <input type="text" id="loginUser" placeholder="Enter your username (e.g. amit01)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
           <div class="relative">
-            <input type="password" id="loginPass" required placeholder="Enter password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm pr-10" />
+            <input type="password" id="loginPass" required placeholder="Enter your password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm pr-10" />
             <button type="button" onclick="togglePass()" class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 text-sm">👁️</button>
           </div>
         </div>
         <p id="loginError" class="text-xs text-red-600 font-medium hidden"></p>
-        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl shadow transition text-sm">
-          Login to Portal
+        <button type="submit" id="loginBtn" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl shadow transition text-sm">
+          Login to Associate Panel
         </button>
       </form>
     </section>
 
-    <!-- DASHBOARD SECTION (Hidden until login) -->
-    <section id="dashboardSection" class="hidden space-y-6">
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboardSection" class="hidden space-y-5">
       <!-- Top Session Bar -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <div>
           <span id="roleBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 uppercase">ROLE</span>
           <h2 id="welcomeHeading" class="text-base sm:text-lg font-bold text-slate-800 mt-1">Welcome</h2>
+          <p id="subHeading" class="text-xs text-slate-500">Helping Human Infratech Pvt. Ltd. • Ashiyana Branch, Patna</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button onclick="exportCSV()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white">
@@ -101,47 +101,71 @@
         </div>
       </div>
 
+      <!-- ADMIN SUB-NAVIGATION -->
+      <div id="adminSubNav" class="hidden flex flex-wrap gap-2">
+        <button id="subbtn-visits" onclick="switchAdminTab('visits')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-800 text-white">1. All Visits & Dispatch</button>
+        <button id="subbtn-projects" onclick="switchAdminTab('projects')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">2. Manage Projects</button>
+        <button id="subbtn-team" onclick="switchAdminTab('team')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">3. Manage Team & Passwords</button>
+      </div>
+
       <!-- ASSOCIATE BOOKING FORM -->
       <div id="associatePanel" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-        <h3 class="text-base font-bold text-slate-800 mb-3">➕ New Client Site Visit Request</h3>
+        <h3 class="text-base font-bold text-slate-800 mb-3">➕ Schedule New Client Site Visit</h3>
         <form onsubmit="createVisit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Client Name *</label>
             <input type="text" id="vClientName" required placeholder="Full Name" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Client Mobile *</label>
-            <input type="tel" id="vClientPhone" required placeholder="10-digit number" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Client Phone</label>
+            <input type="tel" id="vClientPhone" placeholder="10-digit mobile" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Total Visitors (Pax) *</label>
-            <input type="number" id="vPax" min="1" max="20" value="2" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Project *</label>
+            <select id="vProject" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Visit Date *</label>
             <input type="date" id="vDate" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Pickup / Visit Time *</label>
-            <input type="time" id="vTime" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Pickup Time</label>
+            <input type="time" id="vTime" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
           </div>
           <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Visitors (Pax) *</label>
+            <input type="number" id="vPax" min="1" max="25" value="2" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
             <label class="block text-xs font-semibold text-slate-600 mb-1">Pickup Location *</label>
-            <input type="text" id="vPickup" required placeholder="e.g. Ashiyana More / Bailey Road" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <input type="text" id="vPickup" required placeholder="e.g. Ashiyana Digha More, Patna" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Remarks</label>
+            <input type="text" id="vRemarks" placeholder="Optional note" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
           </div>
           <div class="sm:col-span-2 lg:col-span-3 flex justify-end">
             <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-xl text-sm shadow">
-              Submit Site Visit Request
+              Submit Site Visit
             </button>
           </div>
         </form>
       </div>
 
-      <!-- ADMIN TEAM MANAGEMENT PANEL -->
+      <!-- MANAGE PROJECTS PANEL (Admin) -->
+      <div id="adminProjectsPanel" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+        <h3 class="text-base font-bold text-slate-800">🏗️ Manage Projects</h3>
+        <form onsubmit="addProject(event)" class="flex flex-wrap gap-2">
+          <input type="text" id="newProjectName" required placeholder="e.g. Magadh Vatika Phase 2" class="flex-1 min-w-[220px] px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <button type="submit" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-sm font-semibold">+ Add Project</button>
+        </form>
+        <div id="projectsList" class="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden"></div>
+      </div>
+
+      <!-- MANAGE TEAM & PASSWORDS PANEL (Admin) -->
       <div id="adminTeamPanel" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-5">
         <h3 class="text-base font-bold text-slate-800">🛡️ Manage Team & Passwords</h3>
 
-        <!-- Core Passwords Update -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Main Admin Password</label>
@@ -166,22 +190,21 @@
           </div>
         </div>
 
-        <!-- Add Associate Form -->
         <form onsubmit="addAssociate(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Associate Name</label>
-            <input type="text" id="newAssocName" required placeholder="e.g. Rahul Kumar" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Associate Name *</label>
+            <input type="text" id="newAssocName" required placeholder="e.g. Amit Kumar" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Login ID</label>
-            <input type="text" id="newAssocId" required placeholder="e.g. AS102" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Username / ID *</label>
+            <input type="text" id="newAssocId" required placeholder="e.g. amit01" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
-            <input type="text" id="newAssocPass" required placeholder="e.g. 4521" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Password *</label>
+            <input type="text" id="newAssocPass" required placeholder="e.g. 1234" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp No.</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp Phone</label>
             <input type="tel" id="newAssocPhone" placeholder="919876543210" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
           </div>
           <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-lg text-sm">
@@ -189,12 +212,11 @@
           </button>
         </form>
 
-        <!-- Associates List -->
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-slate-100 text-slate-600 text-xs uppercase">
-                <th class="p-2.5">ID</th>
+                <th class="p-2.5">Username</th>
                 <th class="p-2.5">Name</th>
                 <th class="p-2.5">Password</th>
                 <th class="p-2.5">Actions</th>
@@ -205,40 +227,58 @@
         </div>
       </div>
 
-      <!-- VISITS LIST & VEHICLE ASSIGNMENT -->
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <h3 class="text-base font-bold text-slate-800">📋 Scheduled Site Visits</h3>
-          <input type="date" id="filterDate" onchange="renderVisits()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+      <!-- MASTER SITE VISIT REGISTER -->
+      <div id="visitsRegisterPanel" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-800">📋 Master Site Visit Register</h3>
+            <p id="visitCountLabel" class="text-xs text-slate-500">0 Total Visit(s)</p>
+          </div>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="bg-slate-100 text-slate-600 text-xs uppercase">
-                <th class="p-2.5">Date & Time</th>
-                <th class="p-2.5">Associate</th>
-                <th class="p-2.5">Client & Pax</th>
-                <th class="p-2.5">Pickup</th>
-                <th class="p-2.5">Vehicle / Driver</th>
-                <th class="p-2.5">Status</th>
-                <th id="actionColHeader" class="p-2.5">Manage</th>
-              </tr>
-            </thead>
-            <tbody id="visitsTableBody" class="divide-y divide-slate-200"></tbody>
-          </table>
+
+        <!-- Filters -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">From Date</label>
+            <input type="date" id="filterFrom" onchange="renderVisits()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">To Date</label>
+            <input type="date" id="filterTo" onchange="renderVisits()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Project</label>
+            <select id="filterProject" onchange="renderVisits()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
+              <option value="">All Projects</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Status</label>
+            <select id="filterStatus" onchange="renderVisits()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
+              <option value="">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Vehicle Assigned">Vehicle Assigned</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button onclick="clearFilters()" class="w-full py-1.5 px-3 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold">
+              Clear Filters
+            </button>
+          </div>
         </div>
+
+        <!-- Visit Cards -->
+        <div id="visitsCardsContainer" class="space-y-3"></div>
       </div>
     </section>
   </main>
 
-  <footer class="text-center text-xs text-slate-500 py-6">
-    Made by Sunny Dev Anand • Helping Human Infratech Pvt. Ltd. (Ashiyana Branch, Patna)
-  </footer>
-
   <script>
     // Firebase Configuration (sunnydevanand-fe5ed)
     const firebaseConfig = {
-      apiKey: "AIzaSyDummyKeyReplaceIfNeeded",
+      apiKey: "AIzaSyDummyKeyReplaceWithYourFirebaseWebApiKey",
       authDomain: "sunnydevanand-fe5ed.firebaseapp.com",
       databaseURL: "https://sunnydevanand-fe5ed-default-rtdb.firebaseio.com",
       projectId: "sunnydevanand-fe5ed",
@@ -248,31 +288,32 @@
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
-    const rootRef = db.ref("magadh_vatika_portal");
+    // Root reference matches { "rules": { ".read": true, ".write": true } }
+    const rootRef = db.ref("/");
 
     let activeRole = "associate";
     let currentUser = null;
+    let adminSubTab = "visits";
+
     let portalData = {
       config: {
         adminPass: "999",
         receptionPass: "111",
         managementPass: "222"
       },
+      projects: [
+        "Magadh Vatika - Ashiyana Digha",
+        "Magadh Vatika Phase 2",
+        "Sonpur Project"
+      ],
       associates: {
-        "AS101": { id: "AS101", name: "Demo Associate", pass: "1234", phone: "" }
+        "amit01": { id: "amit01", name: "Amit Kumar", pass: "1234", phone: "" },
+        "rahul123": { id: "rahul123", name: "rahul", pass: "1234", phone: "" }
       },
       visits: {}
     };
 
-    // Anonymous Auth + Realtime Listener
     function initSync() {
-      const badge = document.getElementById("syncBadge");
-      firebase.auth().signInAnonymously()
-        .then(() => startDatabaseListener())
-        .catch(() => startDatabaseListener());
-    }
-
-    function startDatabaseListener() {
       const badge = document.getElementById("syncBadge");
       const alertBox = document.getElementById("rulesAlert");
 
@@ -284,11 +325,17 @@
         const val = snapshot.val();
         if (val) {
           portalData.config = Object.assign({ adminPass: "999", receptionPass: "111", managementPass: "222" }, val.config || {});
-          portalData.associates = val.associates || portalData.associates;
+          if (val.projects) {
+            portalData.projects = Array.isArray(val.projects) ? val.projects.filter(Boolean) : Object.values(val.projects);
+          }
+          if (val.associates) {
+            portalData.associates = val.associates;
+          }
           portalData.visits = val.visits || {};
         } else {
           rootRef.set(portalData).catch(() => {});
         }
+        populateProjectDropdowns();
         refreshUI();
       }, (error) => {
         badge.textContent = "🔒 Rules Locked";
@@ -314,24 +361,29 @@
       const userGroup = document.getElementById("usernameGroup");
       const title = document.getElementById("loginTitle");
       const subtitle = document.getElementById("loginSubtitle");
+      const loginBtn = document.getElementById("loginBtn");
       document.getElementById("loginError").classList.add("hidden");
 
       if (role === "associate") {
         userGroup.classList.remove("hidden");
         title.textContent = "👤 Associate Login";
-        subtitle.textContent = "Apna Associate ID aur Password daal kar site visit schedule karein.";
+        subtitle.textContent = "Apna Associate Username aur Password daal kar site visit book karein.";
+        loginBtn.textContent = "Login to Associate Panel";
       } else if (role === "reception") {
         userGroup.classList.add("hidden");
         title.textContent = "🚗 Receptionist Login (Shalu)";
         subtitle.textContent = "Site visit vehicles assign karne ke liye password daalein.";
+        loginBtn.textContent = "Login to Reception Panel";
       } else if (role === "management") {
         userGroup.classList.add("hidden");
         title.textContent = "📊 Management Login";
-        subtitle.textContent = "Daily site visits aur vehicle status live dekhne ke liye login karein.";
+        subtitle.textContent = "Live site visit register aur vehicle status dekhne ke liye login karein.";
+        loginBtn.textContent = "Login to Management Panel";
       } else {
         userGroup.classList.add("hidden");
         title.textContent = "🛡️ Main Admin Login";
-        subtitle.textContent = "Master control, team IDs aur passwords manage karein.";
+        subtitle.textContent = "Full Control: Visits, Projects, Team Passwords & Backup.";
+        loginBtn.textContent = "Login to Main Admin Panel";
       }
     }
 
@@ -342,16 +394,19 @@
 
     function handleLogin(e) {
       e.preventDefault();
-      const user = document.getElementById("loginUser").value.trim().toUpperCase();
+      const rawUser = document.getElementById("loginUser").value.trim();
       const pass = document.getElementById("loginPass").value.trim();
       const err = document.getElementById("loginError");
 
       if (activeRole === "associate") {
-        const assoc = portalData.associates[user];
+        const matchedKey = Object.keys(portalData.associates || {}).find(
+          k => k.toLowerCase() === rawUser.toLowerCase()
+        );
+        const assoc = matchedKey ? portalData.associates[matchedKey] : null;
         if (assoc && String(assoc.pass) === pass) {
-          currentUser = { role: "associate", id: assoc.id, name: assoc.name };
+          currentUser = { role: "associate", id: assoc.id || matchedKey, name: assoc.name };
         } else {
-          err.textContent = "Invalid Associate ID ya Password!";
+          err.textContent = "Invalid Associate Username ya Password!";
           err.classList.remove("hidden");
           return;
         }
@@ -373,7 +428,7 @@
         }
       } else if (activeRole === "admin") {
         if (pass === String(portalData.config.adminPass)) {
-          currentUser = { role: "admin", id: "ADMIN", name: "Sunny Dev Anand (Admin)" };
+          currentUser = { role: "admin", id: "ADMIN", name: "Main Admin Control Panel" };
         } else {
           err.textContent = "Galat Admin Master Password!";
           err.classList.remove("hidden");
@@ -394,21 +449,94 @@
       document.getElementById("loginCard").classList.remove("hidden");
     }
 
+    function switchAdminTab(tab) {
+      adminSubTab = tab;
+      ["visits", "projects", "team"].forEach(t => {
+        const btn = document.getElementById("subbtn-" + t);
+        if (t === tab) {
+          btn.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-800 text-white";
+        } else {
+          btn.className = "px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200";
+        }
+      });
+      refreshUI();
+    }
+
     function refreshUI() {
       if (!currentUser) return;
       document.getElementById("roleBadge").textContent = currentUser.role.toUpperCase();
-      document.getElementById("welcomeHeading").textContent = "Welcome, " + currentUser.name;
+      document.getElementById("welcomeHeading").textContent =
+        currentUser.role === "admin" ? "🛡️ Main Admin Control Panel" : "Welcome, " + currentUser.name;
+      document.getElementById("subHeading").textContent =
+        currentUser.role === "admin"
+          ? "Full Control: Visits, Projects, Team Passwords & Backup"
+          : "Helping Human Infratech Pvt. Ltd. • Ashiyana Branch, Patna";
 
+      const isAdmin = currentUser.role === "admin";
+      document.getElementById("adminSubNav").classList.toggle("hidden", !isAdmin);
       document.getElementById("associatePanel").classList.toggle("hidden", currentUser.role !== "associate");
-      document.getElementById("adminTeamPanel").classList.toggle("hidden", currentUser.role !== "admin");
 
-      if (currentUser.role === "admin") {
+      if (isAdmin) {
+        document.getElementById("visitsRegisterPanel").classList.toggle("hidden", adminSubTab !== "visits");
+        document.getElementById("adminProjectsPanel").classList.toggle("hidden", adminSubTab !== "projects");
+        document.getElementById("adminTeamPanel").classList.toggle("hidden", adminSubTab !== "team");
+
         document.getElementById("cfgAdminPass").value = portalData.config.adminPass;
         document.getElementById("cfgReceptionPass").value = portalData.config.receptionPass;
         document.getElementById("cfgMgmtPass").value = portalData.config.managementPass;
+        renderProjects();
         renderAssociates();
+      } else {
+        document.getElementById("visitsRegisterPanel").classList.remove("hidden");
+        document.getElementById("adminProjectsPanel").classList.add("hidden");
+        document.getElementById("adminTeamPanel").classList.add("hidden");
       }
+
       renderVisits();
+    }
+
+    function populateProjectDropdowns() {
+      const vProj = document.getElementById("vProject");
+      const fProj = document.getElementById("filterProject");
+      const currentFilter = fProj.value;
+
+      vProj.innerHTML = "";
+      fProj.innerHTML = `<option value="">All Projects</option>`;
+
+      (portalData.projects || []).forEach(p => {
+        vProj.innerHTML += `<option value="${p}">${p}</option>`;
+        fProj.innerHTML += `<option value="${p}">${p}</option>`;
+      });
+      fProj.value = currentFilter;
+    }
+
+    function addProject(e) {
+      e.preventDefault();
+      const name = document.getElementById("newProjectName").value.trim();
+      if (!name) return;
+      const updated = [...(portalData.projects || []), name];
+      rootRef.child("projects").set(updated);
+      e.target.reset();
+    }
+
+    function removeProject(idx) {
+      if (confirm("Is project ko list se hatayein?")) {
+        const updated = (portalData.projects || []).filter((_, i) => i !== idx);
+        rootRef.child("projects").set(updated);
+      }
+    }
+
+    function renderProjects() {
+      const box = document.getElementById("projectsList");
+      box.innerHTML = "";
+      (portalData.projects || []).forEach((p, idx) => {
+        box.innerHTML += `
+          <div class="flex items-center justify-between p-3 bg-white text-sm">
+            <span class="font-medium text-slate-800">${p}</span>
+            <button onclick="removeProject(${idx})" class="px-2.5 py-1 bg-red-50 text-red-700 rounded-lg text-xs font-semibold">Delete</button>
+          </div>
+        `;
+      });
     }
 
     function createVisit(e) {
@@ -420,11 +548,14 @@
         associateName: currentUser.name,
         clientName: document.getElementById("vClientName").value.trim(),
         clientPhone: document.getElementById("vClientPhone").value.trim(),
-        pax: Number(document.getElementById("vPax").value) || 1,
+        project: document.getElementById("vProject").value,
         visitDate: document.getElementById("vDate").value,
         visitTime: document.getElementById("vTime").value,
+        pax: Number(document.getElementById("vPax").value) || 1,
         pickup: document.getElementById("vPickup").value.trim(),
-        vehicle: "Pending",
+        remarks: document.getElementById("vRemarks").value.trim(),
+        vehicle: "",
+        driverNote: "",
         status: "Pending",
         createdAt: new Date().toISOString()
       };
@@ -432,72 +563,159 @@
       rootRef.child("visits/" + id).set(visitObj);
       e.target.reset();
       document.getElementById("vDate").valueAsDate = new Date();
+      alert("Site Visit successfully submitted!");
     }
 
-    function assignVehicle(visitId) {
-      const vName = prompt("Vehicle Number & Driver Name daalein (e.g. BR01-XX-1234 • Raju):");
-      if (vName && vName.trim()) {
-        rootRef.child("visits/" + visitId).update({
-          vehicle: vName.trim(),
-          status: "Vehicle Assigned"
-        });
-      }
-    }
+    function saveAssignment(visitId) {
+      const vehicle = document.getElementById("veh-" + visitId).value.trim();
+      const status = document.getElementById("sts-" + visitId).value;
+      const driverNote = document.getElementById("drv-" + visitId).value.trim();
 
-    function updateStatus(visitId, newStatus) {
-      rootRef.child("visits/" + visitId).update({ status: newStatus });
+      rootRef.child("visits/" + visitId).update({
+        vehicle: vehicle,
+        status: status,
+        driverNote: driverNote
+      });
+      alert("✅ Assignment Saved!");
     }
 
     function deleteVisit(visitId) {
-      if (confirm("Kya aap is site visit record ko delete karna chahte hain?")) {
+      if (confirm("Kya aap is site visit ko permanently delete karna chahte hain?")) {
         rootRef.child("visits/" + visitId).remove();
       }
     }
 
+    function clearFilters() {
+      document.getElementById("filterFrom").value = "";
+      document.getElementById("filterTo").value = "";
+      document.getElementById("filterProject").value = "";
+      document.getElementById("filterStatus").value = "";
+      renderVisits();
+    }
+
+    function formatDisplayDate(dStr) {
+      if (!dStr) return "—";
+      const parts = dStr.split("-");
+      if (parts.length === 3 && parts[0].length === 4) {
+        return `${parts[2]}-${parts[1]}-${parts[0]}`;
+      }
+      return dStr;
+    }
+
     function renderVisits() {
-      const tbody = document.getElementById("visitsTableBody");
-      const filterDate = document.getElementById("filterDate").value;
-      tbody.innerHTML = "";
+      const container = document.getElementById("visitsCardsContainer");
+      const fromDate = document.getElementById("filterFrom").value;
+      const toDate = document.getElementById("filterTo").value;
+      const projFilter = document.getElementById("filterProject").value;
+      const statusFilter = document.getElementById("filterStatus").value;
 
-      const list = Object.values(portalData.visits || {}).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+      container.innerHTML = "";
+      const entries = Object.entries(portalData.visits || {}).map(([key, val]) => ({ ...val, _key: val.id || key }));
+      entries.sort((a, b) => (b.createdAt || b._key || "").localeCompare(a.createdAt || a._key || ""));
 
-      list.forEach(v => {
-        if (currentUser.role === "associate" && v.associateId !== currentUser.id) return;
-        const vDate = v.visitDate || v.date || "-";
-        const vTime = v.visitTime || v.time || "-";
-        if (filterDate && vDate !== filterDate) return;
+      let shownCount = 0;
 
+      entries.forEach(v => {
+        if (currentUser.role === "associate" && (v.associateId || "").toLowerCase() !== (currentUser.id || "").toLowerCase()) return;
+
+        const rawDate = v.visitDate || v.date || "";
+        const rawTime = v.visitTime || v.time || "";
+        const proj = v.project || "Magadh Vatika - Ashiyana Digha";
+        const status = v.status || "Pending";
+
+        if (fromDate && rawDate && rawDate < fromDate) return;
+        if (toDate && rawDate && rawDate > toDate) return;
+        if (projFilter && proj !== projFilter) return;
+        if (statusFilter && status !== statusFilter) return;
+
+        shownCount++;
         const paxCount = v.pax || v.visitors || 1;
-        const statusColor = v.status === "Completed" ? "bg-emerald-100 text-emerald-800"
-          : v.status === "Vehicle Assigned" ? "bg-blue-100 text-blue-800"
+        const badgeStyle = status === "Completed" ? "bg-emerald-100 text-emerald-800"
+          : status === "Vehicle Assigned" ? "bg-blue-100 text-blue-800"
+          : status === "Cancelled" ? "bg-red-100 text-red-800"
           : "bg-amber-100 text-amber-800";
 
-        let actions = "-";
-        if (currentUser.role === "reception" || currentUser.role === "admin") {
-          actions = `
-            <div class="flex flex-wrap gap-1">
-              <button onclick="assignVehicle('${v.id}')" class="px-2 py-1 bg-blue-600 text-white rounded text-xs">🚗 Assign</button>
-              <button onclick="updateStatus('${v.id}', 'Completed')" class="px-2 py-1 bg-emerald-700 text-white rounded text-xs">✅ Done</button>
-              ${currentUser.role === "admin" ? `<button onclick="deleteVisit('${v.id}')" class="px-2 py-1 bg-red-600 text-white rounded text-xs">🗑️</button>` : ""}
-            </div>
-          `;
-        }
+        const slipText = encodeURIComponent(
+          `*Helping Human Infratech Pvt. Ltd.*
+` +
+          `*Site Visit Dispatch Slip*
+` +
+          `Client: ${v.clientName || "—"} (${paxCount} Pax)
+` +
+          `Project: ${proj}
+` +
+          `Date & Time: ${formatDisplayDate(rawDate)} ${rawTime}
+` +
+          `Pickup: ${v.pickup || "—"}
+` +
+          `Associate: ${v.associateName || "—"} (${v.associateId || ""})
+` +
+          `Vehicle: ${v.vehicle || "Pending"}
+` +
+          `Driver/Note: ${v.driverNote || "—"}
+` +
+          `Status: ${status}`
+        );
 
-        tbody.innerHTML += `
-          <tr class="hover:bg-slate-50">
-            <td class="p-2.5 font-medium">${vDate}<br><span class="text-xs text-slate-500">${vTime}</span></td>
-            <td class="p-2.5">${v.associateName || "-"}<br><span class="text-xs text-slate-400">${v.associateId || ""}</span></td>
-            <td class="p-2.5 font-semibold">${v.clientName || "-"} (${paxCount} Pax)<br><span class="text-xs text-slate-500">${v.clientPhone || ""}</span></td>
-            <td class="p-2.5">${v.pickup || "-"}</td>
-            <td class="p-2.5 font-medium text-slate-700">${v.vehicle || "Pending"}</td>
-            <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${statusColor}">${v.status || "Pending"}</span></td>
-            <td class="p-2.5">${actions}</td>
-          </tr>
+        const canEdit = currentUser.role === "reception" || currentUser.role === "admin";
+        const canDelete = currentUser.role === "admin";
+
+        container.innerHTML += `
+          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/60 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h4 class="font-bold text-slate-900 text-base">${v.clientName || "Client"} <span class="text-xs font-semibold text-emerald-700">• ${proj}</span></h4>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeStyle}">${status}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200">
+              <div>📅 <b>Date & Time:</b> ${formatDisplayDate(rawDate)} ${rawTime ? "• " + rawTime : ""}</div>
+              <div>📞 <b>Client Phone:</b> ${v.clientPhone || "—"}</div>
+              <div>🤝 <b>Associate:</b> ${v.associateName || "—"} (${v.associateId || "—"})</div>
+              <div>👥 <b>Visitors:</b> ${paxCount} Pax</div>
+              <div>📍 <b>Pickup:</b> ${v.pickup || "—"}</div>
+              <div>💬 <b>Remarks:</b> ${v.remarks || "—"}</div>
+            </div>
+
+            ${canEdit ? `
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Vehicle Type / Number</label>
+                  <input type="text" id="veh-${v._key}" value="${(v.vehicle || "").replace(/"/g, '&quot;')}" placeholder="e.g. Bolero BR01XX1234 / Swift / Own Car" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Dispatch Status</label>
+                  <select id="sts-${v._key}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                    <option value="Pending" ${status === "Pending" ? "selected" : ""}>Pending</option>
+                    <option value="Vehicle Assigned" ${status === "Vehicle Assigned" ? "selected" : ""}>Vehicle Assigned</option>
+                    <option value="Completed" ${status === "Completed" ? "selected" : ""}>Completed</option>
+                    <option value="Cancelled" ${status === "Cancelled" ? "selected" : ""}>Cancelled</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Driver Name / Phone / Note</label>
+                  <input type="text" id="drv-${v._key}" value="${(v.driverNote || "").replace(/"/g, '&quot;')}" placeholder="e.g. Driver Raju 98350XXXXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button onclick="saveAssignment('${v._key}')" class="px-3.5 py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold">✅ Save Assignment</button>
+                <a href="https://wa.me/?text=${slipText}" target="_blank" class="px-3.5 py-2 bg-green-600 hover:bg-green-500 text-white rounded-xl text-xs font-semibold">📲 WhatsApp Slip</a>
+                ${canDelete ? `<button onclick="deleteVisit('${v._key}')" class="px-3.5 py-2 bg-red-600 hover:bg-red-500 text-white rounded-xl text-xs font-semibold">🗑️ Delete</button>` : ""}
+              </div>
+            ` : `
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-white p-3 rounded-xl border border-slate-200">
+                <div>🚗 <b>Vehicle:</b> ${v.vehicle || "Pending"} • <b>Driver/Note:</b> ${v.driverNote || "—"}</div>
+                <a href="https://wa.me/?text=${slipText}" target="_blank" class="px-3 py-1.5 bg-green-600 text-white rounded-lg font-semibold">📲 WhatsApp Slip</a>
+              </div>
+            `}
+          </div>
         `;
       });
 
-      if (!tbody.innerHTML) {
-        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 text-sm">Koi site visit record nahi mila.</td></tr>`;
+      document.getElementById("visitCountLabel").textContent = `${shownCount} Total Visit(s)`;
+      if (!shownCount) {
+        container.innerHTML = `<div class="p-8 text-center text-slate-400 text-sm border border-dashed border-slate-300 rounded-xl">Koi site visit record nahi mila.</div>`;
       }
     }
 
@@ -514,7 +732,7 @@
 
     function addAssociate(e) {
       e.preventDefault();
-      const id = document.getElementById("newAssocId").value.trim().toUpperCase();
+      const id = document.getElementById("newAssocId").value.trim();
       const name = document.getElementById("newAssocName").value.trim();
       const pass = document.getElementById("newAssocPass").value.trim();
       const phone = document.getElementById("newAssocPhone").value.trim();
@@ -532,17 +750,21 @@
     function renderAssociates() {
       const tbody = document.getElementById("associatesTableBody");
       tbody.innerHTML = "";
-      Object.values(portalData.associates || {}).forEach(a => {
-        const msg = encodeURIComponent(`Magadh Vatika Site Visit Portal\nLink: ${window.location.href}\nID: ${a.id}\nPassword: ${a.pass}`);
+      Object.entries(portalData.associates || {}).forEach(([key, a]) => {
+        const uid = a.id || key;
+        const msg = encodeURIComponent(`Magadh Vatika Site Visit Portal
+Link: ${window.location.href}
+Username: ${uid}
+Password: ${a.pass}`);
         const waUrl = a.phone ? `https://wa.me/${a.phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
         tbody.innerHTML += `
           <tr>
-            <td class="p-2.5 font-bold">${a.id}</td>
+            <td class="p-2.5 font-bold">${uid}</td>
             <td class="p-2.5">${a.name}</td>
             <td class="p-2.5 font-mono">${a.pass}</td>
             <td class="p-2.5 flex gap-2">
               <a href="${waUrl}" target="_blank" class="px-2.5 py-1 bg-emerald-600 text-white rounded text-xs font-semibold">📲 WhatsApp ID</a>
-              <button onclick="removeAssociate('${a.id}')" class="px-2.5 py-1 bg-red-100 text-red-700 rounded text-xs font-semibold">Delete</button>
+              <button onclick="removeAssociate('${key}')" class="px-2.5 py-1 bg-red-100 text-red-700 rounded text-xs font-semibold">Delete</button>
             </td>
           </tr>
         `;
@@ -550,20 +772,21 @@
     }
 
     function exportCSV() {
-      const rows = [["Visit ID", "Date", "Time", "Associate ID", "Associate Name", "Client Name", "Phone", "Pax", "Pickup", "Vehicle", "Status"]];
+      const rows = [["Visit ID", "Date", "Time", "Project", "Associate ID", "Associate Name", "Client Name", "Phone", "Pax", "Pickup", "Remarks", "Vehicle", "Driver Note", "Status"]];
       Object.values(portalData.visits || {}).forEach(v => {
         rows.push([
-          v.id, v.visitDate || v.date || "", v.visitTime || v.time || "",
-          v.associateId || "", v.associateName || "", v.clientName || "",
-          v.clientPhone || "", v.pax || v.visitors || 1, v.pickup || "",
-          v.vehicle || "", v.status || ""
+          v.id || "", v.visitDate || v.date || "", v.visitTime || v.time || "",
+          v.project || "", v.associateId || "", v.associateName || "",
+          v.clientName || "", v.clientPhone || "", v.pax || v.visitors || 1,
+          v.pickup || "", v.remarks || "", v.vehicle || "", v.driverNote || "", v.status || ""
         ]);
       });
-      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("
+");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "Magadh_Vatika_Site_Visits_" + new Date().toISOString().slice(0, 10) + ".csv";
+      a.download = "Helping_Human_Site_Visits_" + new Date().toISOString().slice(0, 10) + ".csv";
       a.click();
     }
 
