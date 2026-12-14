@@ -102,7 +102,7 @@
     </div>
   </div>
 
-  <!-- RECEPTIONIST LIVE NOTIFICATION DRAWER (New Booking & Daily 10 AM Alert) -->
+  <!-- RECEPTIONIST LIVE NOTIFICATION DRAWER -->
   <div id="receptionNotifCenter" class="hidden max-w-6xl mx-auto mt-4 px-4 space-y-3"></div>
 
   <!-- Main Container -->
@@ -192,6 +192,30 @@
         </div>
       </div>
 
+      <!-- ANDROID LOCK-SCREEN PUSH SETUP BANNER (Shown to Receptionist / Admin) -->
+      <div id="androidPushSetupCard" class="hidden bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white rounded-3xl p-4 sm:p-5 shadow-md border border-emerald-700/50 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-lg">📱</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-white">Android Lock-Screen Push Notification (App Band Hone Par Bhi Alert)</h3>
+              <p class="text-[11px] text-emerald-200/90">Play Store se free <b>ntfy</b> app install karke neeche diye Topic ko subscribe karein — har booking & 10 AM report seedha phone lock-screen par aayega.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="sendTestAndroidPush()" class="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl text-xs font-extrabold shadow-sm transition">
+              🔔 Send Test Alert
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 bg-white/10 p-3 rounded-2xl text-xs">
+          <span class="font-bold text-emerald-300">ntfy Topic Name:</span>
+          <code id="ntfyTopicDisplay" class="px-2.5 py-1 rounded-lg bg-black/40 font-mono text-amber-300 font-bold select-all">magadh-vatika-dispatch</code>
+          <button onclick="copyNtfyTopic()" class="px-2.5 py-1 bg-white/15 hover:bg-white/25 rounded-lg font-bold">📋 Copy Topic</button>
+          <span class="text-[11px] text-slate-300 sm:ml-auto">Admin Panel → <b>3. All Panel Credentials</b> me Topic badal bhi sakte hain.</span>
+        </div>
+      </div>
+
       <!-- KPI SUMMARY STRIP -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm">
@@ -265,7 +289,7 @@
             <input type="text" id="vRemarks" placeholder="Optional note" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
           <div class="sm:col-span-2 lg:col-span-3 flex justify-end pt-1">
-            <button type="submit" class="bg-gradient-to-r from-emerald-800 to-teal-700 hover:from-emerald-700 hover:to-teal-600 text-white font-bold px-7 py-3 rounded-xl text-sm shadow-md transition">
+            <button type="submit" id="submitVisitBtn" class="bg-gradient-to-r from-emerald-800 to-teal-700 hover:from-emerald-700 hover:to-teal-600 text-white font-bold px-7 py-3 rounded-xl text-sm shadow-md transition">
               Submit Site Visit & Notify Reception
             </button>
           </div>
@@ -274,7 +298,6 @@
 
       <!-- ADMIN: MANAGE PROJECTS, VEHICLES & DRIVERS -->
       <div id="adminProjectsPanel" class="hidden space-y-5">
-        <!-- Projects Box -->
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
           <h3 class="text-base font-extrabold text-slate-900">🏗️ Manage Projects</h3>
           <form onsubmit="addProject(event)" class="flex flex-wrap gap-2.5">
@@ -284,9 +307,7 @@
           <div id="projectsList" class="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden"></div>
         </div>
 
-        <!-- Master Vehicles & Drivers Box (Dropdown options for Receptionist) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- Vehicle Types / Numbers -->
           <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
             <div>
               <h3 class="text-base font-extrabold text-slate-900">🚗 Manage Vehicle Types / Numbers</h3>
@@ -299,7 +320,6 @@
             <div id="vehiclesList" class="divide-y divide-slate-200 border border-slate-200 rounded-2xl overflow-hidden"></div>
           </div>
 
-          <!-- Drivers List -->
           <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
             <div>
               <h3 class="text-base font-extrabold text-slate-900">🧑‍✈️ Manage Drivers List</h3>
@@ -316,16 +336,13 @@
 
       <!-- ADMIN: ALL PANELS USERNAME & PASSWORD MANAGEMENT -->
       <div id="adminTeamPanel" class="hidden space-y-5">
-
-        <!-- Core Panels Username & Password Card -->
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
           <div>
-            <h3 class="text-base font-extrabold text-slate-900">🔐 Core Panels Login Credentials (Admin Control)</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Main Admin, Receptionist (Shalu), aur Management teeno panels ka Username, Password aur Reception WhatsApp number set karein.</p>
+            <h3 class="text-base font-extrabold text-slate-900">🔐 Core Panels Login Credentials & Android Push Topic</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Main Admin, Receptionist (Shalu), Management credentials aur Android ntfy notification topic yahan se set karein.</p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <!-- Main Admin Credentials -->
             <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2.5">
               <span class="text-xs font-extrabold text-slate-800 uppercase block">🛡️ Main Admin Panel</span>
               <div>
@@ -341,9 +358,8 @@
               </button>
             </div>
 
-            <!-- Receptionist Credentials -->
             <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2.5">
-              <span class="text-xs font-extrabold text-slate-800 uppercase block">🚗 Receptionist Panel</span>
+              <span class="text-xs font-extrabold text-slate-800 uppercase block">🚗 Receptionist & Android Push</span>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Receptionist Username</label>
                 <input type="text" id="cfgReceptionUser" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
@@ -356,12 +372,15 @@
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Receptionist WhatsApp (with 91)</label>
                 <input type="tel" id="cfgReceptionPhone" placeholder="919876543210" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
               </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Android Push Topic (ntfy.sh)</label>
+                <input type="text" id="cfgNtfyTopic" placeholder="magadh-vatika-dispatch" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
+              </div>
               <button onclick="saveCoreCreds('reception')" class="w-full py-2.5 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-sm">
-                Save Receptionist Login
+                Save Receptionist & Push
               </button>
             </div>
 
-            <!-- Management Credentials -->
             <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2.5">
               <span class="text-xs font-extrabold text-slate-800 uppercase block">📊 Management Panel</span>
               <div>
@@ -379,7 +398,6 @@
           </div>
         </div>
 
-        <!-- Associates Panel Accounts -->
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
           <div>
             <h3 class="text-base font-extrabold text-slate-900">👤 Associate Panel Accounts (Create / Edit / Delete)</h3>
@@ -459,13 +477,13 @@
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">Project</label>
-            <select id="filterProject" onchange="renderVisits()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+            <select id="filterProject" onchange="renderVisits(false)" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
               <option value="">All Projects</option>
             </select>
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">Status</label>
-            <select id="filterStatus" onchange="renderVisits()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+            <select id="filterStatus" onchange="renderVisits(false)" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
               <option value="">All Statuses</option>
               <option value="Pending">Pending</option>
               <option value="Vehicle Assigned">Vehicle Assigned</option>
@@ -512,6 +530,7 @@
     let syncTimer = null;
     let clockTimer = null;
     let knownVisitIds = null;
+    let dirtyDrafts = {};
 
     let portalData = {
       config: {
@@ -520,6 +539,7 @@
         receptionUser: "shalu",
         receptionPass: "111",
         receptionPhone: "",
+        ntfyTopic: "magadh-vatika-dispatch",
         managementUser: "mgmt",
         managementPass: "222"
       },
@@ -548,7 +568,44 @@
       visits: {}
     };
 
-    // Soft notification beep using Web Audio API
+    // Send real Android lock-screen push notification via ntfy.sh (works even when Chrome/App is completely closed)
+    async function sendAndroidNtfyPush(title, message, priority = "high", tags = "car,bell") {
+      const topic = (portalData.config.ntfyTopic || "magadh-vatika-dispatch").trim();
+      if (!topic) return;
+      try {
+        await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
+          method: "POST",
+          headers: {
+            "Title": title,
+            "Priority": priority,
+            "Tags": tags,
+            "Click": window.location.href
+          },
+          body: message
+        });
+      } catch (e) {
+        console.warn("ntfy push skipped:", e);
+      }
+    }
+
+    function copyNtfyTopic() {
+      const topic = (portalData.config.ntfyTopic || "magadh-vatika-dispatch").trim();
+      navigator.clipboard?.writeText(topic);
+      alert(`Topic "${topic}" copied! Android phone par ntfy app khol kar "+" dabayein aur yeh topic paste karke Subscribe karein.`);
+    }
+
+    async function sendTestAndroidPush() {
+      const topic = (portalData.config.ntfyTopic || "magadh-vatika-dispatch").trim();
+      await sendAndroidNtfyPush(
+        "Test Alert: Helping Human Infratech",
+        `Android Lock-Screen Notification active hai! (Topic: ${topic})`,
+        "high",
+        "white_check_mark,car"
+      );
+      alert(`✅ Test push notification bhej diya gaya hai!
+Agar Android phone me ntfy app par "${topic}" subscribed hai toh abhi lock-screen par notification aa gaya hoga.`);
+    }
+
     function playAlertChime() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -738,6 +795,12 @@
       localStorage.setItem(storageKey, "1");
       playAlertChime();
       sendBrowserNotif("10:00 AM Daily Site Visit Report", `Today (${formatDisplayDate(todayStr)}): ${todayVisits.length} Booking(s), ${totalPax} Visitors`);
+      sendAndroidNtfyPush(
+        `10 AM Report: ${todayVisits.length} Booking(s) Today`,
+        summaryText.replace(/\*/g, ""),
+        "high",
+        "calendar,car"
+      );
     }
 
     function check10AMClock() {
@@ -756,6 +819,7 @@
           receptionUser: "shalu",
           receptionPass: "111",
           receptionPhone: "",
+          ntfyTopic: "magadh-vatika-dispatch",
           managementUser: "mgmt",
           managementPass: "222"
         }, val.config || {});
@@ -792,7 +856,7 @@
         portalData.visits = incomingVisits;
       }
       populateProjectDropdowns();
-      refreshUI();
+      refreshUI(true);
     }
 
     async function fetchViaREST() {
@@ -846,7 +910,7 @@
     function initSync() {
       fetchViaREST();
       if (syncTimer) clearInterval(syncTimer);
-      syncTimer = setInterval(fetchViaREST, 5000);
+      syncTimer = setInterval(fetchViaREST, 6000);
       if (clockTimer) clearInterval(clockTimer);
       clockTimer = setInterval(check10AMClock, 30000);
     }
@@ -940,17 +1004,19 @@
         }
       }
 
+      dirtyDrafts = {};
       requestBrowserNotifPermission();
       document.getElementById("loginCard").classList.add("hidden");
       document.getElementById("roleTabsBar").classList.add("hidden");
       document.getElementById("dashboardSection").classList.remove("hidden");
       document.getElementById("vDate").valueAsDate = new Date();
-      refreshUI();
+      refreshUI(false);
       check10AMClock();
     }
 
     function logout() {
       currentUser = null;
+      dirtyDrafts = {};
       document.getElementById("loginPass").value = "";
       document.getElementById("dashboardSection").classList.add("hidden");
       document.getElementById("receptionNotifCenter").classList.add("hidden");
@@ -969,10 +1035,10 @@
           btn.className = "py-3 px-3 rounded-2xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition";
         }
       });
-      refreshUI();
+      refreshUI(false);
     }
 
-    function refreshUI() {
+    function refreshUI(isFromPoll = false) {
       if (!currentUser) return;
       document.getElementById("roleBadge").textContent = currentUser.role.toUpperCase();
       document.getElementById("sessionUserTag").textContent = `@${currentUser.id}`;
@@ -986,6 +1052,8 @@
       const isAdmin = currentUser.role === "admin";
       const isReceptionOrAdmin = currentUser.role === "reception" || isAdmin;
       document.getElementById("dailyDigestBtn").classList.toggle("hidden", !isReceptionOrAdmin);
+      document.getElementById("androidPushSetupCard").classList.toggle("hidden", !isReceptionOrAdmin);
+      document.getElementById("ntfyTopicDisplay").textContent = portalData.config.ntfyTopic || "magadh-vatika-dispatch";
       document.getElementById("adminSubNav").classList.toggle("hidden", !isAdmin);
       document.getElementById("associatePanel").classList.toggle("hidden", currentUser.role !== "associate");
 
@@ -994,29 +1062,32 @@
         document.getElementById("adminProjectsPanel").classList.toggle("hidden", adminSubTab !== "projects");
         document.getElementById("adminTeamPanel").classList.toggle("hidden", adminSubTab !== "team");
 
-        document.getElementById("cfgAdminUser").value = portalData.config.adminUser || "admin";
-        document.getElementById("cfgAdminPass").value = portalData.config.adminPass || "999";
-        document.getElementById("cfgReceptionUser").value = portalData.config.receptionUser || "shalu";
-        document.getElementById("cfgReceptionPass").value = portalData.config.receptionPass || "111";
-        document.getElementById("cfgReceptionPhone").value = portalData.config.receptionPhone || "";
-        document.getElementById("cfgMgmtUser").value = portalData.config.managementUser || "mgmt";
-        document.getElementById("cfgMgmtPass").value = portalData.config.managementPass || "222";
-
+        if (!isFromPoll) {
+          document.getElementById("cfgAdminUser").value = portalData.config.adminUser || "admin";
+          document.getElementById("cfgAdminPass").value = portalData.config.adminPass || "999";
+          document.getElementById("cfgReceptionUser").value = portalData.config.receptionUser || "shalu";
+          document.getElementById("cfgReceptionPass").value = portalData.config.receptionPass || "111";
+          document.getElementById("cfgReceptionPhone").value = portalData.config.receptionPhone || "";
+          document.getElementById("cfgNtfyTopic").value = portalData.config.ntfyTopic || "magadh-vatika-dispatch";
+          document.getElementById("cfgMgmtUser").value = portalData.config.managementUser || "mgmt";
+          document.getElementById("cfgMgmtPass").value = portalData.config.managementPass || "222";
+          renderAssociates();
+        }
         renderProjects();
         renderVehiclesAndDrivers();
-        renderAssociates();
       } else {
         document.getElementById("visitsRegisterPanel").classList.remove("hidden");
         document.getElementById("adminProjectsPanel").classList.add("hidden");
         document.getElementById("adminTeamPanel").classList.add("hidden");
       }
 
-      renderVisits();
+      renderVisits(isFromPoll);
     }
 
     function populateProjectDropdowns() {
       const vProj = document.getElementById("vProject");
       const fProj = document.getElementById("filterProject");
+      const currentV = vProj.value;
       const currentFilter = fProj.value;
 
       vProj.innerHTML = "";
@@ -1026,6 +1097,7 @@
         vProj.innerHTML += `<option value="${p}">${p}</option>`;
         fProj.innerHTML += `<option value="${p}">${p}</option>`;
       });
+      if (currentV && (portalData.projects || []).includes(currentV)) vProj.value = currentV;
       fProj.value = currentFilter;
     }
 
@@ -1116,19 +1188,32 @@
 
     async function createVisit(e) {
       e.preventDefault();
+      const btn = document.getElementById("submitVisitBtn");
+      btn.disabled = true;
+      btn.textContent = "Submitting & Sending Notification...";
+
       const id = "SV" + Date.now();
+      const clientName = document.getElementById("vClientName").value.trim();
+      const clientPhone = document.getElementById("vClientPhone").value.trim();
+      const project = document.getElementById("vProject").value;
+      const visitDate = document.getElementById("vDate").value;
+      const visitTime = document.getElementById("vTime").value;
+      const pax = Number(document.getElementById("vPax").value) || 1;
+      const pickup = document.getElementById("vPickup").value.trim();
+      const remarks = document.getElementById("vRemarks").value.trim();
+
       const visitObj = {
         id: id,
         associateId: currentUser.id,
         associateName: currentUser.name,
-        clientName: document.getElementById("vClientName").value.trim(),
-        clientPhone: document.getElementById("vClientPhone").value.trim(),
-        project: document.getElementById("vProject").value,
-        visitDate: document.getElementById("vDate").value,
-        visitTime: document.getElementById("vTime").value,
-        pax: Number(document.getElementById("vPax").value) || 1,
-        pickup: document.getElementById("vPickup").value.trim(),
-        remarks: document.getElementById("vRemarks").value.trim(),
+        clientName: clientName,
+        clientPhone: clientPhone,
+        project: project,
+        visitDate: visitDate,
+        visitTime: visitTime,
+        pax: pax,
+        pickup: pickup,
+        remarks: remarks,
         vehicle: "",
         driverNote: "",
         status: "Pending",
@@ -1136,20 +1221,68 @@
       };
 
       const ok = await writePathREST(`visits/${id}`, visitObj, "PUT");
+      btn.disabled = false;
+      btn.textContent = "Submit Site Visit & Notify Reception";
+
       if (ok) {
+        // Send instant Android lock-screen push notification to Receptionist via ntfy.sh
+        const pushMsg =
+          `Client: ${clientName} (${pax} Pax)\n` +
+          `Phone: ${clientPhone || "—"}\n` +
+          `Project: ${project}\n` +
+          `Date & Time: ${formatDisplayDate(visitDate)} ${visitTime}\n` +
+          `Pickup: ${pickup}\n` +
+          `Associate: ${currentUser.name} (${currentUser.id})` +
+          (remarks ? `\nRemarks: ${remarks}` : "");
+
+        await sendAndroidNtfyPush(
+          `New Booking: ${clientName} (${pax} Pax)`,
+          pushMsg,
+          "urgent",
+          "car,bell"
+        );
+
         e.target.reset();
         document.getElementById("vDate").valueAsDate = new Date();
-        alert("✅ Site Visit scheduled! Receptionist ko live notification bhej diya gaya hai.");
+        alert("✅ Site Visit scheduled! Receptionist ke Android phone aur portal par live notification bhej diya gaya hai.");
       }
     }
 
+    function markVisitDirty(visitId) {
+      const vehEl = document.getElementById("veh-" + visitId);
+      const drvEl = document.getElementById("drv-" + visitId);
+      const noteEl = document.getElementById("note-" + visitId);
+      const stsEl = document.getElementById("sts-" + visitId);
+      if (!vehEl || !drvEl || !noteEl || !stsEl) return;
+
+      dirtyDrafts[visitId] = {
+        veh: vehEl.value,
+        drv: drvEl.value,
+        note: noteEl.value,
+        sts: stsEl.value
+      };
+
+      const badge = document.getElementById("dirty-badge-" + visitId);
+      if (badge) badge.classList.remove("hidden");
+    }
+
     async function saveAssignment(visitId) {
-      const vehSel = document.getElementById("veh-" + visitId).value.trim();
-      const drvSel = document.getElementById("drv-" + visitId).value.trim();
-      const extraNote = document.getElementById("note-" + visitId).value.trim();
-      const status = document.getElementById("sts-" + visitId).value;
+      const vehEl = document.getElementById("veh-" + visitId);
+      const drvEl = document.getElementById("drv-" + visitId);
+      const noteEl = document.getElementById("note-" + visitId);
+      const stsEl = document.getElementById("sts-" + visitId);
+
+      const vehSel = vehEl ? vehEl.value.trim() : "";
+      const drvSel = drvEl ? drvEl.value.trim() : "";
+      const extraNote = noteEl ? noteEl.value.trim() : "";
+      let status = stsEl ? stsEl.value : "Pending";
+
+      if (status === "Pending" && (vehSel || drvSel)) {
+        status = "Vehicle Assigned";
+      }
 
       const combinedDriverNote = [drvSel, extraNote].filter(Boolean).join(" • ");
+      delete dirtyDrafts[visitId];
 
       const ok = await writePathREST(`visits/${visitId}`, {
         vehicle: vehSel,
@@ -1157,11 +1290,14 @@
         driverNote: combinedDriverNote
       }, "PATCH");
 
-      if (ok) alert("✅ Assignment Saved & Synced!");
+      if (ok) {
+        alert("✅ Assignment Saved & Synced!");
+      }
     }
 
     async function deleteVisit(visitId) {
       if (confirm("Kya aap is site visit ko permanently delete karna chahte hain?")) {
+        delete dirtyDrafts[visitId];
         await writePathREST(`visits/${visitId}`, null, "DELETE");
       }
     }
@@ -1189,7 +1325,7 @@
         document.getElementById("filterFrom").value = "";
         document.getElementById("filterTo").value = "";
       }
-      renderVisits();
+      renderVisits(false);
     }
 
     function onManualDateChange() {
@@ -1197,7 +1333,7 @@
       ["all", "today", "tomorrow"].forEach(m => {
         document.getElementById("qpill-" + m).className = "px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-emerald-50 transition";
       });
-      renderVisits();
+      renderVisits(false);
     }
 
     function clearFilters() {
@@ -1206,14 +1342,17 @@
       applyQuickDate("all");
     }
 
-    function renderVisits() {
+    function renderVisits(isFromPoll = false) {
+      if (isFromPoll && document.activeElement && document.activeElement.closest("#visitsCardsContainer")) {
+        return;
+      }
+
       const container = document.getElementById("visitsCardsContainer");
       const fromDate = document.getElementById("filterFrom").value;
       const toDate = document.getElementById("filterTo").value;
       const projFilter = document.getElementById("filterProject").value;
       const statusFilter = document.getElementById("filterStatus").value;
 
-      container.innerHTML = "";
       const entries = Object.entries(portalData.visits || {}).map(([key, val]) => ({ ...val, _key: key }));
       entries.sort((a, b) => (b.createdAt || b._key || "").localeCompare(a.createdAt || a._key || ""));
 
@@ -1228,10 +1367,14 @@
       const todayISO = getLocalDateISO(0);
       const tomorrowISO = getLocalDateISO(1);
 
+      let cardsHtml = "";
+
       entries.forEach(v => {
         if (currentUser.role === "associate" && (v.associateId || "").toLowerCase() !== (currentUser.id || "").toLowerCase()) return;
 
-        const status = v.status || "Pending";
+        const draft = dirtyDrafts[v._key];
+        const status = draft ? draft.sts : (v.status || "Pending");
+
         totalCount++;
         if (status === "Pending") pendingCount++;
         else if (status === "Vehicle Assigned") assignedCount++;
@@ -1264,8 +1407,7 @@
           ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-600 text-white uppercase">Tomorrow</span>`
           : "";
 
-        // Build Vehicle Dropdown options
-        const curVeh = v.vehicle || "";
+        const curVeh = draft ? draft.veh : (v.vehicle || "");
         let vehOptions = `<option value="">-- Select Vehicle --</option>`;
         vehicleMaster.forEach(opt => {
           vehOptions += `<option value="${opt.replace(/"/g, '&quot;')}" ${curVeh === opt ? "selected" : ""}>${opt}</option>`;
@@ -1274,19 +1416,24 @@
           vehOptions += `<option value="${curVeh.replace(/"/g, '&quot;')}" selected>${curVeh}</option>`;
         }
 
-        // Split existing driverNote into matching driver dropdown + extra note
         const fullDrvNote = v.driverNote || "";
         let matchedDriver = "";
         let extraNoteVal = fullDrvNote;
-        for (const dOpt of driverMaster) {
-          if (fullDrvNote === dOpt) {
-            matchedDriver = dOpt;
-            extraNoteVal = "";
-            break;
-          } else if (fullDrvNote.startsWith(dOpt + " • ")) {
-            matchedDriver = dOpt;
-            extraNoteVal = fullDrvNote.slice((dOpt + " • ").length);
-            break;
+
+        if (draft) {
+          matchedDriver = draft.drv;
+          extraNoteVal = draft.note;
+        } else {
+          for (const dOpt of driverMaster) {
+            if (fullDrvNote === dOpt) {
+              matchedDriver = dOpt;
+              extraNoteVal = "";
+              break;
+            } else if (fullDrvNote.startsWith(dOpt + " • ")) {
+              matchedDriver = dOpt;
+              extraNoteVal = fullDrvNote.slice((dOpt + " • ").length);
+              break;
+            }
           }
         }
 
@@ -1294,6 +1441,11 @@
         driverMaster.forEach(opt => {
           drvOptions += `<option value="${opt.replace(/"/g, '&quot;')}" ${matchedDriver === opt ? "selected" : ""}>${opt}</option>`;
         });
+        if (matchedDriver && !driverMaster.includes(matchedDriver)) {
+          drvOptions += `<option value="${matchedDriver.replace(/"/g, '&quot;')}" selected>${matchedDriver}</option>`;
+        }
+
+        const displayDrvNote = [matchedDriver, extraNoteVal].filter(Boolean).join(" • ");
 
         const slipText = encodeURIComponent(
           `*Helping Human Infratech Pvt. Ltd.*\n` +
@@ -1305,20 +1457,21 @@
           `Pickup: ${v.pickup || "—"}\n` +
           `Associate: ${v.associateName || "—"} (${v.associateId || ""})\n` +
           `Vehicle: ${curVeh || "Pending"}\n` +
-          `Driver/Note: ${fullDrvNote || "—"}\n` +
+          `Driver/Note: ${displayDrvNote || "—"}\n` +
           `Status: ${status}`
         );
 
         const canEdit = currentUser.role === "reception" || currentUser.role === "admin";
         const canDelete = currentUser.role === "admin";
 
-        container.innerHTML += `
+        cardsHtml += `
           <div class="border border-slate-200 ${borderAccent} rounded-2xl p-4 sm:p-5 bg-white shadow-sm hover:shadow-md transition space-y-3.5">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
                   <h4 class="font-extrabold text-slate-900 text-base sm:text-lg">${v.clientName || "Client"}</h4>
                   ${dayTag}
+                  <span id="dirty-badge-${v._key}" class="${draft ? "" : "hidden"} px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">✏️ Unsaved — Click Save</span>
                 </div>
                 <span class="inline-block mt-1 text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 rounded-lg">${proj}</span>
               </div>
@@ -1338,23 +1491,23 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">Vehicle Type / Number</label>
-                  <select id="veh-${v._key}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                  <select id="veh-${v._key}" onchange="markVisitDirty('${v._key}')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
                     ${vehOptions}
                   </select>
                 </div>
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">Assign Driver</label>
-                  <select id="drv-${v._key}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                  <select id="drv-${v._key}" onchange="markVisitDirty('${v._key}')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
                     ${drvOptions}
                   </select>
                 </div>
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">Extra Note (Optional)</label>
-                  <input type="text" id="note-${v._key}" value="${extraNoteVal.replace(/"/g, '&quot;')}" placeholder="Driver phone / note" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+                  <input type="text" id="note-${v._key}" oninput="markVisitDirty('${v._key}')" value="${extraNoteVal.replace(/"/g, '&quot;')}" placeholder="Driver phone / note" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
                 </div>
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-1">Dispatch Status</label>
-                  <select id="sts-${v._key}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                  <select id="sts-${v._key}" onchange="markVisitDirty('${v._key}')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
                     <option value="Pending" ${status === "Pending" ? "selected" : ""}>Pending</option>
                     <option value="Vehicle Assigned" ${status === "Vehicle Assigned" ? "selected" : ""}>Vehicle Assigned</option>
                     <option value="Completed" ${status === "Completed" ? "selected" : ""}>Completed</option>
@@ -1369,7 +1522,7 @@
               </div>
             ` : `
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-emerald-50/60 p-3 rounded-xl border border-emerald-200/80">
-                <div>🚗 <b>Vehicle:</b> ${curVeh || "Pending"} &nbsp;|&nbsp; <b>Driver/Note:</b> ${fullDrvNote || "—"}</div>
+                <div>🚗 <b>Vehicle:</b> ${curVeh || "Pending"} &nbsp;|&nbsp; <b>Driver/Note:</b> ${displayDrvNote || "—"}</div>
                 <a href="https://wa.me/?text=${slipText}" target="_blank" class="px-3.5 py-1.5 bg-green-600 hover:bg-green-500 text-white rounded-lg font-bold shadow-sm">📲 WhatsApp Slip</a>
               </div>
             `}
@@ -1385,6 +1538,8 @@
 
       if (!shownCount) {
         container.innerHTML = `<div class="p-10 text-center text-slate-400 text-sm border border-dashed border-slate-300 rounded-2xl">Koi site visit record nahi mila.</div>`;
+      } else {
+        container.innerHTML = cardsHtml;
       }
     }
 
@@ -1399,8 +1554,9 @@
         const u = document.getElementById("cfgReceptionUser").value.trim();
         const p = document.getElementById("cfgReceptionPass").value.trim();
         const ph = document.getElementById("cfgReceptionPhone").value.trim();
+        const tp = document.getElementById("cfgNtfyTopic").value.trim() || "magadh-vatika-dispatch";
         if (!u || !p) return alert("Username aur Password dono bharna zaroori hai!");
-        patch = { receptionUser: u, receptionPass: p, receptionPhone: ph };
+        patch = { receptionUser: u, receptionPass: p, receptionPhone: ph, ntfyTopic: tp };
       } else if (type === "management") {
         const u = document.getElementById("cfgMgmtUser").value.trim();
         const p = document.getElementById("cfgMgmtPass").value.trim();
@@ -1409,7 +1565,7 @@
       }
 
       const ok = await writePathREST("config", patch, "PATCH");
-      if (ok) alert("✅ Panel Credentials updated!");
+      if (ok) alert("✅ Credentials & Settings updated!");
     }
 
     async function addAssociate(e) {
