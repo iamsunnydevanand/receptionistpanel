@@ -9,6 +9,7 @@
   <!-- Official Google Firebase SDK (Compat v10 for Single-File HTML) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
   <style>
     :root {
@@ -502,9 +503,8 @@
   <main class="container">
 
     <div id="firebaseRulesAlert" class="alert-banner hidden">
-      <strong>⚠️ Firebase Database Rules Locked (Permission Denied):</strong><br/>
-      Aapke Firebase Realtime Database ke <strong>Rules</strong> abhi <code>false</code> hain, isliye cloud sync ruka hua hai.
-      Firebase Console → <strong>Realtime Database → Rules</strong> me jaakar <code>".read": true, ".write": true</code> karke <strong>Publish</strong> dabayein.
+      <strong>🔒 Firebase Database Rules Locked (Permission Denied):</strong><br/>
+      Agar aapne Rules me <code>"auth != null"</code> lagaya hai, toh Firebase Console → <strong>Authentication → Sign-in method → Anonymous</strong> ko <strong>Enable</strong> karein (ya Rules me <code>".read": true, ".write": true</code> rakh kar <strong>Publish</strong> dabayein).
     </div>
 
     <!-- ==================== 1. ASSOCIATE PANEL ==================== -->
@@ -1150,17 +1150,49 @@
       pill.textContent = label;
     }
 
+    function normalizeVisit(v, idx) {
+      if (!v || typeof v !== "object") return null;
+      return {
+        ...v,
+        id: v.id || ("vis_legacy_" + idx),
+        projectName: v.projectName || v.project || "Magadh Vatika",
+        clientName: v.clientName || v.client || "Client",
+        clientPhone: v.clientPhone || v.phone || v.mobile || "—",
+        visitDate: v.visitDate || v.date || "",
+        visitTime: v.visitTime || v.time || "",
+        pax: Number(v.pax ?? v.visitors ?? v.persons ?? 1) || 1,
+        pickupLocation: v.pickupLocation || v.pickup || "—",
+        remarks: v.remarks || v.note || "",
+        associateUsername: v.associateUsername || v.associateId || "",
+        associateName: v.associateName || v.associate || v.associateUsername || "Associate",
+        vehicleAssigned: v.vehicleAssigned || v.vehicle || "",
+        dispatchStatus: v.dispatchStatus || v.status || "Pending Vehicle",
+        receptionNote: v.receptionNote || v.driverNote || "",
+        leadOutcome: v.leadOutcome || "Scheduled"
+      };
+    }
+
     function normalizeState(data) {
       const def = getDefaultState();
       if (!data || typeof data !== "object") return def;
+      const rawVisits = Array.isArray(data.visits)
+        ? data.visits
+        : (data.visits && typeof data.visits === "object" ? Object.values(data.visits) : []);
+      const rawUsers = Array.isArray(data.users)
+        ? data.users
+        : (data.users && typeof data.users === "object" ? Object.values(data.users) : []);
+      const rawProjects = Array.isArray(data.projects)
+        ? data.projects
+        : (data.projects && typeof data.projects === "object" ? Object.values(data.projects) : []);
+
       return {
         adminPassword: data.adminPassword !== undefined && data.adminPassword !== "" ? String(data.adminPassword) : def.adminPassword,
         receptionist: data.receptionist && typeof data.receptionist === "object"
           ? { ...def.receptionist, ...data.receptionist }
           : def.receptionist,
-        users: Array.isArray(data.users) ? data.users : [],
-        projects: Array.isArray(data.projects) && data.projects.length > 0 ? data.projects : def.projects,
-        visits: Array.isArray(data.visits) ? data.visits : [],
+        users: rawUsers,
+        projects: rawProjects.length > 0 ? rawProjects : def.projects,
+        visits: rawVisits.map((v, i) => normalizeVisit(v, i)).filter(Boolean),
         updatedAt: data.updatedAt || Date.now()
       };
     }
@@ -1179,11 +1211,25 @@
     }
 
     // ==================== REAL-TIME FIREBASE WEBSOCKET LISTENER ====================
-    function startFirebaseRealtimeListener() {
+    async function ensureFirebaseAuth() {
+      try {
+        if (window.firebase && firebase.auth) {
+          if (!firebase.auth().currentUser) {
+            await firebase.auth().signInAnonymously();
+          }
+        }
+      } catch (authErr) {
+        console.warn("Anonymous auth skipped/disabled:", authErr.code || authErr.message);
+      }
+    }
+
+    async function startFirebaseRealtimeListener() {
       if (!dbRef) {
         setSyncStatus("error", "⚠️ SDK Offline");
         return;
       }
+
+      await ensureFirebaseAuth();
 
       // Monitor connection status
       firebase.database().ref(".info/connected").on("value", (snap) => {
@@ -1266,12 +1312,13 @@
         });
     }
 
-    function forcePushAndVerify() {
+    async function forcePushAndVerify() {
       if (!dbRef) {
         showToast("⚠️ Firebase not connected. Check internet connection.");
         return;
       }
       setSyncStatus("syncing", "⏳ Syncing...");
+      await ensureFirebaseAuth();
       dbRef.once("value")
         .then((snap) => {
           document.getElementById("firebaseRulesAlert").classList.add("hidden");
