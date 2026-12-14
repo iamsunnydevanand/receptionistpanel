@@ -2,2303 +2,572 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>Magadh Vatika — Site Visit & Vehicle Portal | Helping Human Infratech Pvt. Ltd.</title>
-
-  <!-- Official Google Firebase SDK (Compat v10 for Single-File HTML) -->
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magadh Vatika Site Visits — Helping Human Infratech Pvt. Ltd.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
   <style>
-    :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #1e3a8a;
-      --primary-hover: #172554;
-      --success: #15803d;
-      --success-bg: #dcfce7;
-      --warn: #b45309;
-      --warn-bg: #fef3c7;
-      --danger: #b91c1c;
-      --danger-bg: #fee2e2;
-      --info: #1d4ed8;
-      --info-bg: #dbeafe;
-      --purple: #6d28d9;
-      --purple-bg: #ede9fe;
-      --radius: 12px;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      font-size: 15px;
-      line-height: 1.45;
-      overflow-x: hidden;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 10px 14px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
-    }
-    .topbar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-    .brand-logo {
-      height: 46px;
-      width: auto;
-      max-width: 190px;
-      object-fit: contain;
-      background: #ffffff;
-      padding: 4px 10px;
-      border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-      display: block;
-    }
-    .header-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 5px;
-      margin-left: auto;
-    }
-    .creator-credit {
-      font-size: 11px;
-      font-weight: 700;
-      color: #e2e8f0;
-      letter-spacing: 0.2px;
-      text-align: right;
-      white-space: nowrap;
-    }
-    @media (max-width: 480px) {
-      .brand-logo { height: 40px; max-width: 150px; padding: 3px 8px; }
-      .creator-credit { font-size: 10px; }
-    }
-
-    .sync-bar { display: flex; align-items: center; gap: 6px; }
-    .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-    }
-    .sync-pill.live { background: #14532d; border-color: #22c55e; color: #bbf7d0; }
-    .sync-pill.syncing { background: #78350f; border-color: #f59e0b; color: #fef3c7; }
-    .sync-pill.error { background: #7f1d1d; border-color: #ef4444; color: #fecaca; }
-
-    .btn-sync-now {
-      background: #1e293b;
-      color: #e2e8f0;
-      border: 1px solid #475569;
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .role-nav-wrap {
-      background: #1e293b;
-      padding: 8px 12px;
-      border-bottom: 1px solid #334155;
-    }
-    .role-nav {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-    .role-tab {
-      border: 1px solid #334155;
-      background: #0f172a;
-      color: #cbd5e1;
-      padding: 9px 6px;
-      border-radius: 9px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-    .role-tab.active {
-      background: #2563eb;
-      border-color: #60a5fa;
-      color: #ffffff;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 14px 96px;
-    }
-
-    .alert-banner {
-      background: #fef2f2;
-      border: 1px solid #ef4444;
-      color: #991b1b;
-      padding: 12px 14px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      font-size: 13.5px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-    .card-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .card-title { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--text); }
-
-    .login-logo-box {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: 12px;
-      padding: 6px;
-    }
-    .login-logo-box img {
-      max-height: 64px;
-      max-width: 220px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    @media (max-width: 720px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .role-tab { font-size: 11.5px; padding: 8px 4px; }
-    }
-
-    .form-group { display: flex; flex-direction: column; gap: 5px; }
-    label { font-size: 12.5px; font-weight: 700; color: #334155; }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #94a3b8;
-      border-radius: 8px;
-      font-size: 14.5px;
-      color: var(--text);
-      background: #ffffff;
-      font-family: inherit;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-    }
-
-    .pass-wrap { position: relative; display: flex; align-items: center; }
-    .pass-wrap input { padding-right: 44px; }
-    .pass-toggle {
-      position: absolute;
-      right: 8px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 16px;
-      padding: 4px 6px;
-      color: #475569;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 15px;
-      border-radius: 8px;
-      border: none;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-success { background: #16a34a; color: #fff; }
-    .btn-wa { background: #15803d; color: #fff; }
-    .btn-danger { background: #dc2626; color: #fff; }
-    .btn-outline { background: #fff; color: #1e293b; border: 1px solid #94a3b8; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
-    .btn-block { width: 100%; }
-
-    .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .sub-tab {
-      padding: 8px 13px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #334155;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .sub-tab.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
-
-    .user-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-    }
-    .user-banner-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      gap: 8px;
-      background: #f8fafc;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid #e2e8f0;
-      margin-bottom: 12px;
-    }
-    .chip-group { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
-    .chip {
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      color: #334155;
-      cursor: pointer;
-    }
-    .chip.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
-
-    .visit-list { display: flex; flex-direction: column; gap: 12px; }
-    .visit-card {
-      border: 1px solid #cbd5e1;
-      border-left: 5px solid #2563eb;
-      border-radius: 10px;
-      padding: 13px;
-      background: #ffffff;
-    }
-    .visit-card.status-Pending-Vehicle { border-left-color: #d97706; }
-    .visit-card.status-Vehicle-Assigned { border-left-color: #2563eb; }
-    .visit-card.status-Dispatched { border-left-color: #7c3aed; }
-    .visit-card.status-Completed { border-left-color: #16a34a; }
-    .visit-card.status-Cancelled { border-left-color: #dc2626; opacity: 0.85; }
-
-    .visit-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 800;
-    }
-    .badge-pending { background: var(--warn-bg); color: var(--warn); }
-    .badge-assigned { background: var(--info-bg); color: var(--info); }
-    .badge-dispatched { background: var(--purple-bg); color: var(--purple); }
-    .badge-completed { background: var(--success-bg); color: var(--success); }
-    .badge-cancelled { background: var(--danger-bg); color: var(--danger); }
-    .badge-project { background: #e2e8f0; color: #0f172a; }
-
-    .visit-meta {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 6px 12px;
-      font-size: 13px;
-      color: #334155;
-      background: #f8fafc;
-      padding: 9px 11px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-    }
-
-    .dispatch-box {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      padding: 10px;
-      margin-top: 8px;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .kpi-box {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 11px;
-      text-align: center;
-    }
-    .kpi-num { font-size: 22px; font-weight: 800; color: #0f172a; }
-    .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #475569; }
-
-    .table-wrap { width: 100%; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
-    th { background: #f1f5f9; font-weight: 800; color: #1e293b; }
-
-    .toast {
-      position: fixed;
-      bottom: 74px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 9999;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
-      max-width: 92vw;
-      text-align: center;
-      display: none;
-    }
-
-    .mobile-bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #0f172a;
-      border-top: 1px solid #334155;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-      z-index: 45;
-    }
-    .mob-btn {
-      background: none;
-      border: none;
-      color: #94a3b8;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 2px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-    .mob-btn.active { color: #60a5fa; }
-
-    .print-header { display: none; }
-    .hidden { display: none !important; }
-    .login-box { max-width: 430px; margin: 16px auto; }
-    .muted { color: var(--muted); font-size: 12.5px; }
-
-    @media print {
-      .topbar, .role-nav-wrap, .mobile-bottom-bar, .no-print, .user-banner { display: none !important; }
-      body { background: #fff; }
-      .print-header {
-        display: flex !important;
-        align-items: center;
-        justify-content: space-between;
-        border-bottom: 2px solid #0f172a;
-        padding-bottom: 10px;
-        margin-bottom: 14px;
-      }
-      .print-header img { max-height: 52px; width: auto; }
-      .card, .visit-card { box-shadow: none; border: 1px solid #999; break-inside: avoid; }
-    }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .tab-active { background-color: #065f46; color: #ffffff; border-color: #065f46; }
   </style>
 </head>
-<body>
-
-  <!-- Printable Letterhead -->
-  <div class="print-header">
-    <div>
-      <div style="font-size:18px; font-weight:800;">HELPING HUMAN INFRATECH PVT. LTD.</div>
-      <div style="font-size:13px; color:#334155;">Magadh Vatika Project • Ashiyana Branch, Patna — Site Visit & Dispatch Sheet</div>
-    </div>
-    <img src="logo.png" alt="Helping Human Infratech Logo" onerror="this.style.display='none'" />
-  </div>
+<body class="bg-slate-100 min-h-screen text-slate-800">
 
   <!-- Top Header -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-wrap">
-        <img src="logo.png" alt="Helping Human Infratech Logo" class="brand-logo" onerror="this.style.display='none'" />
+  <header class="bg-emerald-900 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight">Helping Human Infratech Pvt. Ltd.</h1>
+        <p class="text-xs text-emerald-200">Magadh Vatika Direct Selling Division • Ashiyana Branch, Patna</p>
       </div>
-      <div class="header-right">
-        <div class="creator-credit">Made by Sunny Dev Anand • 7667765215</div>
-        <div class="sync-bar">
-          <button type="button" id="syncPill" class="sync-pill syncing" onclick="forcePushAndVerify()">⏳ Connecting...</button>
-          <button type="button" class="btn-sync-now" onclick="forcePushAndVerify()">🔄 Sync Now</button>
-        </div>
+      <div class="flex items-center gap-2">
+        <span id="syncBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500 text-white">
+          ⏳ Connecting...
+        </span>
+        <button onclick="manualSync()" class="px-3 py-1 rounded-lg text-xs font-medium bg-emerald-800 hover:bg-emerald-700 border border-emerald-600">
+          🔄 Sync Now
+        </button>
       </div>
     </div>
   </header>
 
-  <nav class="role-nav-wrap">
-    <div class="role-nav">
-      <button type="button" class="role-tab active" data-role="associate" onclick="switchRole('associate')">👤 Associate</button>
-      <button type="button" class="role-tab" data-role="reception" onclick="switchRole('reception')">🚗 Receptionist</button>
-      <button type="button" class="role-tab" data-role="management" onclick="switchRole('management')">📊 Management</button>
-      <button type="button" class="role-tab" data-role="admin" onclick="switchRole('admin')">🛡️ Main Admin</button>
+  <!-- Alert Banner for Rules Locked -->
+  <div id="rulesAlert" class="hidden max-w-6xl mx-auto mt-4 px-4">
+    <div class="bg-red-50 border-l-4 border-red-600 text-red-800 p-4 rounded-r-lg shadow-sm text-sm">
+      <p class="font-bold">🔒 Firebase Database Rules Locked (Permission Denied):</p>
+      <p class="mt-1">Firebase Console → <b>Authentication → Sign-in method → Anonymous</b> ko <b>Enable</b> karein aur Realtime Database Rules me <code>"magadh_vatika_portal": { ".read": "auth != null", ".write": "auth != null" }</code> publish karein.</p>
     </div>
-  </nav>
-
-  <main class="container">
-
-    <div id="firebaseRulesAlert" class="alert-banner hidden">
-      <strong>🔒 Firebase Database Rules Locked (Permission Denied):</strong><br/>
-      Agar aapne Rules me <code>"auth != null"</code> lagaya hai, toh Firebase Console → <strong>Authentication → Sign-in method → Anonymous</strong> ko <strong>Enable</strong> karein (ya Rules me <code>".read": true, ".write": true</code> rakh kar <strong>Publish</strong> dabayein).
-    </div>
-
-    <!-- ==================== 1. ASSOCIATE PANEL ==================== -->
-    <section id="panel-associate">
-      <div id="assoc-login-card" class="card login-box">
-        <div class="login-logo-box"><img src="logo.png" alt="Helping Human Logo" onerror="this.style.display='none'" /></div>
-        <div class="card-header"><h2 class="card-title">👤 Associate Login</h2></div>
-        <form onsubmit="handleAssociateLogin(event)">
-          <div class="form-group" style="margin-bottom:12px;">
-            <label>Associate Username / ID</label>
-            <input type="text" id="assocLoginUser" placeholder="Enter your username" required autocomplete="username" />
-          </div>
-          <div class="form-group" style="margin-bottom:14px;">
-            <label>Password</label>
-            <div class="pass-wrap">
-              <input type="password" id="assocLoginPass" placeholder="Enter your password" required autocomplete="current-password" />
-              <button type="button" class="pass-toggle" onclick="togglePassVis('assocLoginPass')">👁️</button>
-            </div>
-          </div>
-          <button type="submit" class="btn btn-primary btn-block">Login to Associate Panel</button>
-        </form>
-      </div>
-
-      <div id="assoc-workspace" class="hidden">
-        <div class="user-banner">
-          <div>
-            <strong id="assocWelcomeName">Associate</strong>
-            <div class="muted" id="assocWelcomeMeta">ID: —</div>
-          </div>
-          <div class="user-banner-actions">
-            <button type="button" class="btn btn-outline btn-sm" onclick="toggleSelfPassBox('assocPassBox')">🔑 Change Password</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="logoutRole('associate')">Logout</button>
-          </div>
-        </div>
-
-        <div id="assocPassBox" class="card hidden" style="border-color:#2563eb;">
-          <div class="card-header">
-            <h3 class="card-title">🔑 Change My Password (Any Characters Allowed)</h3>
-            <button type="button" class="btn btn-outline btn-sm" onclick="toggleSelfPassBox('assocPassBox')">✕</button>
-          </div>
-          <form onsubmit="changeOwnPassword(event, 'associate')" class="grid-3">
-            <div class="form-group">
-              <label>Current Password</label>
-              <div class="pass-wrap">
-                <input type="password" id="assocOldPass" required />
-                <button type="button" class="pass-toggle" onclick="togglePassVis('assocOldPass')">👁️</button>
-              </div>
-            </div>
-            <div class="form-group">
-              <label>New Password (Any Text / Numbers / Symbols)</label>
-              <input type="text" id="assocNewPass" placeholder="Type new password" required />
-            </div>
-            <div class="form-group" style="justify-content:flex-end;">
-              <button type="submit" class="btn btn-success">Update Password</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="card">
-          <div class="card-header"><h2 class="card-title">📅 Book New Client Site Visit</h2></div>
-          <form onsubmit="submitSiteVisit(event)">
-            <div class="grid-3" style="margin-bottom:12px;">
-              <div class="form-group">
-                <label>Select Project *</label>
-                <select id="visitProject" required></select>
-              </div>
-              <div class="form-group">
-                <label>Client Full Name *</label>
-                <input type="text" id="visitClientName" placeholder="e.g. Rajesh Kumar" required />
-              </div>
-              <div class="form-group">
-                <label>Client Mobile Number *</label>
-                <input type="tel" id="visitClientPhone" placeholder="10-digit mobile number" required />
-              </div>
-            </div>
-
-            <div class="grid-3" style="margin-bottom:12px;">
-              <div class="form-group">
-                <label>Visit Date *</label>
-                <input type="date" id="visitDate" required />
-              </div>
-              <div class="form-group">
-                <label>Pickup / Visit Time *</label>
-                <input type="time" id="visitTime" value="10:30" required />
-              </div>
-              <div class="form-group">
-                <label>Number of Visitors *</label>
-                <input type="number" id="visitPax" min="1" max="30" value="2" required />
-              </div>
-            </div>
-
-            <div class="grid-2" style="margin-bottom:14px;">
-              <div class="form-group">
-                <label>Pickup Location / Landmark *</label>
-                <input type="text" id="visitPickup" placeholder="e.g. Ashiyana More / Saguna More" required />
-              </div>
-              <div class="form-group">
-                <label>Client Requirement / Remarks</label>
-                <input type="text" id="visitRemarks" placeholder="e.g. 1200 sqft plot, family visit" />
-              </div>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-block">✅ Confirm & Submit Site Visit</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">📋 My Booked Visits</h2>
-            <span class="muted" id="assocVisitCountLabel">0 Visits</span>
-          </div>
-
-          <div class="chip-group">
-            <button type="button" class="chip active" id="assocChip-today" onclick="setAssocDatePreset('today')">Today</button>
-            <button type="button" class="chip" id="assocChip-tomorrow" onclick="setAssocDatePreset('tomorrow')">Tomorrow</button>
-            <button type="button" class="chip" id="assocChip-week" onclick="setAssocDatePreset('week')">This Week</button>
-            <button type="button" class="chip" id="assocChip-all" onclick="setAssocDatePreset('all')">All Visits</button>
-          </div>
-
-          <div class="filter-row">
-            <div class="form-group" style="flex:1; min-width:130px;">
-              <label>From Date</label>
-              <input type="date" id="assocFromDate" onchange="onAssocCustomRange()" />
-            </div>
-            <div class="form-group" style="flex:1; min-width:130px;">
-              <label>To Date</label>
-              <input type="date" id="assocToDate" onchange="onAssocCustomRange()" />
-            </div>
-            <div class="form-group" style="flex:1; min-width:140px;">
-              <label>Project</label>
-              <select id="assocProjectFilter" onchange="renderAssociateVisits()"></select>
-            </div>
-          </div>
-
-          <div id="assocVisitsContainer" class="visit-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 2. RECEPTIONIST PANEL ==================== -->
-    <section id="panel-reception" class="hidden">
-      <div id="recep-login-card" class="card login-box">
-        <div class="login-logo-box"><img src="logo.png" alt="Helping Human Logo" onerror="this.style.display='none'" /></div>
-        <div class="card-header"><h2 class="card-title">🚗 Receptionist Login (Vehicle & Dispatch)</h2></div>
-        <form onsubmit="handleReceptionLogin(event)">
-          <div class="form-group" style="margin-bottom:12px;">
-            <label>Receptionist ID</label>
-            <input type="text" id="recepLoginUser" placeholder="Enter Receptionist ID" required />
-          </div>
-          <div class="form-group" style="margin-bottom:14px;">
-            <label>Password</label>
-            <div class="pass-wrap">
-              <input type="password" id="recepLoginPass" placeholder="Enter Password" required />
-              <button type="button" class="pass-toggle" onclick="togglePassVis('recepLoginPass')">👁️</button>
-            </div>
-          </div>
-          <button type="submit" class="btn btn-primary btn-block">Login to Receptionist Desk</button>
-        </form>
-      </div>
-
-      <div id="recep-workspace" class="hidden">
-        <div class="user-banner">
-          <div>
-            <strong id="recepWelcomeName">Receptionist Desk</strong>
-            <div class="muted">Vehicle Assignment, Driver Slip & Daily Dispatch</div>
-          </div>
-          <div class="user-banner-actions">
-            <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Print / PDF</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="toggleSelfPassBox('recepPassBox')">🔑 Change Password</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="logoutRole('reception')">Logout</button>
-          </div>
-        </div>
-
-        <div id="recepPassBox" class="card hidden" style="border-color:#2563eb;">
-          <div class="card-header">
-            <h3 class="card-title">🔑 Change Receptionist Password</h3>
-            <button type="button" class="btn btn-outline btn-sm" onclick="toggleSelfPassBox('recepPassBox')">✕</button>
-          </div>
-          <form onsubmit="changeOwnPassword(event, 'reception')" class="grid-3">
-            <div class="form-group">
-              <label>Current Password</label>
-              <div class="pass-wrap">
-                <input type="password" id="recepOldPass" required />
-                <button type="button" class="pass-toggle" onclick="togglePassVis('recepOldPass')">👁️</button>
-              </div>
-            </div>
-            <div class="form-group">
-              <label>New Password (Any Text / Numbers / Symbols)</label>
-              <input type="text" id="recepNewPass" placeholder="Type new password" required />
-            </div>
-            <div class="form-group" style="justify-content:flex-end;">
-              <button type="submit" class="btn btn-success">Update Password</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">🚘 Site Visit Queue & Vehicle Dispatch</h2>
-            <span class="muted" id="recepCountLabel">0 Visits</span>
-          </div>
-
-          <div class="chip-group no-print">
-            <button type="button" class="chip active" id="recepChip-today" onclick="setRecepDatePreset('today')">Today</button>
-            <button type="button" class="chip" id="recepChip-tomorrow" onclick="setRecepDatePreset('tomorrow')">Tomorrow</button>
-            <button type="button" class="chip" id="recepChip-pending" onclick="setRecepDatePreset('pending')">Pending Vehicle</button>
-            <button type="button" class="chip" id="recepChip-all" onclick="setRecepDatePreset('all')">All Dates</button>
-          </div>
-
-          <div class="filter-row no-print">
-            <div class="form-group" style="flex:1; min-width:130px;">
-              <label>From Date</label>
-              <input type="date" id="recepFromDate" onchange="onRecepCustomRange()" />
-            </div>
-            <div class="form-group" style="flex:1; min-width:130px;">
-              <label>To Date</label>
-              <input type="date" id="recepToDate" onchange="onRecepCustomRange()" />
-            </div>
-            <div class="form-group" style="flex:1; min-width:140px;">
-              <label>Project</label>
-              <select id="recepProjectFilter" onchange="renderReceptionVisits(true)"></select>
-            </div>
-            <div class="form-group" style="flex:1; min-width:140px;">
-              <label>Status</label>
-              <select id="recepStatusFilter" onchange="renderReceptionVisits(true)">
-                <option value="ALL">All Statuses</option>
-                <option value="Pending Vehicle">Pending Vehicle</option>
-                <option value="Vehicle Assigned">Vehicle Assigned</option>
-                <option value="Dispatched">Dispatched</option>
-                <option value="Completed">Completed</option>
-                <option value="Cancelled">Cancelled</option>
-              </select>
-            </div>
-          </div>
-
-          <div id="recepVisitsContainer" class="visit-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 3. MANAGEMENT PANEL ==================== -->
-    <section id="panel-management" class="hidden">
-      <div id="mgmt-login-card" class="card login-box">
-        <div class="login-logo-box"><img src="logo.png" alt="Helping Human Logo" onerror="this.style.display='none'" /></div>
-        <div class="card-header"><h2 class="card-title">📊 Management Login</h2></div>
-        <form onsubmit="handleMgmtLogin(event)">
-          <div class="form-group" style="margin-bottom:12px;">
-            <label>Management Username / ID</label>
-            <input type="text" id="mgmtLoginUser" placeholder="Enter Management ID" required />
-          </div>
-          <div class="form-group" style="margin-bottom:14px;">
-            <label>Password</label>
-            <div class="pass-wrap">
-              <input type="password" id="mgmtLoginPass" placeholder="Enter Password" required />
-              <button type="button" class="pass-toggle" onclick="togglePassVis('mgmtLoginPass')">👁️</button>
-            </div>
-          </div>
-          <button type="submit" class="btn btn-primary btn-block">Login to Management Dashboard</button>
-        </form>
-      </div>
-
-      <div id="mgmt-workspace" class="hidden">
-        <div class="user-banner">
-          <div>
-            <strong id="mgmtWelcomeName">Management Oversight</strong>
-            <div class="muted" id="mgmtWelcomeMeta">Helping Human Infratech Pvt. Ltd.</div>
-          </div>
-          <div class="user-banner-actions">
-            <button type="button" class="btn btn-success btn-sm" onclick="exportVisitsCSV('mgmt')">📥 Export CSV</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Print</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="toggleSelfPassBox('mgmtPassBox')">🔑 Change Password</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="logoutRole('management')">Logout</button>
-          </div>
-        </div>
-
-        <div id="mgmtPassBox" class="card hidden" style="border-color:#2563eb;">
-          <div class="card-header">
-            <h3 class="card-title">🔑 Change Management Password</h3>
-            <button type="button" class="btn btn-outline btn-sm" onclick="toggleSelfPassBox('mgmtPassBox')">✕</button>
-          </div>
-          <form onsubmit="changeOwnPassword(event, 'management')" class="grid-3">
-            <div class="form-group">
-              <label>Current Password</label>
-              <div class="pass-wrap">
-                <input type="password" id="mgmtOldPass" required />
-                <button type="button" class="pass-toggle" onclick="togglePassVis('mgmtOldPass')">👁️</button>
-              </div>
-            </div>
-            <div class="form-group">
-              <label>New Password (Any Text / Numbers / Symbols)</label>
-              <input type="text" id="mgmtNewPass" placeholder="Type new password" required />
-            </div>
-            <div class="form-group" style="justify-content:flex-end;">
-              <button type="submit" class="btn btn-success">Update Password</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">📈 Site Visit Reports & Date-Range Analytics</h2>
-          </div>
-
-          <div class="chip-group no-print">
-            <button type="button" class="chip active" id="mgmtChip-today" onclick="setMgmtDatePreset('today')">Today</button>
-            <button type="button" class="chip" id="mgmtChip-yesterday" onclick="setMgmtDatePreset('yesterday')">Yesterday</button>
-            <button type="button" class="chip" id="mgmtChip-week" onclick="setMgmtDatePreset('week')">This Week</button>
-            <button type="button" class="chip" id="mgmtChip-month" onclick="setMgmtDatePreset('month')">This Month</button>
-            <button type="button" class="chip" id="mgmtChip-all" onclick="setMgmtDatePreset('all')">All Time</button>
-          </div>
-
-          <div class="filter-row no-print">
-            <div class="form-group" style="flex:1; min-width:130px;">
-              <label>From Date</label>
-              <input type="date" id="mgmtFromDate" onchange="onMgmtCustomRange()" />
-            </div>
-            <div class="form-group" style="flex:1; min-width:130px;">
-              <label>To Date</label>
-              <input type="date" id="mgmtToDate" onchange="onMgmtCustomRange()" />
-            </div>
-            <div class="form-group" style="flex:1; min-width:140px;">
-              <label>Project</label>
-              <select id="mgmtProjectFilter" onchange="renderManagementDashboard()"></select>
-            </div>
-            <div class="form-group" style="flex:1; min-width:140px;">
-              <label>Associate</label>
-              <select id="mgmtAssocFilter" onchange="renderManagementDashboard()"></select>
-            </div>
-          </div>
-
-          <div class="kpi-grid" id="mgmtKpiGrid"></div>
-
-          <h3 style="font-size:14.5px; margin:12px 0 8px;">👥 Associate-Wise Visit Breakdown</h3>
-          <div class="table-wrap" style="margin-bottom:14px;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Associate Name</th>
-                  <th>Total Visits</th>
-                  <th>Completed</th>
-                  <th>Dispatched / Assigned</th>
-                  <th>Pending</th>
-                  <th>Hot / Token Leads</th>
-                </tr>
-              </thead>
-              <tbody id="mgmtAssocTableBody"></tbody>
-            </table>
-          </div>
-
-          <h3 style="font-size:14.5px; margin:12px 0 8px;">📋 Filtered Site Visits List</h3>
-          <div id="mgmtVisitsContainer" class="visit-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 4. MAIN ADMIN PANEL ==================== -->
-    <section id="panel-admin" class="hidden">
-      <div id="admin-login-card" class="card login-box">
-        <div class="login-logo-box"><img src="logo.png" alt="Helping Human Logo" onerror="this.style.display='none'" /></div>
-        <div class="card-header"><h2 class="card-title">🛡️ Main Admin Login</h2></div>
-        <form onsubmit="handleAdminLogin(event)">
-          <div class="form-group" style="margin-bottom:14px;">
-            <label>Admin Master Password</label>
-            <div class="pass-wrap">
-              <input type="password" id="adminLoginPass" placeholder="Enter Admin Password" required />
-              <button type="button" class="pass-toggle" onclick="togglePassVis('adminLoginPass')">👁️</button>
-            </div>
-          </div>
-          <button type="submit" class="btn btn-primary btn-block">Unlock Admin Control Panel</button>
-        </form>
-      </div>
-
-      <div id="admin-workspace" class="hidden">
-        <div class="user-banner">
-          <div>
-            <strong>🛡️ Main Admin Control Panel</strong>
-            <div class="muted">Full Control: Visits, Projects, Team Passwords & Backup</div>
-          </div>
-          <div class="user-banner-actions">
-            <button type="button" class="btn btn-success btn-sm" onclick="exportVisitsCSV('admin')">📥 Export Excel/CSV</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="logoutRole('admin')">Logout</button>
-          </div>
-        </div>
-
-        <div class="sub-tabs">
-          <button type="button" class="sub-tab active" id="adminTab-visits" onclick="switchAdminTab('visits')">1. All Visits & Dispatch</button>
-          <button type="button" class="sub-tab" id="adminTab-projects" onclick="switchAdminTab('projects')">2. Manage Projects</button>
-          <button type="button" class="sub-tab" id="adminTab-team" onclick="switchAdminTab('team')">3. Manage Team & Passwords</button>
-        </div>
-
-        <div id="admin-sec-visits" class="card">
-          <div class="card-header">
-            <h2 class="card-title">📋 Master Site Visit Register</h2>
-            <span class="muted" id="adminVisitsCount">0 Visits</span>
-          </div>
-
-          <div class="filter-row">
-            <div class="form-group" style="flex:1; min-width:130px;">
-              <label>From Date</label>
-              <input type="date" id="adminFromDate" onchange="renderAdminVisits(true)" />
-            </div>
-            <div class="form-group" style="flex:1; min-width:130px;">
-              <label>To Date</label>
-              <input type="date" id="adminToDate" onchange="renderAdminVisits(true)" />
-            </div>
-            <div class="form-group" style="flex:1; min-width:140px;">
-              <label>Project</label>
-              <select id="adminProjectFilter" onchange="renderAdminVisits(true)"></select>
-            </div>
-            <div class="form-group" style="flex:1; min-width:140px;">
-              <label>Status</label>
-              <select id="adminStatusFilter" onchange="renderAdminVisits(true)">
-                <option value="ALL">All Statuses</option>
-                <option value="Pending Vehicle">Pending Vehicle</option>
-                <option value="Vehicle Assigned">Vehicle Assigned</option>
-                <option value="Dispatched">Dispatched</option>
-                <option value="Completed">Completed</option>
-                <option value="Cancelled">Cancelled</option>
-              </select>
-            </div>
-            <button type="button" class="btn btn-outline btn-sm" onclick="clearAdminVisitFilters()">Clear Filters</button>
-          </div>
-
-          <div id="adminVisitsContainer" class="visit-list"></div>
-        </div>
-
-        <div id="admin-sec-projects" class="card hidden">
-          <div class="card-header">
-            <h2 class="card-title">🏗️ Manage Projects (Live Dropdown for Team)</h2>
-          </div>
-
-          <form onsubmit="addProject(event)" class="grid-3" style="margin-bottom:16px; background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #cbd5e1;">
-            <div class="form-group">
-              <label>Project Name *</label>
-              <input type="text" id="newProjectName" placeholder="e.g. Magadh Vatika Phase-2" required />
-            </div>
-            <div class="form-group">
-              <label>Site Location / Route</label>
-              <input type="text" id="newProjectLoc" placeholder="e.g. Ashiyana-Digha / Bihta" />
-            </div>
-            <div class="form-group" style="justify-content:flex-end;">
-              <button type="submit" class="btn btn-primary">+ Add Project</button>
-            </div>
-          </form>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Project Name</th>
-                  <th>Location / Route</th>
-                  <th>Status</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="adminProjectsTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="admin-sec-team" class="hidden">
-          <div class="card" style="border-color:#1e3a8a;">
-            <div class="card-header">
-              <h2 class="card-title">🔐 Main Admin Master Password</h2>
-              <span class="muted">Current Admin Password: <strong id="displayAdminCurrentPass">999</strong></span>
-            </div>
-            <form onsubmit="updateAdminPassword(event)" class="grid-2">
-              <div class="form-group">
-                <label>Set New Admin Password (Any Characters / Length)</label>
-                <input type="text" id="newAdminMasterPass" placeholder="Type new Admin password" required />
-              </div>
-              <div class="form-group" style="justify-content:flex-end;">
-                <button type="submit" class="btn btn-primary">Save Admin Password</button>
-              </div>
-            </form>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <h2 class="card-title">➕ Create New Associate / Management Login</h2>
-            </div>
-            <form onsubmit="createTeamUser(event)">
-              <div class="grid-2" style="margin-bottom:10px;">
-                <div class="form-group">
-                  <label>Role *</label>
-                  <select id="newUserRole" required>
-                    <option value="associate">👤 Associate (Sales / Field)</option>
-                    <option value="management">📊 Management (Director / Senior)</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label>Full Name *</label>
-                  <input type="text" id="newUserName" placeholder="e.g. Amit Kumar / Vineet Sir" required />
-                </div>
-              </div>
-              <div class="grid-3" style="margin-bottom:12px;">
-                <div class="form-group">
-                  <label>Username / Login ID *</label>
-                  <input type="text" id="newUserUsername" placeholder="e.g. amit01" required />
-                </div>
-                <div class="form-group">
-                  <label>Password (Any Characters) *</label>
-                  <input type="text" id="newUserPassword" placeholder="Set any password" required />
-                </div>
-                <div class="form-group">
-                  <label>WhatsApp Mobile Number</label>
-                  <input type="tel" id="newUserPhone" placeholder="e.g. 98350XXXXX" />
-                </div>
-              </div>
-              <button type="submit" class="btn btn-success">✅ Create ID & Sync to Cloud</button>
-            </form>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <h2 class="card-title">🔑 All Team IDs & Live Passwords (Visible to Admin)</h2>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Role</th>
-                    <th>Name</th>
-                    <th>Username / ID</th>
-                    <th>Current Password</th>
-                    <th>Phone</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="adminTeamTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <div class="mobile-bottom-bar">
-    <button type="button" class="mob-btn active" data-role="associate" onclick="switchRole('associate')"><span>👤</span><span>Associate</span></button>
-    <button type="button" class="mob-btn" data-role="reception" onclick="switchRole('reception')"><span>🚗</span><span>Reception</span></button>
-    <button type="button" class="mob-btn" data-role="management" onclick="switchRole('management')"><span>📊</span><span>Management</span></button>
-    <button type="button" class="mob-btn" data-role="admin" onclick="switchRole('admin')"><span>🛡️</span><span>Admin</span></button>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <!-- Role Selector Tabs -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
+      <button id="tab-associate" onclick="switchRole('associate')" class="tab-btn tab-active py-2.5 px-3 rounded-xl font-semibold text-sm border bg-white shadow-sm transition">
+        👤 Associate
+      </button>
+      <button id="tab-reception" onclick="switchRole('reception')" class="tab-btn py-2.5 px-3 rounded-xl font-semibold text-sm border border-slate-200 bg-white text-slate-700 shadow-sm transition">
+        🚗 Receptionist
+      </button>
+      <button id="tab-management" onclick="switchRole('management')" class="tab-btn py-2.5 px-3 rounded-xl font-semibold text-sm border border-slate-200 bg-white text-slate-700 shadow-sm transition">
+        📊 Management
+      </button>
+      <button id="tab-admin" onclick="switchRole('admin')" class="tab-btn py-2.5 px-3 rounded-xl font-semibold text-sm border border-slate-200 bg-white text-slate-700 shadow-sm transition">
+        🛡️ Main Admin
+      </button>
+    </div>
+
+    <!-- LOGIN SECTION -->
+    <section id="loginCard" class="max-w-md mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-6">
+      <h2 id="loginTitle" class="text-lg font-bold text-slate-800 mb-1">👤 Associate Login</h2>
+      <p id="loginSubtitle" class="text-xs text-slate-500 mb-4">Apna Associate ID aur Password daal kar site visit schedule karein.</p>
+
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <div id="usernameGroup">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Username / ID</label>
+          <input type="text" id="loginUser" placeholder="e.g. AS101" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+          <div class="relative">
+            <input type="password" id="loginPass" required placeholder="Enter password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm pr-10" />
+            <button type="button" onclick="togglePass()" class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 text-sm">👁️</button>
+          </div>
+        </div>
+        <p id="loginError" class="text-xs text-red-600 font-medium hidden"></p>
+        <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl shadow transition text-sm">
+          Login to Portal
+        </button>
+      </form>
+    </section>
+
+    <!-- DASHBOARD SECTION (Hidden until login) -->
+    <section id="dashboardSection" class="hidden space-y-6">
+      <!-- Top Session Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span id="roleBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 uppercase">ROLE</span>
+          <h2 id="welcomeHeading" class="text-base sm:text-lg font-bold text-slate-800 mt-1">Welcome</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportCSV()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white">
+            📥 Export Excel/CSV
+          </button>
+          <button onclick="logout()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- ASSOCIATE BOOKING FORM -->
+      <div id="associatePanel" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <h3 class="text-base font-bold text-slate-800 mb-3">➕ New Client Site Visit Request</h3>
+        <form onsubmit="createVisit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Client Name *</label>
+            <input type="text" id="vClientName" required placeholder="Full Name" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Client Mobile *</label>
+            <input type="tel" id="vClientPhone" required placeholder="10-digit number" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Total Visitors (Pax) *</label>
+            <input type="number" id="vPax" min="1" max="20" value="2" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Visit Date *</label>
+            <input type="date" id="vDate" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Pickup / Visit Time *</label>
+            <input type="time" id="vTime" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Pickup Location *</label>
+            <input type="text" id="vPickup" required placeholder="e.g. Ashiyana More / Bailey Road" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div class="sm:col-span-2 lg:col-span-3 flex justify-end">
+            <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-xl text-sm shadow">
+              Submit Site Visit Request
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ADMIN TEAM MANAGEMENT PANEL -->
+      <div id="adminTeamPanel" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-5">
+        <h3 class="text-base font-bold text-slate-800">🛡️ Manage Team & Passwords</h3>
+
+        <!-- Core Passwords Update -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Main Admin Password</label>
+            <div class="flex gap-1.5">
+              <input type="text" id="cfgAdminPass" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm" />
+              <button onclick="saveCorePassword('admin')" class="px-3 py-1.5 bg-emerald-800 text-white rounded-lg text-xs font-semibold">Save</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Receptionist (Shalu) Password</label>
+            <div class="flex gap-1.5">
+              <input type="text" id="cfgReceptionPass" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm" />
+              <button onclick="saveCorePassword('reception')" class="px-3 py-1.5 bg-emerald-800 text-white rounded-lg text-xs font-semibold">Save</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Management Password</label>
+            <div class="flex gap-1.5">
+              <input type="text" id="cfgMgmtPass" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm" />
+              <button onclick="saveCorePassword('management')" class="px-3 py-1.5 bg-emerald-800 text-white rounded-lg text-xs font-semibold">Save</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Associate Form -->
+        <form onsubmit="addAssociate(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Associate Name</label>
+            <input type="text" id="newAssocName" required placeholder="e.g. Rahul Kumar" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Login ID</label>
+            <input type="text" id="newAssocId" required placeholder="e.g. AS102" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+            <input type="text" id="newAssocPass" required placeholder="e.g. 4521" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp No.</label>
+            <input type="tel" id="newAssocPhone" placeholder="919876543210" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-lg text-sm">
+            + Add Associate
+          </button>
+        </form>
+
+        <!-- Associates List -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 text-xs uppercase">
+                <th class="p-2.5">ID</th>
+                <th class="p-2.5">Name</th>
+                <th class="p-2.5">Password</th>
+                <th class="p-2.5">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="associatesTableBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- VISITS LIST & VEHICLE ASSIGNMENT -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="text-base font-bold text-slate-800">📋 Scheduled Site Visits</h3>
+          <input type="date" id="filterDate" onchange="renderVisits()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 text-xs uppercase">
+                <th class="p-2.5">Date & Time</th>
+                <th class="p-2.5">Associate</th>
+                <th class="p-2.5">Client & Pax</th>
+                <th class="p-2.5">Pickup</th>
+                <th class="p-2.5">Vehicle / Driver</th>
+                <th class="p-2.5">Status</th>
+                <th id="actionColHeader" class="p-2.5">Manage</th>
+              </tr>
+            </thead>
+            <tbody id="visitsTableBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center text-xs text-slate-500 py-6">
+    Made by Sunny Dev Anand • Helping Human Infratech Pvt. Ltd. (Ashiyana Branch, Patna)
+  </footer>
 
   <script>
-    // ==================== OFFICIAL FIREBASE SDK INITIALIZATION ====================
+    // Firebase Configuration (sunnydevanand-fe5ed)
     const firebaseConfig = {
-      databaseURL: "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app"
+      apiKey: "AIzaSyDummyKeyReplaceIfNeeded",
+      authDomain: "sunnydevanand-fe5ed.firebaseapp.com",
+      databaseURL: "https://sunnydevanand-fe5ed-default-rtdb.firebaseio.com",
+      projectId: "sunnydevanand-fe5ed",
+      storageBucket: "sunnydevanand-fe5ed.appspot.com",
+      appId: "1:000000000000:web:magadhvatika"
     };
 
-    let dbRef = null;
-    try {
-      if (window.firebase && !firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
-      }
-      if (window.firebase) {
-        dbRef = firebase.database().ref("magadh_vatika_portal");
-      }
-    } catch (initErr) {
-      console.error("Firebase init error:", initErr);
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const rootRef = db.ref("magadh_vatika_portal");
+
+    let activeRole = "associate";
+    let currentUser = null;
+    let portalData = {
+      config: {
+        adminPass: "999",
+        receptionPass: "111",
+        managementPass: "222"
+      },
+      associates: {
+        "AS101": { id: "AS101", name: "Demo Associate", pass: "1234", phone: "" }
+      },
+      visits: {}
+    };
+
+    // Anonymous Auth + Realtime Listener
+    function initSync() {
+      const badge = document.getElementById("syncBadge");
+      firebase.auth().signInAnonymously()
+        .then(() => startDatabaseListener())
+        .catch(() => startDatabaseListener());
     }
 
-    const LOCAL_STORAGE_KEY = "magadh_vatika_portal_v4_cache";
+    function startDatabaseListener() {
+      const badge = document.getElementById("syncBadge");
+      const alertBox = document.getElementById("rulesAlert");
 
-    function getDefaultState() {
-      return {
-        adminPassword: "999",
-        receptionist: {
-          id: "shalu",
-          name: "Shalu (Receptionist)",
-          username: "shalu",
-          password: "111",
-          phone: ""
-        },
-        users: [],
-        projects: [
-          { id: "proj_1", name: "Magadh Vatika", location: "Ashiyana / Main Site", active: true },
-          { id: "proj_2", name: "Greater Patna", location: "Patna", active: true },
-          { id: "proj_3", name: "Sonpur Project", location: "Sonpur", active: true },
-          { id: "proj_4", name: "Ayodhya Project", location: "Ayodhya", active: true }
-        ],
-        visits: [],
-        updatedAt: Date.now()
-      };
-    }
-
-    let appState = getDefaultState();
-    let currentRole = "associate";
-    let loggedInAssoc = null;
-    let loggedInRecep = false;
-    let loggedInMgmt = null;
-    let loggedInAdmin = false;
-
-    const localVisitEditTimestamps = {};
-    let isWritingToFirebase = false;
-    let assocPreset = "today";
-    let recepPreset = "today";
-    let mgmtPreset = "today";
-
-    // ==================== DATE & UI HELPERS ====================
-    function getLocalDateStr(offsetDays = 0) {
-      const d = new Date();
-      d.setDate(d.getDate() + offsetDays);
-      const yyyy = d.getFullYear();
-      const mm = String(d.getMonth() + 1).padStart(2, "0");
-      const dd = String(d.getDate()).padStart(2, "0");
-      return `${yyyy}-${mm}-${dd}`;
-    }
-
-    function formatDisplayDate(iso) {
-      if (!iso) return "—";
-      const parts = iso.split("-");
-      return parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : iso;
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      if (!t) return;
-      t.textContent = msg;
-      t.style.display = "block";
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 3400);
-    }
-
-    function togglePassVis(inputId) {
-      const inp = document.getElementById(inputId);
-      if (inp) inp.type = inp.type === "password" ? "text" : "password";
-    }
-
-    function toggleSelfPassBox(boxId) {
-      const el = document.getElementById(boxId);
-      if (el) el.classList.toggle("hidden");
-    }
-
-    function setSyncStatus(mode, label) {
-      const pill = document.getElementById("syncPill");
-      if (!pill) return;
-      pill.className = "sync-pill " + mode;
-      pill.textContent = label;
-    }
-
-    function normalizeVisit(v, idx) {
-      if (!v || typeof v !== "object") return null;
-      return {
-        ...v,
-        id: v.id || ("vis_legacy_" + idx),
-        projectName: v.projectName || v.project || "Magadh Vatika",
-        clientName: v.clientName || v.client || "Client",
-        clientPhone: v.clientPhone || v.phone || v.mobile || "—",
-        visitDate: v.visitDate || v.date || "",
-        visitTime: v.visitTime || v.time || "",
-        pax: Number(v.pax ?? v.visitors ?? v.persons ?? 1) || 1,
-        pickupLocation: v.pickupLocation || v.pickup || "—",
-        remarks: v.remarks || v.note || "",
-        associateUsername: v.associateUsername || v.associateId || "",
-        associateName: v.associateName || v.associate || v.associateUsername || "Associate",
-        vehicleAssigned: v.vehicleAssigned || v.vehicle || "",
-        dispatchStatus: v.dispatchStatus || v.status || "Pending Vehicle",
-        receptionNote: v.receptionNote || v.driverNote || "",
-        leadOutcome: v.leadOutcome || "Scheduled"
-      };
-    }
-
-    function normalizeState(data) {
-      const def = getDefaultState();
-      if (!data || typeof data !== "object") return def;
-      const rawVisits = Array.isArray(data.visits)
-        ? data.visits
-        : (data.visits && typeof data.visits === "object" ? Object.values(data.visits) : []);
-      const rawUsers = Array.isArray(data.users)
-        ? data.users
-        : (data.users && typeof data.users === "object" ? Object.values(data.users) : []);
-      const rawProjects = Array.isArray(data.projects)
-        ? data.projects
-        : (data.projects && typeof data.projects === "object" ? Object.values(data.projects) : []);
-
-      return {
-        adminPassword: data.adminPassword !== undefined && data.adminPassword !== "" ? String(data.adminPassword) : def.adminPassword,
-        receptionist: data.receptionist && typeof data.receptionist === "object"
-          ? { ...def.receptionist, ...data.receptionist }
-          : def.receptionist,
-        users: rawUsers,
-        projects: rawProjects.length > 0 ? rawProjects : def.projects,
-        visits: rawVisits.map((v, i) => normalizeVisit(v, i)).filter(Boolean),
-        updatedAt: data.updatedAt || Date.now()
-      };
-    }
-
-    function loadFromLocalCache() {
-      try {
-        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-        if (raw) appState = normalizeState(JSON.parse(raw));
-      } catch (e) {}
-    }
-
-    function saveToLocalCache() {
-      try {
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {}
-    }
-
-    // ==================== REAL-TIME FIREBASE WEBSOCKET LISTENER ====================
-    async function ensureFirebaseAuth() {
-      try {
-        if (window.firebase && firebase.auth) {
-          if (!firebase.auth().currentUser) {
-            await firebase.auth().signInAnonymously();
-          }
-        }
-      } catch (authErr) {
-        console.warn("Anonymous auth skipped/disabled:", authErr.code || authErr.message);
-      }
-    }
-
-    async function startFirebaseRealtimeListener() {
-      if (!dbRef) {
-        setSyncStatus("error", "⚠️ SDK Offline");
-        return;
-      }
-
-      await ensureFirebaseAuth();
-
-      // Monitor connection status
-      firebase.database().ref(".info/connected").on("value", (snap) => {
-        if (snap.val() === true) {
-          setSyncStatus("live", "☁️ Live Sync");
-        } else {
-          setSyncStatus("syncing", "⏳ Reconnecting...");
-        }
-      });
-
-      // Real-time data listener (fires ONLY when database changes — zero polling freeze)
-      dbRef.on("value", (snapshot) => {
-        document.getElementById("firebaseRulesAlert").classList.add("hidden");
-        setSyncStatus("live", "☁️ Live Sync");
+      rootRef.on("value", (snapshot) => {
+        badge.textContent = "☁️ Live Sync";
+        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500 text-white";
+        alertBox.classList.add("hidden");
 
         const val = snapshot.val();
-        if (!val) {
-          // Initialize empty Firebase node cleanly
-          saveStateToFirebase(false);
+        if (val) {
+          portalData.config = Object.assign({ adminPass: "999", receptionPass: "111", managementPass: "222" }, val.config || {});
+          portalData.associates = val.associates || portalData.associates;
+          portalData.visits = val.visits || {};
+        } else {
+          rootRef.set(portalData).catch(() => {});
+        }
+        refreshUI();
+      }, (error) => {
+        badge.textContent = "🔒 Rules Locked";
+        badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-red-600 text-white";
+        alertBox.classList.remove("hidden");
+      });
+    }
+
+    function manualSync() {
+      initSync();
+    }
+
+    function switchRole(role) {
+      activeRole = role;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("tab-active");
+        btn.classList.add("text-slate-700", "border-slate-200");
+      });
+      const activeBtn = document.getElementById("tab-" + role);
+      activeBtn.classList.add("tab-active");
+      activeBtn.classList.remove("text-slate-700", "border-slate-200");
+
+      const userGroup = document.getElementById("usernameGroup");
+      const title = document.getElementById("loginTitle");
+      const subtitle = document.getElementById("loginSubtitle");
+      document.getElementById("loginError").classList.add("hidden");
+
+      if (role === "associate") {
+        userGroup.classList.remove("hidden");
+        title.textContent = "👤 Associate Login";
+        subtitle.textContent = "Apna Associate ID aur Password daal kar site visit schedule karein.";
+      } else if (role === "reception") {
+        userGroup.classList.add("hidden");
+        title.textContent = "🚗 Receptionist Login (Shalu)";
+        subtitle.textContent = "Site visit vehicles assign karne ke liye password daalein.";
+      } else if (role === "management") {
+        userGroup.classList.add("hidden");
+        title.textContent = "📊 Management Login";
+        subtitle.textContent = "Daily site visits aur vehicle status live dekhne ke liye login karein.";
+      } else {
+        userGroup.classList.add("hidden");
+        title.textContent = "🛡️ Main Admin Login";
+        subtitle.textContent = "Master control, team IDs aur passwords manage karein.";
+      }
+    }
+
+    function togglePass() {
+      const inp = document.getElementById("loginPass");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById("loginUser").value.trim().toUpperCase();
+      const pass = document.getElementById("loginPass").value.trim();
+      const err = document.getElementById("loginError");
+
+      if (activeRole === "associate") {
+        const assoc = portalData.associates[user];
+        if (assoc && String(assoc.pass) === pass) {
+          currentUser = { role: "associate", id: assoc.id, name: assoc.name };
+        } else {
+          err.textContent = "Invalid Associate ID ya Password!";
+          err.classList.remove("hidden");
           return;
         }
-
-        const incoming = normalizeState(val);
-        const now = Date.now();
-        const localMap = new Map(appState.visits.map(v => [v.id, v]));
-
-        incoming.visits = incoming.visits.map(rv => {
-          const editedAt = localVisitEditTimestamps[rv.id];
-          if (editedAt && (now - editedAt < 10000) && localMap.has(rv.id)) {
-            return localMap.get(rv.id);
-          }
-          return rv;
-        });
-
-        appState = incoming;
-        saveToLocalCache();
-        refreshAllDropdowns();
-        refreshActiveView(false);
-      }, (error) => {
-        console.error("Firebase onValue error:", error);
-        if (error && String(error.message).toLowerCase().includes("permission")) {
-          document.getElementById("firebaseRulesAlert").classList.remove("hidden");
-          setSyncStatus("error", "🔒 Rules Locked");
+      } else if (activeRole === "reception") {
+        if (pass === String(portalData.config.receptionPass)) {
+          currentUser = { role: "reception", id: "RECEPTION", name: "Shalu (Receptionist)" };
         } else {
-          setSyncStatus("error", "⚠️ Sync Error");
+          err.textContent = "Galat Receptionist Password!";
+          err.classList.remove("hidden");
+          return;
         }
-      });
-    }
-
-    function saveStateToFirebase(showConfirmToast = false) {
-      appState.updatedAt = Date.now();
-      saveToLocalCache();
-
-      if (!dbRef) {
-        if (showConfirmToast) showToast("⚠️ Saved locally (Firebase SDK not loaded).");
-        return;
+      } else if (activeRole === "management") {
+        if (pass === String(portalData.config.managementPass)) {
+          currentUser = { role: "management", id: "MGMT", name: "Head Office Management" };
+        } else {
+          err.textContent = "Galat Management Password!";
+          err.classList.remove("hidden");
+          return;
+        }
+      } else if (activeRole === "admin") {
+        if (pass === String(portalData.config.adminPass)) {
+          currentUser = { role: "admin", id: "ADMIN", name: "Sunny Dev Anand (Admin)" };
+        } else {
+          err.textContent = "Galat Admin Master Password!";
+          err.classList.remove("hidden");
+          return;
+        }
       }
 
-      isWritingToFirebase = true;
-      setSyncStatus("syncing", "⏳ Saving...");
-
-      dbRef.set(appState)
-        .then(() => {
-          isWritingToFirebase = false;
-          document.getElementById("firebaseRulesAlert").classList.add("hidden");
-          setSyncStatus("live", "☁️ Live Sync");
-          if (showConfirmToast) showToast("☁️ Synced with Firebase Cloud!");
-        })
-        .catch((err) => {
-          isWritingToFirebase = false;
-          console.error("Firebase set error:", err);
-          if (err && String(err.message).toLowerCase().includes("permission")) {
-            document.getElementById("firebaseRulesAlert").classList.remove("hidden");
-            setSyncStatus("error", "🔒 Rules Locked");
-            showToast("🔒 Firebase Rules Locked! Enable .read & .write = true in Firebase Console.");
-          } else {
-            setSyncStatus("error", "⚠️ Retry Sync");
-            if (showConfirmToast) showToast("⚠️ Sync failed: " + err.message);
-          }
-        });
+      document.getElementById("loginCard").classList.add("hidden");
+      document.getElementById("dashboardSection").classList.remove("hidden");
+      document.getElementById("vDate").valueAsDate = new Date();
+      refreshUI();
     }
 
-    async function forcePushAndVerify() {
-      if (!dbRef) {
-        showToast("⚠️ Firebase not connected. Check internet connection.");
-        return;
+    function logout() {
+      currentUser = null;
+      document.getElementById("loginPass").value = "";
+      document.getElementById("dashboardSection").classList.add("hidden");
+      document.getElementById("loginCard").classList.remove("hidden");
+    }
+
+    function refreshUI() {
+      if (!currentUser) return;
+      document.getElementById("roleBadge").textContent = currentUser.role.toUpperCase();
+      document.getElementById("welcomeHeading").textContent = "Welcome, " + currentUser.name;
+
+      document.getElementById("associatePanel").classList.toggle("hidden", currentUser.role !== "associate");
+      document.getElementById("adminTeamPanel").classList.toggle("hidden", currentUser.role !== "admin");
+
+      if (currentUser.role === "admin") {
+        document.getElementById("cfgAdminPass").value = portalData.config.adminPass;
+        document.getElementById("cfgReceptionPass").value = portalData.config.receptionPass;
+        document.getElementById("cfgMgmtPass").value = portalData.config.managementPass;
+        renderAssociates();
       }
-      setSyncStatus("syncing", "⏳ Syncing...");
-      await ensureFirebaseAuth();
-      dbRef.once("value")
-        .then((snap) => {
-          document.getElementById("firebaseRulesAlert").classList.add("hidden");
-          if (!snap.exists()) {
-            saveStateToFirebase(true);
-          } else {
-            const incoming = normalizeState(snap.val());
-            appState = incoming;
-            saveToLocalCache();
-            refreshAllDropdowns();
-            refreshActiveView(true);
-            setSyncStatus("live", "☁️ Live Sync");
-            showToast("☁️ Connected & Synced with Firebase!");
-          }
-        })
-        .catch((err) => {
-          if (err && String(err.message).toLowerCase().includes("permission")) {
-            document.getElementById("firebaseRulesAlert").classList.remove("hidden");
-            setSyncStatus("error", "🔒 Rules Locked");
-            showToast("🔒 Firebase Rules are false! Set .read & .write to true.");
-          } else {
-            setSyncStatus("error", "⚠️ Offline");
-            showToast("⚠️ Connection failed: " + err.message);
-          }
-        });
+      renderVisits();
     }
 
-    // ==================== ROLE NAVIGATION ====================
-    function switchRole(role) {
-      currentRole = role;
-      ["associate", "reception", "management", "admin"].forEach(r => {
-        const sec = document.getElementById("panel-" + r);
-        if (sec) sec.classList.toggle("hidden", r !== role);
-      });
-      document.querySelectorAll(".role-tab, .mob-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-role") === role);
-      });
-      refreshActiveView(true);
-    }
-
-    function refreshActiveView(forceFullRender = false) {
-      if (currentRole === "associate" && loggedInAssoc) renderAssociateVisits();
-      else if (currentRole === "reception" && loggedInRecep) renderReceptionVisits(forceFullRender);
-      else if (currentRole === "management" && loggedInMgmt) renderManagementDashboard();
-      else if (currentRole === "admin" && loggedInAdmin) {
-        renderAdminVisits(forceFullRender);
-        renderAdminProjectsTable();
-        renderAdminTeamTable();
-      }
-    }
-
-    function refreshAllDropdowns() {
-      const activeProjects = appState.projects.filter(p => p.active !== false);
-      const allProjects = appState.projects;
-
-      const visitProjSel = document.getElementById("visitProject");
-      if (visitProjSel) {
-        const prev = visitProjSel.value;
-        visitProjSel.innerHTML = activeProjects.map(p =>
-          `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}${p.location ? " (" + escapeHtml(p.location) + ")" : ""}</option>`
-        ).join("");
-        if (prev && activeProjects.some(p => p.name === prev)) visitProjSel.value = prev;
-      }
-
-      ["assocProjectFilter", "recepProjectFilter", "mgmtProjectFilter", "adminProjectFilter"].forEach(id => {
-        const sel = document.getElementById(id);
-        if (!sel) return;
-        const prev = sel.value || "ALL";
-        sel.innerHTML = `<option value="ALL">All Projects</option>` + allProjects.map(p =>
-          `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`
-        ).join("");
-        sel.value = prev;
-      });
-
-      const mgmtAssocSel = document.getElementById("mgmtAssocFilter");
-      if (mgmtAssocSel) {
-        const prev = mgmtAssocSel.value || "ALL";
-        const associates = appState.users.filter(u => u.role === "associate");
-        mgmtAssocSel.innerHTML = `<option value="ALL">All Associates</option>` + associates.map(a =>
-          `<option value="${escapeHtml(a.username)}">${escapeHtml(a.name)} (${escapeHtml(a.username)})</option>`
-        ).join("");
-        mgmtAssocSel.value = prev;
-      }
-    }
-
-    // ==================== 1. ASSOCIATE ====================
-    function handleAssociateLogin(e) {
+    function createVisit(e) {
       e.preventDefault();
-      const uname = document.getElementById("assocLoginUser").value.trim().toLowerCase();
-      const pass = document.getElementById("assocLoginPass").value;
-      const found = appState.users.find(
-        u => u.role === "associate" && u.username.toLowerCase() === uname && u.password === pass
-      );
-      if (!found) {
-        showToast("❌ Invalid Associate Username or Password!");
-        return;
-      }
-      loggedInAssoc = found;
-      document.getElementById("assoc-login-card").classList.add("hidden");
-      document.getElementById("assoc-workspace").classList.remove("hidden");
-      document.getElementById("assocWelcomeName").textContent = found.name;
-      document.getElementById("assocWelcomeMeta").textContent = `Username: ${found.username} • Role: Associate`;
-      document.getElementById("visitDate").value = getLocalDateStr(0);
-      setAssocDatePreset("today");
-      showToast(`✅ Welcome, ${found.name}!`);
-    }
-
-    function submitSiteVisit(e) {
-      e.preventDefault();
-      if (!loggedInAssoc) return;
-
-      const newVisit = {
-        id: "vis_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        projectName: document.getElementById("visitProject").value,
-        clientName: document.getElementById("visitClientName").value.trim(),
-        clientPhone: document.getElementById("visitClientPhone").value.trim(),
-        visitDate: document.getElementById("visitDate").value,
-        visitTime: document.getElementById("visitTime").value,
-        pax: Number(document.getElementById("visitPax").value) || 1,
-        pickupLocation: document.getElementById("visitPickup").value.trim(),
-        remarks: document.getElementById("visitRemarks").value.trim(),
-        associateUsername: loggedInAssoc.username,
-        associateName: loggedInAssoc.name,
-        associatePhone: loggedInAssoc.phone || "",
-        vehicleAssigned: "",
-        dispatchStatus: "Pending Vehicle",
-        receptionNote: "",
-        leadOutcome: "Scheduled",
+      const id = "SV" + Date.now();
+      const visitObj = {
+        id: id,
+        associateId: currentUser.id,
+        associateName: currentUser.name,
+        clientName: document.getElementById("vClientName").value.trim(),
+        clientPhone: document.getElementById("vClientPhone").value.trim(),
+        pax: Number(document.getElementById("vPax").value) || 1,
+        visitDate: document.getElementById("vDate").value,
+        visitTime: document.getElementById("vTime").value,
+        pickup: document.getElementById("vPickup").value.trim(),
+        vehicle: "Pending",
+        status: "Pending",
         createdAt: new Date().toISOString()
       };
 
-      appState.visits.unshift(newVisit);
-      localVisitEditTimestamps[newVisit.id] = Date.now();
-      saveStateToFirebase(false);
-
-      document.getElementById("visitClientName").value = "";
-      document.getElementById("visitClientPhone").value = "";
-      document.getElementById("visitPickup").value = "";
-      document.getElementById("visitRemarks").value = "";
-      document.getElementById("visitPax").value = "2";
-
-      renderAssociateVisits();
-      showToast("✅ Site Visit Booked & Sent to Receptionist!");
+      rootRef.child("visits/" + id).set(visitObj);
+      e.target.reset();
+      document.getElementById("vDate").valueAsDate = new Date();
     }
 
-    function setAssocDatePreset(preset) {
-      assocPreset = preset;
-      ["today", "tomorrow", "week", "all"].forEach(p => {
-        const el = document.getElementById("assocChip-" + p);
-        if (el) el.classList.toggle("active", p === preset);
-      });
-      const today = getLocalDateStr(0);
-      const tomorrow = getLocalDateStr(1);
-      const weekEnd = getLocalDateStr(7);
-
-      if (preset === "today") {
-        document.getElementById("assocFromDate").value = today;
-        document.getElementById("assocToDate").value = today;
-      } else if (preset === "tomorrow") {
-        document.getElementById("assocFromDate").value = tomorrow;
-        document.getElementById("assocToDate").value = tomorrow;
-      } else if (preset === "week") {
-        document.getElementById("assocFromDate").value = today;
-        document.getElementById("assocToDate").value = weekEnd;
-      } else {
-        document.getElementById("assocFromDate").value = "";
-        document.getElementById("assocToDate").value = "";
-      }
-      renderAssociateVisits();
-    }
-
-    function onAssocCustomRange() {
-      assocPreset = "custom";
-      ["today", "tomorrow", "week", "all"].forEach(p => {
-        const el = document.getElementById("assocChip-" + p);
-        if (el) el.classList.remove("active");
-      });
-      renderAssociateVisits();
-    }
-
-    function updateAssociateLeadOutcome(visitId, outcome) {
-      const idx = appState.visits.findIndex(v => v.id === visitId);
-      if (idx === -1) return;
-      appState.visits[idx].leadOutcome = outcome;
-      localVisitEditTimestamps[visitId] = Date.now();
-      saveStateToFirebase(false);
-      showToast(`✅ Lead status updated to "${outcome}"`);
-    }
-
-    function renderAssociateVisits() {
-      if (!loggedInAssoc) return;
-      const fromD = document.getElementById("assocFromDate").value;
-      const toD = document.getElementById("assocToDate").value;
-      const projF = document.getElementById("assocProjectFilter").value || "ALL";
-
-      const myVisits = appState.visits.filter(v => {
-        if (v.associateUsername.toLowerCase() !== loggedInAssoc.username.toLowerCase()) return false;
-        if (fromD && v.visitDate < fromD) return false;
-        if (toD && v.visitDate > toD) return false;
-        if (projF !== "ALL" && v.projectName !== projF) return false;
-        return true;
-      });
-
-      document.getElementById("assocVisitCountLabel").textContent = `${myVisits.length} Visit(s) Found`;
-      const container = document.getElementById("assocVisitsContainer");
-
-      if (myVisits.length === 0) {
-        container.innerHTML = `<div class="muted" style="padding:14px; text-align:center;">No site visits found for the selected date range.</div>`;
-        return;
-      }
-
-      container.innerHTML = myVisits.map(v => `
-        <div class="visit-card status-${v.dispatchStatus.replace(/\s+/g, "-")}">
-          <div class="visit-top">
-            <div>
-              <strong style="font-size:15px;">${escapeHtml(v.clientName)}</strong>
-              <span class="badge badge-project">${escapeHtml(v.projectName)}</span>
-            </div>
-            <span class="badge ${getStatusBadgeClass(v.dispatchStatus)}">${escapeHtml(v.dispatchStatus)}</span>
-          </div>
-          <div class="visit-meta">
-            <div><strong>📅 Date & Time:</strong> ${formatDisplayDate(v.visitDate)} at ${escapeHtml(v.visitTime)}</div>
-            <div><strong>📞 Client Mobile:</strong> ${escapeHtml(v.clientPhone)}</div>
-            <div><strong>👥 Visitors:</strong> ${v.pax} Person(s)</div>
-            <div><strong>📍 Pickup:</strong> ${escapeHtml(v.pickupLocation)}</div>
-            <div><strong>🚘 Vehicle Assigned:</strong> ${v.vehicleAssigned ? escapeHtml(v.vehicleAssigned) : "<span style='color:#b45309;'>Awaiting Reception</span>"}</div>
-            <div><strong>📝 Driver / Desk Note:</strong> ${v.receptionNote ? escapeHtml(v.receptionNote) : "—"}</div>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <label style="white-space:nowrap;">Lead Update:</label>
-            <select onchange="updateAssociateLeadOutcome('${v.id}', this.value)" style="padding:6px 9px; font-size:13px;">
-              ${["Scheduled", "Site Visited - Follow Up", "Hot Lead", "Token / Plot Booked", "Not Interested"].map(opt =>
-                `<option value="${opt}" ${v.leadOutcome === opt ? "selected" : ""}>${opt}</option>`
-              ).join("")}
-            </select>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    // ==================== 2. RECEPTIONIST PANEL ====================
-    function handleReceptionLogin(e) {
-      e.preventDefault();
-      const uname = document.getElementById("recepLoginUser").value.trim().toLowerCase();
-      const pass = document.getElementById("recepLoginPass").value;
-      const r = appState.receptionist;
-
-      if (uname !== r.username.toLowerCase() || pass !== r.password) {
-        showToast("❌ Invalid Receptionist ID or Password!");
-        return;
-      }
-      loggedInRecep = true;
-      document.getElementById("recep-login-card").classList.add("hidden");
-      document.getElementById("recep-workspace").classList.remove("hidden");
-      document.getElementById("recepWelcomeName").textContent = r.name;
-      setRecepDatePreset("today");
-      showToast("✅ Receptionist Desk Unlocked!");
-    }
-
-    function setRecepDatePreset(preset) {
-      recepPreset = preset;
-      ["today", "tomorrow", "pending", "all"].forEach(p => {
-        const el = document.getElementById("recepChip-" + p);
-        if (el) el.classList.toggle("active", p === preset);
-      });
-      const today = getLocalDateStr(0);
-      const tomorrow = getLocalDateStr(1);
-
-      if (preset === "today") {
-        document.getElementById("recepFromDate").value = today;
-        document.getElementById("recepToDate").value = today;
-        document.getElementById("recepStatusFilter").value = "ALL";
-      } else if (preset === "tomorrow") {
-        document.getElementById("recepFromDate").value = tomorrow;
-        document.getElementById("recepToDate").value = tomorrow;
-        document.getElementById("recepStatusFilter").value = "ALL";
-      } else if (preset === "pending") {
-        document.getElementById("recepFromDate").value = "";
-        document.getElementById("recepToDate").value = "";
-        document.getElementById("recepStatusFilter").value = "Pending Vehicle";
-      } else {
-        document.getElementById("recepFromDate").value = "";
-        document.getElementById("recepToDate").value = "";
-        document.getElementById("recepStatusFilter").value = "ALL";
-      }
-      renderReceptionVisits(true);
-    }
-
-    function onRecepCustomRange() {
-      recepPreset = "custom";
-      ["today", "tomorrow", "pending", "all"].forEach(p => {
-        const el = document.getElementById("recepChip-" + p);
-        if (el) el.classList.remove("active");
-      });
-      renderReceptionVisits(true);
-    }
-
-    function saveVisitDispatch(visitId, prefix, autoPromoteVehicle = false) {
-      const idx = appState.visits.findIndex(v => v.id === visitId);
-      if (idx === -1) return;
-
-      const vehEl = document.getElementById(`${prefix}_veh_${visitId}`);
-      const statEl = document.getElementById(`${prefix}_stat_${visitId}`);
-      const noteEl = document.getElementById(`${prefix}_note_${visitId}`);
-
-      const vehicleVal = vehEl ? vehEl.value.trim() : appState.visits[idx].vehicleAssigned;
-      let statusVal = statEl ? statEl.value : appState.visits[idx].dispatchStatus;
-      const noteVal = noteEl ? noteEl.value.trim() : appState.visits[idx].receptionNote;
-
-      if (autoPromoteVehicle && vehicleVal && statusVal === "Pending Vehicle") {
-        statusVal = "Vehicle Assigned";
-        if (statEl) statEl.value = "Vehicle Assigned";
-      }
-
-      appState.visits[idx].vehicleAssigned = vehicleVal;
-      appState.visits[idx].dispatchStatus = statusVal;
-      appState.visits[idx].receptionNote = noteVal;
-      appState.visits[idx].updatedBy = prefix === "admin" ? "Main Admin" : appState.receptionist.name;
-
-      localVisitEditTimestamps[visitId] = Date.now();
-      saveStateToFirebase(false);
-
-      const cardEl = document.getElementById(`${prefix}_card_${visitId}`);
-      if (cardEl) cardEl.className = `visit-card status-${statusVal.replace(/\s+/g, "-")}`;
-      const badgeEl = document.getElementById(`${prefix}_badge_${visitId}`);
-      if (badgeEl) {
-        badgeEl.className = `badge ${getStatusBadgeClass(statusVal)}`;
-        badgeEl.textContent = statusVal;
-      }
-
-      showToast(`✅ Status updated to "${statusVal}" & synced!`);
-    }
-
-    function shareWhatsAppSlip(visitId) {
-      const v = appState.visits.find(item => item.id === visitId);
-      if (!v) return;
-      const text =
-`🚗 *MAGADH VATIKA — SITE VISIT DISPATCH SLIP*
-*Helping Human Infratech Pvt. Ltd.*
-
-🏗️ *Project:* ${v.projectName}
-👤 *Client:* ${v.clientName} (${v.clientPhone})
-📅 *Date & Time:* ${formatDisplayDate(v.visitDate)} at ${v.visitTime}
-👥 *Visitors:* ${v.pax} Person(s)
-📍 *Pickup:* ${v.pickupLocation}
-🤝 *Associate:* ${v.associateName}
-🚘 *Vehicle:* ${v.vehicleAssigned || "Not Assigned Yet"}
-📌 *Status:* ${v.dispatchStatus}
-📝 *Driver / Note:* ${v.receptionNote || "N/A"}`;
-
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
-    }
-
-    function renderReceptionVisits(forceRebuild = true) {
-      if (!loggedInRecep) return;
-      if (!forceRebuild && document.activeElement && document.activeElement.closest("#recepVisitsContainer")) {
-        return;
-      }
-
-      const fromD = document.getElementById("recepFromDate").value;
-      const toD = document.getElementById("recepToDate").value;
-      const projF = document.getElementById("recepProjectFilter").value || "ALL";
-      const statF = document.getElementById("recepStatusFilter").value || "ALL";
-
-      const list = appState.visits.filter(v => {
-        if (fromD && v.visitDate < fromD) return false;
-        if (toD && v.visitDate > toD) return false;
-        if (projF !== "ALL" && v.projectName !== projF) return false;
-        if (statF !== "ALL" && v.dispatchStatus !== statF) return false;
-        return true;
-      });
-
-      document.getElementById("recepCountLabel").textContent = `${list.length} Visit(s)`;
-      const container = document.getElementById("recepVisitsContainer");
-
-      if (list.length === 0) {
-        container.innerHTML = `<div class="muted" style="padding:14px; text-align:center;">No visits matching selected filter.</div>`;
-        return;
-      }
-
-      container.innerHTML = list.map(v => buildDispatchCardHtml(v, "recep", false)).join("");
-    }
-
-    function buildDispatchCardHtml(v, prefix, allowDelete) {
-      const statuses = ["Pending Vehicle", "Vehicle Assigned", "Dispatched", "Completed", "Cancelled"];
-      return `
-        <div id="${prefix}_card_${v.id}" class="visit-card status-${v.dispatchStatus.replace(/\s+/g, "-")}">
-          <div class="visit-top">
-            <div>
-              <strong style="font-size:15.5px;">${escapeHtml(v.clientName)}</strong>
-              <span class="badge badge-project">${escapeHtml(v.projectName)}</span>
-            </div>
-            <span id="${prefix}_badge_${v.id}" class="badge ${getStatusBadgeClass(v.dispatchStatus)}">${escapeHtml(v.dispatchStatus)}</span>
-          </div>
-
-          <div class="visit-meta">
-            <div><strong>📅 Date & Time:</strong> ${formatDisplayDate(v.visitDate)} • ${escapeHtml(v.visitTime)}</div>
-            <div><strong>📞 Client Phone:</strong> <a href="tel:${escapeHtml(v.clientPhone)}">${escapeHtml(v.clientPhone)}</a></div>
-            <div><strong>🤝 Associate:</strong> ${escapeHtml(v.associateName)} (${escapeHtml(v.associateUsername)})</div>
-            <div><strong>👥 Visitors:</strong> ${v.pax} Pax</div>
-            <div><strong>📍 Pickup:</strong> ${escapeHtml(v.pickupLocation)}</div>
-            <div><strong>💬 Remarks:</strong> ${v.remarks ? escapeHtml(v.remarks) : "—"}</div>
-          </div>
-
-          <div class="dispatch-box no-print">
-            <div class="grid-3" style="margin-bottom:8px;">
-              <div class="form-group">
-                <label>Vehicle Type / Number</label>
-                <input type="text" id="${prefix}_veh_${v.id}" value="${escapeHtml(v.vehicleAssigned || "")}"
-                  placeholder="e.g. Bolero BR01XX1234 / Swift / Own Car"
-                  onchange="saveVisitDispatch('${v.id}', '${prefix}', true)" />
-              </div>
-              <div class="form-group">
-                <label>Dispatch Status</label>
-                <select id="${prefix}_stat_${v.id}" onchange="saveVisitDispatch('${v.id}', '${prefix}', false)">
-                  ${statuses.map(st => `<option value="${st}" ${v.dispatchStatus === st ? "selected" : ""}>${st}</option>`).join("")}
-                </select>
-              </div>
-              <div class="form-group">
-                <label>Driver Name / Phone / Note</label>
-                <input type="text" id="${prefix}_note_${v.id}" value="${escapeHtml(v.receptionNote || "")}"
-                  placeholder="e.g. Driver Raju 98350XXXXX"
-                  onchange="saveVisitDispatch('${v.id}', '${prefix}', false)" />
-              </div>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between;">
-              <div style="display:flex; flex-wrap:wrap; gap:6px;">
-                <button type="button" class="btn btn-primary btn-sm" onclick="saveVisitDispatch('${v.id}', '${prefix}', false)">✅ Save Assignment</button>
-                <button type="button" class="btn btn-wa btn-sm" onclick="shareWhatsAppSlip('${v.id}')">📲 WhatsApp Slip</button>
-              </div>
-              ${allowDelete ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteVisit('${v.id}')">🗑️ Delete</button>` : ""}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // ==================== 3. MANAGEMENT PANEL ====================
-    function handleMgmtLogin(e) {
-      e.preventDefault();
-      const uname = document.getElementById("mgmtLoginUser").value.trim().toLowerCase();
-      const pass = document.getElementById("mgmtLoginPass").value;
-      const found = appState.users.find(
-        u => u.role === "management" && u.username.toLowerCase() === uname && u.password === pass
-      );
-      if (!found) {
-        showToast("❌ Invalid Management Username or Password!");
-        return;
-      }
-      loggedInMgmt = found;
-      document.getElementById("mgmt-login-card").classList.add("hidden");
-      document.getElementById("mgmt-workspace").classList.remove("hidden");
-      document.getElementById("mgmtWelcomeName").textContent = found.name;
-      document.getElementById("mgmtWelcomeMeta").textContent = `Management ID: ${found.username} • Helping Human Infratech Pvt. Ltd.`;
-      setMgmtDatePreset("today");
-      showToast(`✅ Welcome, ${found.name}!`);
-    }
-
-    function setMgmtDatePreset(preset) {
-      mgmtPreset = preset;
-      ["today", "yesterday", "week", "month", "all"].forEach(p => {
-        const el = document.getElementById("mgmtChip-" + p);
-        if (el) el.classList.toggle("active", p === preset);
-      });
-      const today = getLocalDateStr(0);
-      const yesterday = getLocalDateStr(-1);
-      const weekAgo = getLocalDateStr(-7);
-      const d = new Date();
-      const monthStart = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`;
-
-      if (preset === "today") {
-        document.getElementById("mgmtFromDate").value = today;
-        document.getElementById("mgmtToDate").value = today;
-      } else if (preset === "yesterday") {
-        document.getElementById("mgmtFromDate").value = yesterday;
-        document.getElementById("mgmtToDate").value = yesterday;
-      } else if (preset === "week") {
-        document.getElementById("mgmtFromDate").value = weekAgo;
-        document.getElementById("mgmtToDate").value = today;
-      } else if (preset === "month") {
-        document.getElementById("mgmtFromDate").value = monthStart;
-        document.getElementById("mgmtToDate").value = today;
-      } else {
-        document.getElementById("mgmtFromDate").value = "";
-        document.getElementById("mgmtToDate").value = "";
-      }
-      renderManagementDashboard();
-    }
-
-    function onMgmtCustomRange() {
-      mgmtPreset = "custom";
-      ["today", "yesterday", "week", "month", "all"].forEach(p => {
-        const el = document.getElementById("mgmtChip-" + p);
-        if (el) el.classList.remove("active");
-      });
-      renderManagementDashboard();
-    }
-
-    function getMgmtFilteredVisits() {
-      const fromD = document.getElementById("mgmtFromDate").value;
-      const toD = document.getElementById("mgmtToDate").value;
-      const projF = document.getElementById("mgmtProjectFilter").value || "ALL";
-      const assocF = document.getElementById("mgmtAssocFilter").value || "ALL";
-
-      return appState.visits.filter(v => {
-        if (fromD && v.visitDate < fromD) return false;
-        if (toD && v.visitDate > toD) return false;
-        if (projF !== "ALL" && v.projectName !== projF) return false;
-        if (assocF !== "ALL" && v.associateUsername.toLowerCase() !== assocF.toLowerCase()) return false;
-        return true;
-      });
-    }
-
-    function renderManagementDashboard() {
-      if (!loggedInMgmt) return;
-      const list = getMgmtFilteredVisits();
-
-      const total = list.length;
-      const completed = list.filter(v => v.dispatchStatus === "Completed").length;
-      const activeDisp = list.filter(v => v.dispatchStatus === "Dispatched" || v.dispatchStatus === "Vehicle Assigned").length;
-      const pending = list.filter(v => v.dispatchStatus === "Pending Vehicle").length;
-      const hotLeads = list.filter(v => v.leadOutcome === "Hot Lead" || v.leadOutcome === "Token / Plot Booked").length;
-
-      document.getElementById("mgmtKpiGrid").innerHTML = `
-        <div class="kpi-box"><div class="kpi-num">${total}</div><div class="kpi-lbl">Total Visits</div></div>
-        <div class="kpi-box"><div class="kpi-num" style="color:#15803d;">${completed}</div><div class="kpi-lbl">Completed</div></div>
-        <div class="kpi-box"><div class="kpi-num" style="color:#1d4ed8;">${activeDisp}</div><div class="kpi-lbl">Assigned / Dispatched</div></div>
-        <div class="kpi-box"><div class="kpi-num" style="color:#b45309;">${pending}</div><div class="kpi-lbl">Pending Vehicle</div></div>
-        <div class="kpi-box"><div class="kpi-num" style="color:#6d28d9;">${hotLeads}</div><div class="kpi-lbl">Hot / Token Leads</div></div>
-      `;
-
-      const byAssoc = {};
-      list.forEach(v => {
-        const key = v.associateName || v.associateUsername;
-        if (!byAssoc[key]) byAssoc[key] = { total: 0, completed: 0, active: 0, pending: 0, hot: 0 };
-        byAssoc[key].total++;
-        if (v.dispatchStatus === "Completed") byAssoc[key].completed++;
-        if (v.dispatchStatus === "Dispatched" || v.dispatchStatus === "Vehicle Assigned") byAssoc[key].active++;
-        if (v.dispatchStatus === "Pending Vehicle") byAssoc[key].pending++;
-        if (v.leadOutcome === "Hot Lead" || v.leadOutcome === "Token / Plot Booked") byAssoc[key].hot++;
-      });
-
-      const tbody = document.getElementById("mgmtAssocTableBody");
-      const keys = Object.keys(byAssoc);
-      tbody.innerHTML = keys.length === 0
-        ? `<tr><td colspan="6" style="text-align:center; color:#64748b;">No data for selected range.</td></tr>`
-        : keys.map(name => {
-            const r = byAssoc[name];
-            return `<tr>
-              <td><strong>${escapeHtml(name)}</strong></td>
-              <td>${r.total}</td>
-              <td>${r.completed}</td>
-              <td>${r.active}</td>
-              <td>${r.pending}</td>
-              <td><strong>${r.hot}</strong></td>
-            </tr>`;
-          }).join("");
-
-      const vContainer = document.getElementById("mgmtVisitsContainer");
-      vContainer.innerHTML = list.length === 0
-        ? `<div class="muted" style="text-align:center; padding:12px;">No site visits in this date range.</div>`
-        : list.map(v => `
-          <div class="visit-card status-${v.dispatchStatus.replace(/\s+/g, "-")}">
-            <div class="visit-top">
-              <div>
-                <strong>${escapeHtml(v.clientName)}</strong>
-                <span class="badge badge-project">${escapeHtml(v.projectName)}</span>
-              </div>
-              <span class="badge ${getStatusBadgeClass(v.dispatchStatus)}">${escapeHtml(v.dispatchStatus)}</span>
-            </div>
-            <div class="visit-meta" style="margin-bottom:0;">
-              <div><strong>📅 Date:</strong> ${formatDisplayDate(v.visitDate)} (${escapeHtml(v.visitTime)})</div>
-              <div><strong>🤝 Associate:</strong> ${escapeHtml(v.associateName)}</div>
-              <div><strong>📞 Client:</strong> ${escapeHtml(v.clientPhone)} (${v.pax} Pax)</div>
-              <div><strong>📍 Pickup:</strong> ${escapeHtml(v.pickupLocation)}</div>
-              <div><strong>🚘 Vehicle:</strong> ${v.vehicleAssigned ? escapeHtml(v.vehicleAssigned) : "Not Assigned"}</div>
-              <div><strong>🎯 Lead Outcome:</strong> ${escapeHtml(v.leadOutcome || "Scheduled")}</div>
-            </div>
-          </div>
-        `).join("");
-    }
-
-    // ==================== 4. MAIN ADMIN PANEL ====================
-    function handleAdminLogin(e) {
-      e.preventDefault();
-      const pass = document.getElementById("adminLoginPass").value;
-      if (pass !== appState.adminPassword) {
-        showToast("❌ Incorrect Admin Password!");
-        return;
-      }
-      loggedInAdmin = true;
-      document.getElementById("admin-login-card").classList.add("hidden");
-      document.getElementById("admin-workspace").classList.remove("hidden");
-      document.getElementById("displayAdminCurrentPass").textContent = appState.adminPassword;
-      switchAdminTab("visits");
-      showToast("✅ Main Admin Unlocked!");
-    }
-
-    function switchAdminTab(tab) {
-      ["visits", "projects", "team"].forEach(t => {
-        document.getElementById("adminTab-" + t).classList.toggle("active", t === tab);
-        document.getElementById("admin-sec-" + t).classList.toggle("hidden", t !== tab);
-      });
-      if (tab === "visits") renderAdminVisits(true);
-      if (tab === "projects") renderAdminProjectsTable();
-      if (tab === "team") {
-        document.getElementById("displayAdminCurrentPass").textContent = appState.adminPassword;
-        renderAdminTeamTable();
+    function assignVehicle(visitId) {
+      const vName = prompt("Vehicle Number & Driver Name daalein (e.g. BR01-XX-1234 • Raju):");
+      if (vName && vName.trim()) {
+        rootRef.child("visits/" + visitId).update({
+          vehicle: vName.trim(),
+          status: "Vehicle Assigned"
+        });
       }
     }
 
-    function clearAdminVisitFilters() {
-      document.getElementById("adminFromDate").value = "";
-      document.getElementById("adminToDate").value = "";
-      document.getElementById("adminProjectFilter").value = "ALL";
-      document.getElementById("adminStatusFilter").value = "ALL";
-      renderAdminVisits(true);
-    }
-
-    function renderAdminVisits(forceRebuild = true) {
-      if (!loggedInAdmin) return;
-      if (!forceRebuild && document.activeElement && document.activeElement.closest("#adminVisitsContainer")) {
-        return;
-      }
-
-      const fromD = document.getElementById("adminFromDate").value;
-      const toD = document.getElementById("adminToDate").value;
-      const projF = document.getElementById("adminProjectFilter").value || "ALL";
-      const statF = document.getElementById("adminStatusFilter").value || "ALL";
-
-      const list = appState.visits.filter(v => {
-        if (fromD && v.visitDate < fromD) return false;
-        if (toD && v.visitDate > toD) return false;
-        if (projF !== "ALL" && v.projectName !== projF) return false;
-        if (statF !== "ALL" && v.dispatchStatus !== statF) return false;
-        return true;
-      });
-
-      document.getElementById("adminVisitsCount").textContent = `${list.length} Total Visit(s)`;
-      const container = document.getElementById("adminVisitsContainer");
-      container.innerHTML = list.length === 0
-        ? `<div class="muted" style="text-align:center; padding:14px;">No site visits recorded yet.</div>`
-        : list.map(v => buildDispatchCardHtml(v, "admin", true)).join("");
+    function updateStatus(visitId, newStatus) {
+      rootRef.child("visits/" + visitId).update({ status: newStatus });
     }
 
     function deleteVisit(visitId) {
-      if (!confirm("Are you sure you want to permanently delete this site visit entry?")) return;
-      appState.visits = appState.visits.filter(v => v.id !== visitId);
-      saveStateToFirebase(false);
-      renderAdminVisits(true);
-      showToast("🗑️ Site visit deleted.");
+      if (confirm("Kya aap is site visit record ko delete karna chahte hain?")) {
+        rootRef.child("visits/" + visitId).remove();
+      }
     }
 
-    function addProject(e) {
+    function renderVisits() {
+      const tbody = document.getElementById("visitsTableBody");
+      const filterDate = document.getElementById("filterDate").value;
+      tbody.innerHTML = "";
+
+      const list = Object.values(portalData.visits || {}).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+
+      list.forEach(v => {
+        if (currentUser.role === "associate" && v.associateId !== currentUser.id) return;
+        const vDate = v.visitDate || v.date || "-";
+        const vTime = v.visitTime || v.time || "-";
+        if (filterDate && vDate !== filterDate) return;
+
+        const paxCount = v.pax || v.visitors || 1;
+        const statusColor = v.status === "Completed" ? "bg-emerald-100 text-emerald-800"
+          : v.status === "Vehicle Assigned" ? "bg-blue-100 text-blue-800"
+          : "bg-amber-100 text-amber-800";
+
+        let actions = "-";
+        if (currentUser.role === "reception" || currentUser.role === "admin") {
+          actions = `
+            <div class="flex flex-wrap gap-1">
+              <button onclick="assignVehicle('${v.id}')" class="px-2 py-1 bg-blue-600 text-white rounded text-xs">🚗 Assign</button>
+              <button onclick="updateStatus('${v.id}', 'Completed')" class="px-2 py-1 bg-emerald-700 text-white rounded text-xs">✅ Done</button>
+              ${currentUser.role === "admin" ? `<button onclick="deleteVisit('${v.id}')" class="px-2 py-1 bg-red-600 text-white rounded text-xs">🗑️</button>` : ""}
+            </div>
+          `;
+        }
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2.5 font-medium">${vDate}<br><span class="text-xs text-slate-500">${vTime}</span></td>
+            <td class="p-2.5">${v.associateName || "-"}<br><span class="text-xs text-slate-400">${v.associateId || ""}</span></td>
+            <td class="p-2.5 font-semibold">${v.clientName || "-"} (${paxCount} Pax)<br><span class="text-xs text-slate-500">${v.clientPhone || ""}</span></td>
+            <td class="p-2.5">${v.pickup || "-"}</td>
+            <td class="p-2.5 font-medium text-slate-700">${v.vehicle || "Pending"}</td>
+            <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${statusColor}">${v.status || "Pending"}</span></td>
+            <td class="p-2.5">${actions}</td>
+          </tr>
+        `;
+      });
+
+      if (!tbody.innerHTML) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 text-sm">Koi site visit record nahi mila.</td></tr>`;
+      }
+    }
+
+    function saveCorePassword(type) {
+      if (type === "admin") {
+        rootRef.child("config/adminPass").set(document.getElementById("cfgAdminPass").value.trim());
+      } else if (type === "reception") {
+        rootRef.child("config/receptionPass").set(document.getElementById("cfgReceptionPass").value.trim());
+      } else if (type === "management") {
+        rootRef.child("config/managementPass").set(document.getElementById("cfgMgmtPass").value.trim());
+      }
+      alert("Password updated!");
+    }
+
+    function addAssociate(e) {
       e.preventDefault();
-      const name = document.getElementById("newProjectName").value.trim();
-      const location = document.getElementById("newProjectLoc").value.trim();
-      if (!name) return;
+      const id = document.getElementById("newAssocId").value.trim().toUpperCase();
+      const name = document.getElementById("newAssocName").value.trim();
+      const pass = document.getElementById("newAssocPass").value.trim();
+      const phone = document.getElementById("newAssocPhone").value.trim();
 
-      if (appState.projects.some(p => p.name.toLowerCase() === name.toLowerCase())) {
-        showToast("⚠️ Project already exists!");
-        return;
+      rootRef.child("associates/" + id).set({ id, name, pass, phone });
+      e.target.reset();
+    }
+
+    function removeAssociate(id) {
+      if (confirm("Associate " + id + " ko delete karein?")) {
+        rootRef.child("associates/" + id).remove();
       }
-
-      appState.projects.push({ id: "proj_" + Date.now(), name, location, active: true });
-      document.getElementById("newProjectName").value = "";
-      document.getElementById("newProjectLoc").value = "";
-      saveStateToFirebase(false);
-      refreshAllDropdowns();
-      renderAdminProjectsTable();
-      showToast(`✅ Project "${name}" added & live!`);
     }
 
-    function toggleProjectActive(projId) {
-      const p = appState.projects.find(item => item.id === projId);
-      if (!p) return;
-      p.active = !p.active;
-      saveStateToFirebase(false);
-      refreshAllDropdowns();
-      renderAdminProjectsTable();
-      showToast(`✅ Project "${p.name}" is now ${p.active ? "Active" : "Inactive"}`);
-    }
-
-    function deleteProject(projId) {
-      const p = appState.projects.find(item => item.id === projId);
-      if (!p) return;
-      if (!confirm(`Delete project "${p.name}" from dropdowns?`)) return;
-      appState.projects = appState.projects.filter(item => item.id !== projId);
-      saveStateToFirebase(false);
-      refreshAllDropdowns();
-      renderAdminProjectsTable();
-      showToast("🗑️ Project removed.");
-    }
-
-    function renderAdminProjectsTable() {
-      const tbody = document.getElementById("adminProjectsTableBody");
-      if (!tbody) return;
-      tbody.innerHTML = appState.projects.map(p => `
-        <tr>
-          <td><strong>${escapeHtml(p.name)}</strong></td>
-          <td>${escapeHtml(p.location || "—")}</td>
-          <td>
-            <span class="badge ${p.active !== false ? "badge-completed" : "badge-cancelled"}">
-              ${p.active !== false ? "Active" : "Inactive"}
-            </span>
-          </td>
-          <td>
-            <button type="button" class="btn btn-outline btn-sm" onclick="toggleProjectActive('${p.id}')">
-              ${p.active !== false ? "Disable" : "Enable"}
-            </button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteProject('${p.id}')">Delete</button>
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    function updateAdminPassword(e) {
-      e.preventDefault();
-      const newP = document.getElementById("newAdminMasterPass").value;
-      if (!newP) return;
-      appState.adminPassword = newP;
-      document.getElementById("displayAdminCurrentPass").textContent = newP;
-      document.getElementById("newAdminMasterPass").value = "";
-      saveStateToFirebase(false);
-      showToast("✅ Main Admin password updated & synced!");
-    }
-
-    function createTeamUser(e) {
-      e.preventDefault();
-      const role = document.getElementById("newUserRole").value;
-      const name = document.getElementById("newUserName").value.trim();
-      const username = document.getElementById("newUserUsername").value.trim();
-      const password = document.getElementById("newUserPassword").value;
-      const phone = document.getElementById("newUserPhone").value.trim();
-
-      if (!name || !username || !password) return;
-
-      const exists = appState.users.some(u => u.username.toLowerCase() === username.toLowerCase()) ||
-                     appState.receptionist.username.toLowerCase() === username.toLowerCase();
-      if (exists) {
-        showToast("⚠️ Username already exists! Choose a different ID.");
-        return;
-      }
-
-      appState.users.push({ id: "usr_" + Date.now(), role, name, username, password, phone });
-      document.getElementById("newUserName").value = "";
-      document.getElementById("newUserUsername").value = "";
-      document.getElementById("newUserPassword").value = "";
-      document.getElementById("newUserPhone").value = "";
-
-      saveStateToFirebase(false);
-      refreshAllDropdowns();
-      renderAdminTeamTable();
-      showToast(`✅ ${role === "management" ? "Management" : "Associate"} ID "${username}" created!`);
-    }
-
-    function editAnyTeamPassword(targetType, userId) {
-      if (targetType === "receptionist") {
-        const nextPass = prompt(`Enter new password for ${appState.receptionist.name} (any characters):`, appState.receptionist.password);
-        if (nextPass === null || nextPass === "") return;
-        appState.receptionist.password = nextPass;
-        saveStateToFirebase(false);
-        renderAdminTeamTable();
-        showToast("✅ Receptionist password updated!");
-        return;
-      }
-      const u = appState.users.find(item => item.id === userId);
-      if (!u) return;
-      const nextPass = prompt(`Enter new password for ${u.name} (${u.username}) — any characters:`, u.password);
-      if (nextPass === null || nextPass === "") return;
-      u.password = nextPass;
-      saveStateToFirebase(false);
-      renderAdminTeamTable();
-      showToast(`✅ Password updated for ${u.name}!`);
-    }
-
-    function deleteTeamUser(userId) {
-      const u = appState.users.find(item => item.id === userId);
-      if (!u) return;
-      if (!confirm(`Delete login ID "${u.username}" (${u.name})?`)) return;
-      appState.users = appState.users.filter(item => item.id !== userId);
-      saveStateToFirebase(false);
-      refreshAllDropdowns();
-      renderAdminTeamTable();
-      showToast("🗑️ User deleted.");
-    }
-
-    function shareTeamCredentialsWA(targetType, userId) {
-      let roleLabel = "Associate", name = "", username = "", password = "", phone = "";
-      if (targetType === "receptionist") {
-        roleLabel = "Receptionist";
-        name = appState.receptionist.name;
-        username = appState.receptionist.username;
-        password = appState.receptionist.password;
-        phone = appState.receptionist.phone || "";
-      } else {
-        const u = appState.users.find(item => item.id === userId);
-        if (!u) return;
-        roleLabel = u.role === "management" ? "Management" : "Associate";
-        name = u.name;
-        username = u.username;
-        password = u.password;
-        phone = u.phone || "";
-      }
-
-      const portalUrl = window.location.href.split("#")[0];
-      const msg =
-`🏢 *MAGADH VATIKA — SITE VISIT PORTAL LOGIN*
-*Helping Human Infratech Pvt. Ltd.*
-
-Namaste *${name}*, aapka *${roleLabel}* login ID ban gaya hai:
-
-🔗 *Portal Link:* ${portalUrl}
-👤 *Role Tab:* ${roleLabel}
-🆔 *Username / ID:* ${username}
-🔑 *Password:* ${password}
-
-_(Login karne ke baad aap apne panel me "Change Password" se apni marji ka password rakh sakte hain.)_`;
-
-      const cleanPhone = phone.replace(/\D/g, "");
-      const waTarget = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
-      const waUrl = waTarget
-        ? `https://wa.me/${waTarget}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(waUrl, "_blank");
-    }
-
-    function renderAdminTeamTable() {
-      const tbody = document.getElementById("adminTeamTableBody");
-      if (!tbody) return;
-      const r = appState.receptionist;
-      let rowsHtml = `
-        <tr style="background:#fefce8;">
-          <td><span class="badge badge-assigned">Receptionist</span></td>
-          <td><strong>${escapeHtml(r.name)}</strong></td>
-          <td><code>${escapeHtml(r.username)}</code></td>
-          <td><strong style="color:#b91c1c;">${escapeHtml(r.password)}</strong></td>
-          <td>${escapeHtml(r.phone || "—")}</td>
-          <td>
-            <button type="button" class="btn btn-outline btn-sm" onclick="editAnyTeamPassword('receptionist', '')">✏️ Change Pass</button>
-            <button type="button" class="btn btn-wa btn-sm" onclick="shareTeamCredentialsWA('receptionist', '')">📲 WhatsApp ID</button>
-          </td>
-        </tr>
-      `;
-      appState.users.forEach(u => {
-        const badgeCls = u.role === "management" ? "badge-dispatched" : "badge-completed";
-        const roleTxt = u.role === "management" ? "Management" : "Associate";
-        rowsHtml += `
+    function renderAssociates() {
+      const tbody = document.getElementById("associatesTableBody");
+      tbody.innerHTML = "";
+      Object.values(portalData.associates || {}).forEach(a => {
+        const msg = encodeURIComponent(`Magadh Vatika Site Visit Portal\nLink: ${window.location.href}\nID: ${a.id}\nPassword: ${a.pass}`);
+        const waUrl = a.phone ? `https://wa.me/${a.phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+        tbody.innerHTML += `
           <tr>
-            <td><span class="badge ${badgeCls}">${roleTxt}</span></td>
-            <td><strong>${escapeHtml(u.name)}</strong></td>
-            <td><code>${escapeHtml(u.username)}</code></td>
-            <td><strong style="color:#1e3a8a;">${escapeHtml(u.password)}</strong></td>
-            <td>${escapeHtml(u.phone || "—")}</td>
-            <td>
-              <button type="button" class="btn btn-outline btn-sm" onclick="editAnyTeamPassword('user', '${u.id}')">✏️ Change Pass</button>
-              <button type="button" class="btn btn-wa btn-sm" onclick="shareTeamCredentialsWA('user', '${u.id}')">📲 WhatsApp ID</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteTeamUser('${u.id}')">🗑️</button>
+            <td class="p-2.5 font-bold">${a.id}</td>
+            <td class="p-2.5">${a.name}</td>
+            <td class="p-2.5 font-mono">${a.pass}</td>
+            <td class="p-2.5 flex gap-2">
+              <a href="${waUrl}" target="_blank" class="px-2.5 py-1 bg-emerald-600 text-white rounded text-xs font-semibold">📲 WhatsApp ID</a>
+              <button onclick="removeAssociate('${a.id}')" class="px-2.5 py-1 bg-red-100 text-red-700 rounded text-xs font-semibold">Delete</button>
             </td>
           </tr>
         `;
       });
-      tbody.innerHTML = rowsHtml;
     }
 
-    // ==================== SELF-SERVICE PASSWORD CHANGE ====================
-    function changeOwnPassword(e, role) {
-      e.preventDefault();
-      if (role === "associate" && loggedInAssoc) {
-        const oldP = document.getElementById("assocOldPass").value;
-        const newP = document.getElementById("assocNewPass").value;
-        if (oldP !== loggedInAssoc.password) { showToast("❌ Current password does not match!"); return; }
-        if (!newP) return;
-        const idx = appState.users.findIndex(u => u.id === loggedInAssoc.id);
-        if (idx !== -1) appState.users[idx].password = newP;
-        loggedInAssoc.password = newP;
-        document.getElementById("assocOldPass").value = "";
-        document.getElementById("assocNewPass").value = "";
-        toggleSelfPassBox("assocPassBox");
-        saveStateToFirebase(false);
-        showToast("✅ Your Associate password has been updated!");
-      } else if (role === "reception" && loggedInRecep) {
-        const oldP = document.getElementById("recepOldPass").value;
-        const newP = document.getElementById("recepNewPass").value;
-        if (oldP !== appState.receptionist.password) { showToast("❌ Current password does not match!"); return; }
-        if (!newP) return;
-        appState.receptionist.password = newP;
-        document.getElementById("recepOldPass").value = "";
-        document.getElementById("recepNewPass").value = "";
-        toggleSelfPassBox("recepPassBox");
-        saveStateToFirebase(false);
-        showToast("✅ Receptionist password updated!");
-      } else if (role === "management" && loggedInMgmt) {
-        const oldP = document.getElementById("mgmtOldPass").value;
-        const newP = document.getElementById("mgmtNewPass").value;
-        if (oldP !== loggedInMgmt.password) { showToast("❌ Current password does not match!"); return; }
-        if (!newP) return;
-        const idx = appState.users.findIndex(u => u.id === loggedInMgmt.id);
-        if (idx !== -1) appState.users[idx].password = newP;
-        loggedInMgmt.password = newP;
-        document.getElementById("mgmtOldPass").value = "";
-        document.getElementById("mgmtNewPass").value = "";
-        toggleSelfPassBox("mgmtPassBox");
-        saveStateToFirebase(false);
-        showToast("✅ Management password updated!");
-      }
-    }
-
-    // ==================== LOGOUT & EXPORT ====================
-    function logoutRole(role) {
-      if (role === "associate") {
-        loggedInAssoc = null;
-        document.getElementById("assoc-workspace").classList.add("hidden");
-        document.getElementById("assoc-login-card").classList.remove("hidden");
-        document.getElementById("assocLoginPass").value = "";
-      } else if (role === "reception") {
-        loggedInRecep = false;
-        document.getElementById("recep-workspace").classList.add("hidden");
-        document.getElementById("recep-login-card").classList.remove("hidden");
-        document.getElementById("recepLoginPass").value = "";
-      } else if (role === "management") {
-        loggedInMgmt = null;
-        document.getElementById("mgmt-workspace").classList.add("hidden");
-        document.getElementById("mgmt-login-card").classList.remove("hidden");
-        document.getElementById("mgmtLoginPass").value = "";
-      } else if (role === "admin") {
-        loggedInAdmin = false;
-        document.getElementById("admin-workspace").classList.add("hidden");
-        document.getElementById("admin-login-card").classList.remove("hidden");
-        document.getElementById("adminLoginPass").value = "";
-      }
-      showToast("Logged out.");
-    }
-
-    function exportVisitsCSV(source) {
-      const list = source === "mgmt" ? getMgmtFilteredVisits() : appState.visits;
-      if (!list.length) { showToast("⚠️ No visits to export."); return; }
-      const headers = ["Project", "Client Name", "Client Phone", "Visit Date", "Time", "Visitors", "Pickup Location", "Associate", "Vehicle Assigned", "Dispatch Status", "Driver/Desk Note", "Lead Outcome"];
-      const rows = list.map(v => [
-        v.projectName, v.clientName, v.clientPhone, v.visitDate, v.visitTime,
-        v.pax, v.pickupLocation, v.associateName, v.vehicleAssigned || "",
-        v.dispatchStatus, v.receptionNote || "", v.leadOutcome || ""
-      ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(","));
-
-      const csv = [headers.join(","), ...rows].join("\n");
+    function exportCSV() {
+      const rows = [["Visit ID", "Date", "Time", "Associate ID", "Associate Name", "Client Name", "Phone", "Pax", "Pickup", "Vehicle", "Status"]];
+      Object.values(portalData.visits || {}).forEach(v => {
+        rows.push([
+          v.id, v.visitDate || v.date || "", v.visitTime || v.time || "",
+          v.associateId || "", v.associateName || "", v.clientName || "",
+          v.clientPhone || "", v.pax || v.visitors || 1, v.pickup || "",
+          v.vehicle || "", v.status || ""
+        ]);
+      });
+      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = `Magadh_Vatika_Site_Visits_${getLocalDateStr(0)}.csv`;
+      a.href = URL.createObjectURL(blob);
+      a.download = "Magadh_Vatika_Site_Visits_" + new Date().toISOString().slice(0, 10) + ".csv";
       a.click();
-      URL.revokeObjectURL(url);
-      showToast("📥 CSV Report Downloaded!");
     }
 
-    function getStatusBadgeClass(status) {
-      switch (status) {
-        case "Vehicle Assigned": return "badge-assigned";
-        case "Dispatched": return "badge-dispatched";
-        case "Completed": return "badge-completed";
-        case "Cancelled": return "badge-cancelled";
-        default: return "badge-pending";
-      }
-    }
-
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      loadFromLocalCache();
-      refreshAllDropdowns();
-      startFirebaseRealtimeListener();
-    });
+    initSync();
   </script>
 </body>
 </html>
